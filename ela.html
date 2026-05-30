@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia's ELA Regents Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#4a1a6b;--purple-mid:#6b2d96;--purple-lt:#ede5f5;--gold:#c8961a;--gold-lt:#fef5e0;--ink:#1e1226;--mid:#7a6890;--rule:#cfc3df;--white:#fff;--offwhite:#f8f6fb;--green:#1e7a4a;--green-lt:#edf7f2;--red:#b91c1c;--red-lt:#fef2f2;--blue:#1a5f8a}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--offwhite);color:var(--ink)}
+.site-header{background:var(--purple);color:#fff;padding:2rem;text-align:center;border-bottom:5px solid var(--gold)}
+.site-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.8rem);font-weight:900}
+.site-header h1 span{color:var(--gold)}
+.site-header p{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:.4rem}
+.tab-bar{display:flex;flex-wrap:wrap;gap:.35rem;padding:.85rem 1.1rem;background:var(--ink);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--gold)}
+.tab-btn{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.38rem .85rem;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:2px;cursor:pointer;transition:all .17s;white-space:nowrap}
+.tab-btn:hover{background:rgba(255,255,255,.1)}.tab-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.subtab-bar{display:none;flex-wrap:wrap;gap:.3rem;padding:.65rem 1.1rem;background:var(--purple-lt);border-bottom:2px solid var(--rule)}
+.subtab-bar.visible{display:flex}
+.subtab-btn{font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .72rem;border:1.5px solid var(--rule);background:transparent;color:var(--mid);border-radius:2px;cursor:pointer;transition:all .14s;white-space:nowrap}
+.subtab-btn:hover{background:var(--purple-lt);color:var(--purple)}.subtab-btn.active{background:var(--purple);color:#fff;border-color:var(--purple);font-weight:600}
+.main{max-width:1060px;margin:0 auto;padding:2rem 1.2rem 5rem}
+.section{display:none}.section.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.subsection{display:none}.subsection.active{display:block;animation:fadeIn .2s ease}
+.section-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:1.3rem;padding-bottom:.4rem;border-bottom:2.5px solid var(--purple);display:flex;align-items:baseline;gap:.85rem;flex-wrap:wrap}
+.section-title .label{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.subsection-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin:1.7rem 0 .85rem;padding-left:.75rem;border-left:4px solid var(--purple-mid);color:var(--purple)}
+.info-banner{background:var(--gold-lt);border:1.5px solid #e8c070;border-radius:3px;padding:.82rem 1.05rem;font-size:.82rem;margin-bottom:1.3rem;display:flex;gap:.65rem;align-items:flex-start;line-height:1.55;color:var(--ink)}
+.unit-list{display:flex;flex-direction:column;gap:.95rem}
+.unit-card{background:#fff;border:1.5px solid var(--rule);border-left:5px solid var(--purple);border-radius:3px;overflow:hidden}
+.unit-card.u2{border-left-color:var(--purple-mid)}.unit-card.u3{border-left-color:#1e7a4a}.unit-card.u4{border-left-color:var(--gold)}.unit-card.u5{border-left-color:#1a5f8a}.unit-card.u6{border-left-color:#8a1a4a}
+.unit-header{display:flex;align-items:center;padding:.9rem 1.1rem;cursor:pointer;gap:.9rem;transition:background .13s;user-select:none}
+.unit-header:hover{background:var(--purple-lt)}
+.unit-num{font-family:'IBM Plex Mono',monospace;font-size:.63rem;background:var(--purple);color:#fff;padding:.18rem .5rem;border-radius:2px;flex-shrink:0}
+.unit-card.u2 .unit-num{background:var(--purple-mid)}.unit-card.u3 .unit-num{background:#1e7a4a}.unit-card.u4 .unit-num{background:var(--gold);color:var(--ink)}.unit-card.u5 .unit-num{background:#1a5f8a}.unit-card.u6 .unit-num{background:#8a1a4a}
+.unit-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;flex:1}
+.unit-pct{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--mid);flex-shrink:0}
+.unit-toggle{font-size:1.1rem;color:var(--purple);transition:transform .2s;flex-shrink:0;font-weight:700}
+.unit-card.open .unit-toggle{transform:rotate(45deg)}
+.unit-body{display:none;padding:0 1.2rem 1.3rem;border-top:1px solid #ece6f5}
+.unit-card.open .unit-body{display:block}
+.concepts-list{list-style:none;margin:.9rem 0 1rem}
+.concepts-list li{font-size:.84rem;padding:.33rem 0 .33rem 1.2rem;border-bottom:1px solid #f0ebf8;line-height:1.5;position:relative;color:var(--ink)}
+.concepts-list li::before{content:"›";position:absolute;left:0;color:var(--purple-mid);font-weight:700}
+.concepts-list li strong{color:var(--purple)}
+.sq-wrap{margin-top:.8rem}
+.sq-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:.42rem}
+.sq{background:#faf8fd;border:1.5px solid var(--rule);border-radius:3px;padding:.85rem 1rem;margin-bottom:.65rem}
+.sq-text{font-size:.86rem;line-height:1.6;margin-bottom:.7rem;color:var(--ink)}
+.sq-choices{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.28rem .8rem;margin-bottom:.7rem}
+.sq-choices li{font-size:.82rem;padding:.18rem 0;color:var(--ink)}
+.sq-choices li span{display:inline-block;width:1.4rem;font-family:'IBM Plex Mono',monospace;font-size:.73rem;color:var(--mid)}
+.sq-answer{display:none;background:#edf5f0;border:1px solid #a8d8b8;border-radius:2px;padding:.55rem .85rem;font-size:.82rem;line-height:1.55;color:var(--ink)}
+.sq-answer.show{display:block}.sq-answer strong{color:#1e7a4a}
+.sq-toggle-btn{font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .72rem;border:1.5px solid var(--rule);background:transparent;color:var(--mid);border-radius:2px;cursor:pointer;transition:all .14s}
+.sq-toggle-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+.passage-box{background:var(--purple-lt);border-left:4px solid var(--purple);border-radius:3px;padding:.9rem 1.1rem;font-size:.85rem;line-height:1.7;margin-bottom:.8rem;color:var(--ink);font-style:italic}
+.passage-box cite{display:block;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--mid);margin-top:.4rem}
+.kc-card{background:#fff;border:1.5px solid var(--rule);border-left:4px solid var(--purple);border-radius:3px;padding:1.1rem 1.25rem;cursor:pointer;transition:transform .13s,box-shadow .13s;margin-bottom:.8rem}
+.kc-card:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(74,26,107,.12)}
+.kc-card.fc-gold{border-left-color:var(--gold)}.kc-card.fc-green{border-left-color:#1e7a4a}.kc-card.fc-blue{border-left-color:#1a5f8a}
+.card-topic{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-mid);margin-bottom:.42rem}
+.kc-card.fc-gold .card-topic{color:#a07010}.kc-card.fc-green .card-topic{color:#1e7a4a}.kc-card.fc-blue .card-topic{color:#1a5f8a}
+.card-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:.55rem;color:var(--ink)}
+.concept-box{background:var(--purple);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.82rem;padding:.55rem .88rem;border-radius:2px;margin-bottom:.55rem;line-height:1.5}
+.card-desc{font-size:.79rem;color:var(--purple);line-height:1.5}
+.card-expanded{display:none;margin-top:.75rem;padding-top:.75rem;border-top:1px dashed var(--rule)}
+.kc-card.open .card-expanded{display:block}
+.example-box{background:var(--gold-lt);border:1px solid #e8c070;border-radius:2px;padding:.7rem .9rem;font-size:.79rem;margin-bottom:.55rem;line-height:1.55;color:var(--ink)}
+.example-box strong{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.2rem;color:#a07010}
+.tip-box{background:var(--purple-lt);border-left:3px solid var(--purple-mid);padding:.5rem .8rem;font-size:.77rem;color:var(--purple);border-radius:0 2px 2px 0;line-height:1.5}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1rem}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-bottom:1.2rem}
+.flip-card{height:160px;perspective:800px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .44s cubic-bezier(.4,0,.2,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem}
+.flip-front{background:var(--purple);color:#fff;border:1.5px solid var(--purple-mid)}
+.flip-back{background:#fff;border:1.5px solid var(--rule);border-top:4px solid var(--gold);transform:rotateY(180deg)}
+.flip-front .q-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem}
+.flip-front .q-text{font-family:'Playfair Display',serif;font-size:.9rem;line-height:1.4}
+.flip-back .a-formula{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--ink);margin-bottom:.3rem;background:var(--purple-lt);padding:.3rem .7rem;border-radius:2px;width:100%;line-height:1.4}
+.flip-back .a-name{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mid)}
+.quiz-hint{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:center;margin-bottom:1.3rem}
+.shuffle-btn{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.52rem 1.25rem;background:var(--purple);color:#fff;border:none;border-radius:2px;cursor:pointer;display:block;margin:0 auto}
+.shuffle-btn:hover{background:var(--purple-mid)}
+.ref-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-bottom:1.7rem;background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 1px 6px rgba(74,26,107,.07)}
+.ref-table th{background:var(--purple);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;padding:.55rem .85rem;text-align:left}
+.ref-table td{padding:.52rem .85rem;border-bottom:1px solid #f0ebf8;vertical-align:top;line-height:1.5;color:var(--ink)}
+.ref-table tr:nth-child(even) td{background:var(--purple-lt)}
+.ref-table td:nth-child(1){font-family:'Playfair Display',serif;font-size:.88rem;color:var(--purple);font-weight:700}
+#gm-wrap{background:var(--offwhite)}
+#gm-topbar{display:flex;align-items:center;justify-content:space-between;background:var(--purple);color:#fff;padding:.6rem 1.2rem;border-bottom:4px solid var(--gold);flex-wrap:wrap;gap:.4rem}
+.gm-brand{font-size:1rem;font-weight:700}.gm-brand span{color:var(--gold)}
+#gm-stats{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.gm-stat{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.gm-stat-val{font-size:1.3rem;font-weight:700}.gm-stat-lbl{font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+#gm-fire{font-size:1.4rem;transition:transform .2s}
+#gm-fire.pop{animation:firePop .35s ease}
+@keyframes firePop{0%{transform:scale(1)}50%{transform:scale(1.6)}100%{transform:scale(1)}}
+#gm-timerbar-wrap{height:6px;background:rgba(74,26,107,.2)}
+#gm-timerbar{height:100%;background:var(--gold);width:100%;transition:width .05s linear}
+#gm-modescreen{max-width:600px;margin:2.5rem auto;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+#gm-modescreen h2{font-size:1.6rem;color:var(--purple);font-weight:700;text-align:center}
+.gm-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;width:100%}
+.gm-mode-card{background:#fff;border:2px solid var(--rule);border-radius:14px;padding:1.1rem 1rem;cursor:pointer;text-align:center;transition:all .15s}
+.gm-mode-card:hover,.gm-mode-card.selected{border-color:var(--purple);background:var(--purple-lt)}
+.gm-mode-icon{font-size:1.8rem;margin-bottom:.35rem}.gm-mode-name{font-weight:700;color:var(--purple);font-size:.9rem}.gm-mode-desc{font-size:.72rem;color:var(--mid);margin-top:.15rem}
+#gm-start-btn{background:var(--purple);color:#fff;border:none;padding:.72rem 2.4rem;border-radius:30px;font-size:1rem;font-weight:700;cursor:pointer}
+#gm-start-btn:hover{background:var(--purple-mid)}
+#gm-gamescreen{display:none;max-width:680px;margin:0 auto;padding:1rem 1rem 3rem}
+#gm-cat{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--purple-lt);color:var(--purple-mid);padding:.22rem .7rem;border-radius:20px;margin-bottom:.7rem}
+#gm-qnum{font-size:.72rem;color:var(--mid);margin-bottom:.3rem}
+#gm-qcard{background:#fff;border:2px solid var(--rule);border-radius:16px;padding:1.3rem 1.4rem;margin-bottom:1rem;animation:qIn .22s ease;min-height:80px;display:flex;align-items:center}
+@keyframes qIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#gm-qtext{font-size:1rem;line-height:1.6;color:var(--ink);font-weight:500}
+#gm-hint{font-size:.79rem;background:var(--purple-lt);color:var(--purple);border-radius:8px;padding:.42rem .88rem;margin-bottom:.85rem;font-family:'IBM Plex Mono',monospace;display:none}
+#gm-choices{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.85rem}
+.gm-ch{background:#fff;border:2px solid var(--rule);border-radius:12px;padding:.72rem .95rem;font-size:.88rem;cursor:pointer;transition:all .14s;text-align:left;line-height:1.4;color:var(--ink);font-weight:500}
+.gm-ch:hover:not(:disabled){border-color:var(--purple-mid);background:var(--purple-lt);color:var(--purple)}
+.gm-ch.correct{background:var(--green-lt);border-color:var(--green);color:var(--green)}
+.gm-ch.wrong{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+.gm-ch:disabled{cursor:default}
+#gm-explain{display:none;border-radius:12px;padding:.82rem 1.05rem;font-size:.84rem;line-height:1.6;margin-bottom:.85rem;border-left:4px solid var(--green);background:var(--green-lt);color:var(--ink)}
+#gm-nextbtn{display:none;width:100%;padding:.72rem;background:var(--purple);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer}
+#gm-nextbtn:hover{background:var(--purple-mid)}
+#gm-hintbtn{font-size:.72rem;color:var(--mid);background:none;border:1px solid var(--rule);border-radius:20px;padding:.26rem .72rem;cursor:pointer;margin-bottom:.65rem}
+#gm-hintbtn:hover{border-color:var(--purple-mid);color:var(--purple)}
+#gm-pups{display:flex;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap}
+.gm-pu{background:var(--gold-lt);border:1.5px solid var(--gold);border-radius:20px;padding:.28rem .75rem;font-size:.73rem;font-weight:700;color:var(--gold);cursor:pointer}
+.gm-pu:hover{background:var(--gold);color:#fff}.gm-pu:disabled{opacity:.35;cursor:default}
+#gm-endscreen{display:none;max-width:480px;margin:2rem auto;padding:1.5rem;background:#fff;border:2px solid var(--rule);border-radius:20px;text-align:center}
+#gm-endscreen h2{font-size:1.7rem;color:var(--purple)}
+.gm-end-grade{font-size:3.8rem;font-weight:900;color:var(--gold);margin:.5rem 0}
+.gm-end-stats{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1rem 0}
+.gm-end-stat{background:var(--purple-lt);border-radius:10px;padding:.75rem;color:var(--purple)}
+.gm-end-stat-val{font-size:1.4rem;font-weight:700}.gm-end-stat-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+#gm-replaybtn{background:var(--purple);color:#fff;border:none;padding:.72rem 1.9rem;border-radius:30px;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:.5rem}
+#gm-replaybtn:hover{background:var(--purple-mid)}
+#gm-fboverlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:200}
+#gm-fbmsg{font-size:3rem;font-weight:900;opacity:0;transform:scale(.5);transition:all .2s}
+#gm-fbmsg.show{opacity:1;transform:scale(1)}#gm-fbmsg.hide{opacity:0;transform:scale(1.4)}
+.gm-confetti{position:fixed;width:10px;height:10px;top:-10px;pointer-events:none;z-index:300;animation:cfFall linear forwards}
+@keyframes cfFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:600px){.tab-bar,.subtab-bar{gap:.2rem;padding:.6rem}.tab-btn{font-size:.6rem;padding:.28rem .5rem}.unit-pct{display:none}.sq-choices,#gm-choices{grid-template-columns:1fr}.cards-grid,.quiz-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div style="font-size:2rem;margin-bottom:.3rem">📝</div>
+  <h1>Sophia's <span>ELA</span> Regents</h1>
+  <p>Katonah-Lewisboro School District · 10th Grade · Common Core</p>
+</header>
+<nav class="tab-bar" id="primaryNav">
+  <button class="tab-btn active" onclick="showPrimary('studyguide',this)">📖 Study Guide</button>
+  <button class="tab-btn" onclick="showPrimary('concepts',this)">📚 Literary Terms</button>
+  <button class="tab-btn" onclick="showPrimary('writing',this)">✍️ Writing Skills</button>
+  <button class="tab-btn" onclick="showPrimary('quiz',this)">🃏 Flash Quiz</button>
+  <button class="tab-btn" onclick="showPrimary('refsheet',this)">📋 Quick Ref</button>
+  <button class="tab-btn" onclick="showPrimary('game',this)">🎮 Game</button>
+</nav>
+<nav class="subtab-bar" id="secondaryNav">
+  <button class="subtab-btn active" onclick="showSubtab('lt-narrative',this)">Narrative</button>
+  <button class="subtab-btn" onclick="showSubtab('lt-figurative',this)">Figurative Language</button>
+  <button class="subtab-btn" onclick="showSubtab('lt-argument',this)">Argument &amp; Rhetoric</button>
+  <button class="subtab-btn" onclick="showSubtab('lt-structure',this)">Structure &amp; Style</button>
+</nav>
+<main class="main">
+
+<!-- STUDY GUIDE -->
+<section class="section active" id="studyguide">
+<div class="section-title">Full Exam Study Guide <span class="label">6 parts · click to expand</span></div>
+<div class="info-banner"><span style="font-size:1rem;flex-shrink:0">📋</span><div>The NYS ELA Regents (Common Core) has <strong>3 parts</strong>: Part 1 — Reading Comprehension (24 multiple choice + written response) · Part 2 — Argument Essay from texts · Part 3 — Text Analysis Response (literary or informational). Total: 3 hours. Click any section to expand.</div></div>
+<div class="unit-list">
+
+<div class="unit-card" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">PART 1A</span><span class="unit-name">Reading Comprehension — Literary Texts</span><span class="unit-pct">~30%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Central idea / theme:</strong> The main message or insight the author conveys. Usually not stated directly — infer from character actions, conflicts, and resolution.</li>
+<li><strong>Character development:</strong> How characters change (or resist change) over the course of a story. Look for turning points, internal conflicts, relationships with others.</li>
+<li><strong>Point of view:</strong> First person (I/we), second person (you), third limited (he/she, one character's mind), third omniscient (all characters' minds). POV affects what the reader knows and how they feel.</li>
+<li><strong>Tone vs. mood:</strong> Tone = author's attitude toward the subject. Mood = how the reader feels. Both are created through diction (word choice) and imagery.</li>
+<li><strong>Conflict:</strong> Internal (character vs. self) or external (character vs. nature, society, another person, fate). Conflict drives plot.</li>
+<li><strong>Figurative language:</strong> Metaphor, simile, personification, alliteration, imagery — identify AND explain the effect on meaning/tone.</li>
+<li><strong>Inference:</strong> Reading between the lines — combining text evidence with background knowledge to understand what isn't explicitly stated.</li>
+<li><strong>Citing evidence:</strong> Every answer must be supported with specific words, phrases, or details from the text. Quote directly or paraphrase with a reference.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice (passage-based)</div>
+<div class="sq">
+<div class="passage-box">"The old woman moved through the house as if she were walking in water, each step deliberate and heavy, as though gravity had made a special agreement with her bones."<cite>— Sample Literary Passage</cite></div>
+<p class="sq-text">The figurative language in this sentence primarily serves to:</p>
+<ul class="sq-choices"><li><span>(1)</span>Show the woman's hostility toward others</li><li><span>(2)</span>Convey the woman's physical difficulty and heaviness of movement</li><li><span>(3)</span>Compare the house to an underwater environment</li><li><span>(4)</span>Suggest the woman is afraid of drowning</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — The extended metaphor comparing movement to "walking in water" and the personification of gravity ("special agreement with her bones") both convey that the woman moves with extreme difficulty and heaviness — suggesting age or illness. The figurative language creates a visual image that reveals character without directly stating it.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">When identifying the central theme of a literary text, a reader should look for:</p>
+<ul class="sq-choices"><li><span>(1)</span>The plot summary — what happens in order</li><li><span>(2)</span>A universal insight about human experience suggested by the story as a whole</li><li><span>(3)</span>The setting and time period of the story</li><li><span>(4)</span>The author's biographical information</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Theme is the universal insight about human experience (e.g., "love requires sacrifice" or "identity is shaped by community"). It is NOT the plot summary (that's "what happens") nor explicitly stated — it must be inferred from the whole text.</div></div>
+<div class="sq-label">Sample Question 3 — Short Written Response</div>
+<div class="sq"><p class="sq-text">Explain how an author's use of first-person point of view limits and shapes the reader's understanding of events. Use a specific example from any text you have read.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Strong response:</strong> First-person POV creates intimacy — the reader experiences events directly through the narrator's thoughts and feelings. However, it limits understanding because the narrator can only know what they personally observe, feel, or are told. For example, in <em>The Great Gatsby</em>, Nick Carraway's first-person perspective makes Gatsby seem romantic and mysterious because Nick can't fully access Gatsby's true motivations — the reader only knows what Nick perceives, which may be colored by his admiration for Gatsby.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which BEST describes the difference between tone and mood?</p>
+<ul class="sq-choices"><li><span>(1)</span>Tone is the reader's feeling; mood is the author's attitude</li><li><span>(2)</span>Tone is the author's attitude; mood is the feeling the text creates in the reader</li><li><span>(3)</span>They are the same thing — both refer to the emotional atmosphere</li><li><span>(4)</span>Tone refers to figurative language; mood refers to setting</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — <strong>Tone</strong> = the author's attitude toward the subject (e.g., ironic, melancholic, reverent). <strong>Mood</strong> = the emotional atmosphere the text creates in the reader (e.g., tense, peaceful, unsettling). Both emerge from diction (word choice), imagery, and sentence rhythm.</div></div>
+<div class="sq-label">Sample Question 5 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">A character who begins a story believing that hard work always leads to success, but ends the story accepting that luck also plays a major role, has experienced:</p>
+<ul class="sq-choices"><li><span>(1)</span>No character development — their core values are unchanged</li><li><span>(2)</span>Dynamic character development — a significant change in worldview</li><li><span>(3)</span>Static character development — a minor surface change</li><li><span>(4)</span>Flat character development — they remain one-dimensional</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2) Dynamic character development</strong> — A dynamic character undergoes a significant internal change over the course of the story. This character's fundamental belief about how the world works has shifted — that is meaningful character development. A static character does NOT fundamentally change.</div></div>
+</div></div></div>
+
+<div class="unit-card u2" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">PART 1B</span><span class="unit-name">Reading Comprehension — Informational Texts</span><span class="unit-pct">~25%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Main idea:</strong> The central claim or point of the entire text. Different from topic (what it's about) — main idea is the author's position about the topic.</li>
+<li><strong>Supporting evidence:</strong> Facts, statistics, expert quotes, examples, anecdotes that back up the main idea. Identify what type of evidence and evaluate how well it supports the claim.</li>
+<li><strong>Author's purpose:</strong> To inform (explain/teach), to persuade (change opinion/action), to entertain (engage emotionally), or to analyze (examine complexity).</li>
+<li><strong>Text structure:</strong> Cause/effect, problem/solution, compare/contrast, chronological, description. The structure affects how information is delivered.</li>
+<li><strong>Bias and perspective:</strong> Every author has a point of view — consider what might be left out, who the intended audience is, what assumptions are made.</li>
+<li><strong>Synthesizing multiple texts:</strong> On the Regents, you may need to connect ideas across two or more texts — find agreements, contradictions, and how they complement each other.</li>
+<li><strong>Vocabulary in context:</strong> Use surrounding sentences to determine the meaning of unfamiliar words — look for context clues (definitions, synonyms, antonyms, examples).</li>
+<li><strong>Denotation vs connotation:</strong> Denotation = literal dictionary meaning. Connotation = emotional/cultural associations. Authors choose words for their connotations.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which BEST distinguishes the "main idea" of a text from its "topic"?</p>
+<ul class="sq-choices"><li><span>(1)</span>The topic is longer; the main idea is shorter</li><li><span>(2)</span>The topic is the subject; the main idea is the author's specific claim about that subject</li><li><span>(3)</span>The main idea is found in the first sentence; the topic is found in the conclusion</li><li><span>(4)</span>They are the same thing — main idea and topic both describe what the text is about</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Topic = "climate change." Main idea = "Climate change is primarily caused by human industrial activity and requires immediate international policy action." The main idea makes a specific claim about the topic.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">An author uses statistics from a government report to support a claim about poverty rates. This is an example of:</p>
+<ul class="sq-choices"><li><span>(1)</span>Anecdotal evidence</li><li><span>(2)</span>Logical fallacy</li><li><span>(3)</span>Statistical evidence from an authoritative source</li><li><span>(4)</span>Emotional appeal (pathos)</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — Statistics from authoritative sources are a form of logos (logical evidence). Government reports are considered credible because they compile large data sets. Compare this to anecdotal evidence (one person's story) which is less statistically reliable.</div></div>
+<div class="sq-label">Sample Question 3 — Short Response</div>
+<div class="sq"><p class="sq-text">Explain the difference between denotation and connotation, and explain why word choice matters in persuasive writing. Give ONE example.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer:</strong> Denotation is the literal dictionary definition of a word. Connotation is the emotional or cultural associations it carries. For example, "slim" and "thin" and "scrawny" all denote a lack of body fat, but "slim" has a positive connotation (attractive), while "scrawny" has a negative one (unhealthy). Persuasive writers carefully choose words with the connotations that will most effectively shape how readers feel about the subject.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">When an author writes a text that presents two sides of an issue and then reaches a conclusion, this text structure is BEST described as:</p>
+<ul class="sq-choices"><li><span>(1)</span>Chronological</li><li><span>(2)</span>Problem-solution</li><li><span>(3)</span>Compare-contrast with argument</li><li><span>(4)</span>Cause-effect</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3) Compare-contrast with argument</strong> — Presenting two sides and reaching a conclusion uses the compare/contrast structure to build toward an argumentative claim. Identifying text structure helps you predict where key information will appear and how ideas relate.</div></div>
+<div class="sq-label">Sample Question 5 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">In context, the word "incendiary" in a political speech most likely means:</p>
+<ul class="sq-choices"><li><span>(1)</span>Deliberately arousing strong emotion or controversy</li><li><span>(2)</span>Related to fire safety</li><li><span>(3)</span>Calm and measured</li><li><span>(4)</span>Historically significant</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (1)</strong> — "Incendiary" literally means fire-starting, but in the context of language/politics it means <em>deliberately inflammatory</em> — designed to provoke strong, often angry reactions. Context clues about political speech signal this figurative meaning.</div></div>
+</div></div></div>
+
+<div class="unit-card u3" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">PART 2</span><span class="unit-name">Argument Essay — Writing from Sources</span><span class="unit-pct">~25%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Claim (thesis):</strong> A clear, specific, arguable position — NOT a fact, NOT a question. Must be something reasonable people could disagree with.</li>
+<li><strong>Counterclaim:</strong> Acknowledge the opposing view — then refute it with evidence. Shows intellectual honesty and strengthens your argument.</li>
+<li><strong>Evidence from texts:</strong> Directly quote or closely paraphrase from the provided sources. Cite parenthetically (Document 1) or (Author LastName). Explain how each piece of evidence supports your claim.</li>
+<li><strong>Rhetorical appeals:</strong> Ethos (credibility), Pathos (emotion), Logos (logic/evidence). Effective arguments use all three strategically.</li>
+<li><strong>Essay structure:</strong> Introduction (hook + context + clear thesis) → Body paragraphs (claim + evidence + analysis + transition) → Conclusion (restate argument + broader significance).</li>
+<li><strong>Analysis vs. summary:</strong> Don't just retell what a source says — explain WHY it matters and HOW it supports your specific claim. Analysis = your thinking about the evidence.</li>
+<li><strong>Transitions:</strong> Connect ideas within and between paragraphs — "Furthermore," "In contrast," "This evidence suggests," "Consequently." Avoid "also" and "and" as transitions.</li>
+<li><strong>Formal register:</strong> No contractions, no first person ("I think"), no slang in academic argument essays — use third person and formal diction.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which is the STRONGEST thesis statement for an argument essay?</p>
+<ul class="sq-choices"><li><span>(1)</span>"Social media has both advantages and disadvantages for teenagers."</li><li><span>(2)</span>"This essay will discuss whether social media is good or bad."</li><li><span>(3)</span>"Although social media fosters connection, its algorithmic design promotes anxiety and social comparison, making it a net negative for adolescent mental health."</li><li><span>(4)</span>"Many people use social media every day."</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — A strong thesis is specific, arguable, and previews the structure of the argument. (1) is too vague and balanced. (2) announces the topic, not a position. (4) is a fact, not an argument. (3) takes a clear, specific position with a "although" clause that shows awareness of the counterargument.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">In an argument essay, addressing the counterclaim is important because:</p>
+<ul class="sq-choices"><li><span>(1)</span>It shows you agree with both sides of the issue</li><li><span>(2)</span>It demonstrates intellectual honesty and strengthens your argument by showing you've considered opposing views</li><li><span>(3)</span>The Regents requires exactly three counterarguments</li><li><span>(4)</span>It replaces the need for evidence from sources</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Acknowledging and then refuting the counterclaim shows you've thought rigorously about the issue. It makes your argument more credible (ethos) because you're not ignoring the other side — you're engaging with it and showing why your position is stronger.</div></div>
+<div class="sq-label">Sample Question 3 — Writing Task</div>
+<div class="sq"><p class="sq-text">Rewrite this weak claim as a strong, arguable thesis: "Technology affects education."</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Strong thesis examples:</strong> "While technology provides students with unprecedented access to information, its constant availability creates a culture of distraction that undermines deep learning and critical thinking in schools." OR "Technology, when intentionally integrated into curricula, significantly improves student engagement and academic outcomes compared to traditional lecture-based methods." Notice both are specific, arguable, and signal the direction of the argument.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which sentence demonstrates ANALYSIS rather than summary?</p>
+<ul class="sq-choices"><li><span>(1)</span>"Document 2 says that students who sleep more get better grades."</li><li><span>(2)</span>"According to Document 2, students who sleep 8+ hours score 15% higher on standardized tests; this demonstrates that rest is not a luxury but a biological necessity that schools must accommodate in their schedules."</li><li><span>(3)</span>"The author writes about sleep in Document 2."</li><li><span>(4)</span>"There is a lot of evidence about sleep in the sources."</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Analysis = evidence + your explanation of what it means and why it matters for your argument. (1) is pure summary. (3) is too vague. (4) is useless. (2) quotes specific data, then explains its significance: "this demonstrates that rest is not a luxury but a biological necessity" — that is analysis.</div></div>
+<div class="sq-label">Sample Question 5 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">An author appeals to readers' emotions by sharing a story about a child affected by poverty. This rhetorical strategy is called:</p>
+<ul class="sq-choices"><li><span>(1)</span>Logos</li><li><span>(2)</span>Ethos</li><li><span>(3)</span>Pathos</li><li><span>(4)</span>Anaphora</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3) Pathos</strong> — Pathos appeals to emotion. A personal story, especially about a child, creates empathy and emotional investment. Logos = logic/statistics. Ethos = credibility/authority. Anaphora = repetition of a word/phrase at the beginning of successive sentences (a stylistic device).</div></div>
+</div></div></div>
+
+<div class="unit-card u4" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">PART 3</span><span class="unit-name">Text Analysis Response</span><span class="unit-pct">~15%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>What it is:</strong> You read one text (literary or informational) and write a two-paragraph response analyzing how the author's use of a literary or rhetorical element develops a central idea.</li>
+<li><strong>The formula:</strong> Paragraph 1 — Identify the central idea + the specific technique the author uses to develop it. Paragraph 2 — Explain a different technique or extend your analysis with more evidence.</li>
+<li><strong>Literary elements to discuss:</strong> Characterization, conflict, setting, symbolism, point of view, irony, imagery, tone, diction, structure/pacing.</li>
+<li><strong>Rhetorical elements (for informational texts):</strong> Ethos, pathos, logos, anaphora, parallel structure, contrast, rhetorical questions, evidence types.</li>
+<li><strong>Always use textual evidence:</strong> Every claim must be supported by a direct quote or close paraphrase from the text. Introduce the quote, give the quote, explain the quote.</li>
+<li><strong>Avoid plot summary:</strong> The scorer already read the text. Every sentence must be analytical — explain HOW and WHY the technique creates meaning, not WHAT happens.</li>
+<li><strong>Length and format:</strong> Approximately 2 solid paragraphs, each 6–10 sentences. No introduction or conclusion paragraph needed — just analytical body paragraphs.</li>
+<li><strong>Scoring:</strong> Holistic rubric — Content/Analysis (2 pts) + Command of Evidence (2 pts) + Coherence/Mechanics (2 pts) = 6 pts total.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">In the Part 3 Text Analysis Response, the reader is expected to:</p>
+<ul class="sq-choices"><li><span>(1)</span>Summarize the entire text in detail</li><li><span>(2)</span>Write a five-paragraph essay with introduction and conclusion</li><li><span>(3)</span>Analyze how a literary or rhetorical element develops the central idea, using textual evidence</li><li><span>(4)</span>Give a personal opinion about whether the text is good or bad</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — Part 3 is specifically a <em>literary/rhetorical analysis</em>. You must identify a technique (e.g., symbolism, conflict, pathos) and explain how the author uses it to develop the central idea. Summary earns no credit. Personal opinion is not the task.</div></div>
+<div class="sq-label">Sample Question 2 — Short Response</div>
+<div class="sq"><p class="sq-text">A student writes: "The author uses symbolism of the bird to represent freedom." Revise this sentence to include a claim + evidence + analysis.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Revised:</strong> "The bird serves as a central symbol of the freedom the protagonist desperately seeks; when it escapes its cage, the author writes that it 'disappeared into the white sky, leaving no trace,' mirroring the character's own desire to escape the constraints of her suffocating marriage and forge an independent identity." — Notice: technique + quote + analysis of what it reveals about meaning.</div></div>
+<div class="sq-label">Sample Question 3 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which sentence is MOST analytical (not a summary)?</p>
+<ul class="sq-choices"><li><span>(1)</span>"The main character goes on a journey and learns about herself."</li><li><span>(2)</span>"In paragraph 4, the narrator describes the forest in detail."</li><li><span>(3)</span>"The author's shifting from past to present tense as the narrator recalls the forest creates a sense of unresolved trauma — suggesting that the past intrudes upon the present in a way the narrator cannot control."</li><li><span>(4)</span>"This is a very descriptive passage about nature."</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — It identifies a specific technique (tense shifting), explains its effect (sense of unresolved trauma), and connects it to a larger meaning (the past intruding on the present). That is literary analysis. The others are vague, descriptive, or summary.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Part 3 response is scored on all of the following EXCEPT:</p>
+<ul class="sq-choices"><li><span>(1)</span>Quality of analysis and interpretation</li><li><span>(2)</span>Use of textual evidence</li><li><span>(3)</span>The student's personal agreement with the author's message</li><li><span>(4)</span>Coherence, organization, and language control</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — The rubric evaluates analysis, evidence use, and writing quality — not whether you agree or disagree with the author. Personal opinion is irrelevant to this task. Focus entirely on HOW the author creates meaning through craft choices.</div></div>
+<div class="sq-label">Sample Question 5 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">An author repeatedly uses short, fragmented sentences during a climactic scene. This technique primarily creates:</p>
+<ul class="sq-choices"><li><span>(1)</span>A slow, meditative mood</li><li><span>(2)</span>A sense of urgency, tension, and rapid action</li><li><span>(3)</span>A formal, authoritative tone</li><li><span>(4)</span>A nostalgic, reflective atmosphere</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Short, fragmented sentences speed up the reader's pace, creating urgency and tension. Long, complex sentences slow the reader down and create a meditative or formal effect. Sentence rhythm is a powerful tool for controlling mood and pacing.</div></div>
+</div></div></div>
+
+<div class="unit-card u5" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 5</span><span class="unit-name">Figurative Language &amp; Literary Devices</span><span class="unit-pct">Study all year</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Simile:</strong> Comparison using "like" or "as" — "His voice was like gravel." More literal than metaphor.</li>
+<li><strong>Metaphor:</strong> Direct comparison — "Life is a journey." Extended metaphors run throughout a whole passage.</li>
+<li><strong>Personification:</strong> Giving human traits to non-human things — "The wind whispered secrets."</li>
+<li><strong>Alliteration:</strong> Repetition of consonant sounds at the start of words — "Peter Piper picked." Creates rhythm; draws attention.</li>
+<li><strong>Imagery:</strong> Vivid sensory language (sight, sound, smell, taste, touch) that creates a mental picture — appeals to the senses.</li>
+<li><strong>Symbolism:</strong> An object, person, or place that represents something beyond its literal meaning. Look for repeated images.</li>
+<li><strong>Irony:</strong> Verbal (saying opposite of what you mean), situational (outcome is opposite of what's expected), dramatic (audience knows something characters don't).</li>
+<li><strong>Foreshadowing:</strong> Hints or clues early in a text that suggest later events — creates anticipation and unity.</li>
+<li><strong>Allusion:</strong> A reference to another text, historical event, or cultural knowledge — assumes the reader will recognize it.</li>
+<li><strong>Anaphora:</strong> Repetition of a word/phrase at the beginning of successive sentences — "We shall fight… We shall never surrender." Creates emphasis.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">"The silence stretched between them like a taut wire, ready to snap." This sentence uses:</p>
+<ul class="sq-choices"><li><span>(1)</span>Metaphor and personification</li><li><span>(2)</span>Simile and imagery</li><li><span>(3)</span>Alliteration and symbolism</li><li><span>(4)</span>Irony and foreshadowing</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — "Like a taut wire" is a <strong>simile</strong> (comparison using "like"). The image of a wire "ready to snap" is <strong>imagery</strong> that appeals to both sight and tension/touch — creating a vivid sense of emotional danger in the scene.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">When a reader understands that a character is about to walk into danger that the character themselves doesn't recognize, this is an example of:</p>
+<ul class="sq-choices"><li><span>(1)</span>Verbal irony</li><li><span>(2)</span>Situational irony</li><li><span>(3)</span>Dramatic irony</li><li><span>(4)</span>Foreshadowing</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3) Dramatic irony</strong> — Dramatic irony occurs when the audience/reader knows something the character does not. This creates tension and suspense. Example: In <em>Romeo and Juliet</em>, the audience knows Juliet is alive when Romeo thinks she's dead.</div></div>
+<div class="sq-label">Sample Question 3 — Short Response</div>
+<div class="sq"><p class="sq-text">Identify the literary device in this sentence and explain its effect: "The old house groaned and sighed as the wind moved through its cracked walls."</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Device:</strong> Personification — "groaned and sighed" are human actions given to the house. <strong>Effect:</strong> The personification makes the house seem alive and suffering, mirroring the emotional tone of the scene (perhaps sorrow or age) and creating an eerie, melancholic atmosphere that suggests the house carries the weight of its history.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">"We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields…" (Churchill). The repeated phrase "we shall fight" is an example of:</p>
+<ul class="sq-choices"><li><span>(1)</span>Alliteration</li><li><span>(2)</span>Simile</li><li><span>(3)</span>Anaphora</li><li><span>(4)</span>Symbolism</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3) Anaphora</strong> — Anaphora is the repetition of a word or phrase at the beginning of successive sentences or clauses. Here it creates <em>emphasis, momentum, and emotional power</em> — hammering home the message of determination. Politicians and speeches use anaphora frequently.</div></div>
+<div class="sq-label">Sample Question 5 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Early in a story, a character mentions an old family heirloom — a broken compass. This detail later becomes significant when the character becomes lost. This early mention is an example of:</p>
+<ul class="sq-choices"><li><span>(1)</span>Flashback</li><li><span>(2)</span>Foreshadowing</li><li><span>(3)</span>Allusion</li><li><span>(4)</span>Dramatic irony</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2) Foreshadowing</strong> — The broken compass hints at the character's later loss of direction — both literally (getting lost) and potentially metaphorically (moral or personal confusion). Foreshadowing creates unity in a text and rewards attentive readers.</div></div>
+</div></div></div>
+
+<div class="unit-card u6" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 6</span><span class="unit-name">Grammar, Mechanics &amp; Writing Conventions</span><span class="unit-pct">Every Part</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Subject-verb agreement:</strong> Singular subject → singular verb. Plural → plural. Watch for "neither/nor," "either/or," compound subjects with "and."</li>
+<li><strong>Pronoun-antecedent agreement:</strong> Pronouns must agree with their antecedents in number and gender — "everyone" and "someone" are singular.</li>
+<li><strong>Comma rules:</strong> After introductory phrases; to separate items in a list; between independent clauses with a conjunction (FANBOYS); to set off non-essential clauses.</li>
+<li><strong>Semicolons:</strong> Join two independent clauses without a conjunction. Can also separate items in a list when those items contain commas.</li>
+<li><strong>Apostrophes:</strong> Possessives (the dog's collar) and contractions (it's = it is). "Its" without apostrophe = possessive pronoun — never "it's" for possession.</li>
+<li><strong>Parallel structure:</strong> Items in a list must use the same grammatical form — "She likes swimming, hiking, and to read" is wrong; "swimming, hiking, and reading" is correct.</li>
+<li><strong>Run-on sentences and fragments:</strong> Run-on = two independent clauses joined incorrectly. Fragment = incomplete sentence missing subject or verb.</li>
+<li><strong>Verb tense consistency:</strong> Don't shift tenses without reason within a paragraph. When discussing literature, use present tense.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which sentence is CORRECTLY punctuated?</p>
+<ul class="sq-choices"><li><span>(1)</span>"She finished her essay however she forgot to save it."</li><li><span>(2)</span>"She finished her essay; however, she forgot to save it."</li><li><span>(3)</span>"She finished her essay, however she forgot to save it."</li><li><span>(4)</span>"She finished her essay however, she forgot to save it."</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — "However" is a conjunctive adverb. When joining two independent clauses with a conjunctive adverb, use a semicolon before it and a comma after it: "independent clause; however, independent clause." (1) is a run-on. (3) and (4) are incorrect.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which sentence demonstrates CORRECT parallel structure?</p>
+<ul class="sq-choices"><li><span>(1)</span>"She wanted to read the book, watching the film, and discuss it."</li><li><span>(2)</span>"She wanted to read the book, watch the film, and discuss it."</li><li><span>(3)</span>"She wanted reading the book, watching the film, and to discuss it."</li><li><span>(4)</span>"She wanted to read the book, the film she wanted to watch, and discuss."</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Parallel structure requires the same grammatical form for all items in a series. All three infinitives: "to read, (to) watch, (to) discuss" — parallel. The others mix infinitives with gerunds (reading/watching) inconsistently.</div></div>
+<div class="sq-label">Sample Question 3 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">When writing a literary analysis, which verb tense should you use to describe events in a novel?</p>
+<ul class="sq-choices"><li><span>(1)</span>Past tense — "Hamlet was sad"</li><li><span>(2)</span>Future tense — "Hamlet will be sad"</li><li><span>(3)</span>Present tense — "Hamlet is sad"</li><li><span>(4)</span>Any tense as long as you are consistent</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3) Present tense</strong> — In literary analysis, the convention is to use present tense because the events of a story exist eternally in the text: "Hamlet contemplates suicide," not "Hamlet contemplated suicide." This is the literary present tense convention.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which sentence correctly uses "its" vs. "it's"?</p>
+<ul class="sq-choices"><li><span>(1)</span>"The cat chased it's tail all afternoon."</li><li><span>(2)</span>"Its going to rain tomorrow."</li><li><span>(3)</span>"The company lost its biggest client."</li><li><span>(4)</span>"The tree shed it's leaves early."</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — "Its" (no apostrophe) is the possessive pronoun — "the company's client" = "its client." "It's" (with apostrophe) = "it is." Test: substitute "it is" — if it makes sense, use "it's." If not, use "its." (1), (2), (4) all use "it's" incorrectly.</div></div>
+<div class="sq-label">Sample Question 5 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which sentence contains a dangling modifier?</p>
+<ul class="sq-choices"><li><span>(1)</span>"Running through the park, the trees looked beautiful."</li><li><span>(2)</span>"Running through the park, she noticed the trees were beautiful."</li><li><span>(3)</span>"She noticed the trees were beautiful while running through the park."</li><li><span>(4)</span>"The trees, visible while she ran through the park, were beautiful."</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (1)</strong> — "Running through the park" is a dangling modifier because the subject it modifies (trees) cannot logically be "running through the park." The subject performing the running must immediately follow the phrase. (2), (3), and (4) correctly place "she" as the one running.</div></div>
+</div></div></div>
+
+</div></section>
+
+<!-- LITERARY TERMS -->
+<section class="section" id="concepts">
+<div class="subsection active" id="lt-narrative">
+<div class="section-title">Narrative Elements <span class="label">story structure</span></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Plot</div><div class="card-name">Freytag's Pyramid</div><div class="concept-box">Exposition → Rising Action → Climax → Falling Action → Resolution</div><div class="card-desc">The five stages of plot structure. The climax is the turning point — the moment of highest tension where the central conflict reaches its peak.</div><div class="card-expanded"><div class="tip-box"><strong>Key:</strong> The climax is NOT necessarily the most exciting moment — it's the moment that determines the outcome. Everything after is falling action.</div></div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Character</div><div class="card-name">Dynamic vs. Static</div><div class="concept-box">Dynamic = changes significantly. Static = remains fundamentally unchanged.</div><div class="card-desc">Dynamic characters undergo meaningful internal change. Static characters don't — this can be intentional (showing rigidity) or a flat characterization.</div><div class="card-expanded"><div class="example-box"><strong>Example</strong>Ebenezer Scrooge in A Christmas Carol is dynamic — transforms from miser to generous. A villain who remains purely evil throughout is static.</div></div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">Conflict</div><div class="card-name">Types of Conflict</div><div class="concept-box">Internal (character vs. self) or External (vs. nature, society, person, fate)</div><div class="card-desc">Most complex stories have BOTH internal and external conflict — the external situation mirrors or triggers the internal struggle.</div><div class="card-expanded"><div class="tip-box"><strong>Regents tip:</strong> Always identify BOTH levels of conflict — and explain how they connect to the theme.</div></div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Narration</div><div class="card-name">Point of View</div><div class="concept-box">1st person (I) · 3rd limited (one character's perspective) · 3rd omniscient (all)</div><div class="card-desc">POV determines what the reader can know. First person = intimate but limited. Third omniscient = broad but less intimate.</div><div class="card-expanded"><div class="example-box"><strong>Unreliable narrator:</strong> A first-person narrator who cannot be fully trusted (due to bias, mental state, age, or self-interest) — creates dramatic irony and deeper meaning.</div></div></div>
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Setting</div><div class="card-name">Setting &amp; Atmosphere</div><div class="concept-box">Time, place, and social context — shapes character and conflict</div><div class="card-desc">Setting is not just background decoration — it creates atmosphere, establishes constraints, and often symbolizes the character's emotional state (pathetic fallacy).</div><div class="card-expanded"><div class="example-box"><strong>Pathetic fallacy:</strong> When the external environment reflects the character's inner state — a storm during emotional turmoil, sunshine during resolution.</div></div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Theme</div><div class="card-name">Theme vs. Topic</div><div class="concept-box">Topic = subject. Theme = insight about that subject.</div><div class="card-desc">Topic: "war." Theme: "War reveals both human brutality and extraordinary courage." Theme is always a complete statement — never just one word.</div><div class="card-expanded"><div class="tip-box"><strong>How to find theme:</strong> What does the protagonist learn? What does the ending suggest about human nature? What has changed from beginning to end and why?</div></div></div>
+</div>
+</div>
+
+<div class="subsection" id="lt-figurative">
+<div class="section-title">Figurative Language <span class="label">devices &amp; effects</span></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Comparison</div><div class="card-name">Simile vs. Metaphor</div><div class="concept-box">Simile uses "like" or "as" · Metaphor is a direct comparison</div><div class="card-desc">Simile: "Her laugh was like music." Metaphor: "Her laugh was music." Metaphors feel more direct and emphatic. Extended metaphors develop a comparison throughout a passage.</div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Attribution</div><div class="card-name">Personification</div><div class="concept-box">Giving human qualities to non-human things</div><div class="card-desc">"The storm raged." "The city never sleeps." "The economy breathed a sigh of relief." Makes abstract or inanimate things feel alive and emotionally resonant.</div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">Sound</div><div class="card-name">Alliteration &amp; Assonance</div><div class="concept-box">Alliteration = consonant sounds · Assonance = vowel sounds</div><div class="card-desc">Both create rhythm and draw attention to specific words. Alliteration: "silent, silver streams." Assonance: "the rain in Spain stays mainly on the plain."</div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Meaning</div><div class="card-name">Irony (3 types)</div><div class="concept-box">Verbal · Situational · Dramatic</div><div class="card-desc">Verbal: say opposite of what you mean (sarcasm). Situational: outcome is opposite of what's expected (firefighter's house burns). Dramatic: audience knows what characters don't.</div></div>
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Reference</div><div class="card-name">Allusion</div><div class="concept-box">A reference to another text, historical event, or cultural touchstone</div><div class="card-desc">Authors assume the reader recognizes the allusion — it adds layers of meaning. "He was a real Scrooge" alludes to Dickens. Allusions create depth and resonance.</div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Emphasis</div><div class="card-name">Anaphora</div><div class="concept-box">Repetition of words/phrases at the beginning of successive sentences</div><div class="card-desc">"We shall fight... We shall never surrender..." (Churchill). Creates rhythm, emphasis, and emotional power. Extremely common in speeches and persuasive writing.</div></div>
+</div>
+</div>
+
+<div class="subsection" id="lt-argument">
+<div class="section-title">Argument &amp; Rhetoric <span class="label">persuasion strategies</span></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Rhetorical Appeals</div><div class="card-name">Ethos, Pathos, Logos</div><div class="concept-box">Ethos = credibility · Pathos = emotion · Logos = logic</div><div class="card-desc">Effective arguments use all three. Ethos: "As a 20-year veteran doctor, I can tell you…" Pathos: personal stories, vivid imagery. Logos: statistics, expert evidence, logical reasoning.</div><div class="card-expanded"><div class="tip-box"><strong>Regents tip:</strong> Identify WHICH appeal is being used AND explain its intended effect on the audience.</div></div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Argument Structure</div><div class="card-name">Claim, Evidence, Warrant</div><div class="concept-box">Claim = position · Evidence = support · Warrant = the "so what"</div><div class="card-desc">The warrant explains WHY the evidence supports the claim. Without the warrant, you have summary, not argument. Always ask: "So what does this evidence prove?"</div><div class="card-expanded"><div class="example-box"><strong>Example</strong>Claim: Schools should start later. Evidence: Studies show teens need 9 hours of sleep. Warrant: Since most teens get only 7 hours, earlier start times create a sleep deficit that impairs learning.</div></div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">Fallacies</div><div class="card-name">Common Logical Fallacies</div><div class="concept-box">Errors in reasoning that weaken an argument</div><div class="card-desc">Ad hominem: attack the person, not the idea. Straw man: misrepresent the opposing view. Slippery slope: one event inevitably leads to an extreme. False dichotomy: only two options when more exist.</div><div class="card-expanded"><div class="tip-box"><strong>On the Regents:</strong> If asked to evaluate an argument's weakness, look for logical fallacies in the evidence or reasoning.</div></div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Evidence</div><div class="card-name">Types of Evidence</div><div class="concept-box">Statistical · Expert testimony · Anecdotal · Historical examples</div><div class="card-desc">Statistics = logos (most powerful for factual claims). Expert testimony = ethos. Anecdote = pathos (humanizes abstract issues). Historical = logos (precedent). Always evaluate credibility of source.</div></div>
+</div>
+</div>
+
+<div class="subsection" id="lt-structure">
+<div class="section-title">Structure &amp; Style <span class="label">craft choices</span></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Sentence-Level</div><div class="card-name">Sentence Length &amp; Rhythm</div><div class="concept-box">Short sentences = urgency · Long sentences = complexity, meditation</div><div class="card-desc">Authors vary sentence length deliberately. A short sentence after long ones creates emphasis. Fragments can be used for dramatic effect ("Nothing. Then silence.").</div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Diction</div><div class="card-name">Word Choice &amp; Connotation</div><div class="concept-box">Denotation = literal meaning · Connotation = emotional associations</div><div class="card-desc">"Slim/thin/scrawny" — same denotation, very different connotations. Formal diction vs. colloquial diction signals different attitudes and audiences.</div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">Text</div><div class="card-name">Text Structure Types</div><div class="concept-box">Cause-effect · Problem-solution · Compare-contrast · Chronological · Description</div><div class="card-desc">Identifying structure helps predict where key information appears. Signal words: "consequently" (cause-effect), "similarly/however" (compare-contrast), "first/then/finally" (chronological).</div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Tone</div><div class="card-name">Tone Words</div><div class="concept-box">The author's attitude — revealed through diction, imagery, and syntax</div><div class="card-desc">Examples: sardonic, reverent, melancholic, urgent, nostalgic, ambivalent, indignant, contemplative. Use precise tone words — "sad" is too vague; "elegiac" or "melancholic" is precise.</div><div class="card-expanded"><div class="tip-box"><strong>Common tone words for Regents:</strong> Cynical, nostalgic, reverent, satirical, indignant, somber, wistful, detached, urgent, contemplative, ambiguous.</div></div></div>
+</div>
+</div>
+</section>
+
+<!-- WRITING SKILLS -->
+<section class="section" id="writing">
+<div class="section-title">Writing Skills &amp; Strategies <span class="label">essay craft</span></div>
+<div class="info-banner"><span style="font-size:1rem;flex-shrink:0">✍️</span><div>The Regents tests your ability to write a coherent, evidence-based argument and a literary analysis. These strategies will help you score full credit.</div></div>
+
+<div class="subsection-title">Strong Thesis Statements</div>
+<table class="ref-table">
+<tr><th>Type</th><th>Weak Example</th><th>Strong Example</th></tr>
+<tr><td>Argument</td><td>"Social media is good and bad."</td><td>"While social media builds community, its design prioritizes engagement over wellbeing, making it harmful for adolescent mental health."</td></tr>
+<tr><td>Analysis</td><td>"The author uses many techniques."</td><td>"Through shifting tense and fragmented syntax, the author creates a sense of unresolved trauma that reveals the narrator's inability to escape the past."</td></tr>
+<tr><td>Too vague</td><td>"Technology affects us."</td><td>"Smartphone dependency has eroded teenagers' capacity for sustained attention, with measurable effects on academic performance and interpersonal communication."</td></tr>
+</table>
+
+<div class="subsection-title">Integrating Textual Evidence</div>
+<table class="ref-table">
+<tr><th>Step</th><th>What to Write</th><th>Example</th></tr>
+<tr><td>Introduce</td><td>Name the source/author context</td><td>"In Document 2, researchers from Stanford University note that…"</td></tr>
+<tr><td>Quote/Paraphrase</td><td>Give the specific evidence</td><td>"...students who sleep fewer than 7 hours score 15% lower on standardized tests."</td></tr>
+<tr><td>Explain</td><td>Connect evidence to your claim</td><td>"This demonstrates that sleep deprivation directly impairs academic performance — meaning school start times are a public health issue, not merely a scheduling preference."</td></tr>
+</table>
+
+<div class="subsection-title">Useful Transition Words</div>
+<table class="ref-table">
+<tr><th>Purpose</th><th>Transitions to Use</th></tr>
+<tr><td>Adding evidence</td><td>Furthermore, In addition, Moreover, Additionally, Similarly</td></tr>
+<tr><td>Contrasting</td><td>However, Nevertheless, In contrast, On the other hand, Conversely</td></tr>
+<tr><td>Cause/Effect</td><td>Consequently, As a result, Therefore, Thus, Hence, This suggests</td></tr>
+<tr><td>Counterclaim</td><td>Although, While some argue, Opponents contend, It is true that…however</td></tr>
+<tr><td>Concluding</td><td>Ultimately, In conclusion, Therefore, Taken together, The evidence suggests</td></tr>
+</table>
+
+<div class="subsection-title">Scoring Rubric Summary — Part 2 Argument Essay</div>
+<table class="ref-table">
+<tr><th>Criteria</th><th>Score 4 (Excellent)</th><th>Score 2 (Developing)</th></tr>
+<tr><td>Content &amp; Analysis</td><td>Insightful claim, sophisticated analysis, addresses complexity and counterclaim</td><td>Claim present but underdeveloped; analysis stays at surface level; counterclaim missing or weak</td></tr>
+<tr><td>Command of Evidence</td><td>Evidence is specific, integrated smoothly, cited correctly, and thoroughly explained</td><td>Evidence present but weakly connected to claim; over-summarizes sources</td></tr>
+<tr><td>Coherence &amp; Language</td><td>Strong organization, varied syntax, precise vocabulary, few errors</td><td>Basic organization, repetitive sentence structure, imprecise word choice</td></tr>
+</table>
+</section>
+
+<!-- FLASH QUIZ -->
+<section class="section" id="quiz">
+<div class="section-title">Flash Quiz <span class="label">tap to reveal</span></div>
+<p class="quiz-hint">Tap any card to flip it and reveal the answer</p>
+<div class="quiz-grid" id="quizGrid"></div>
+<button class="shuffle-btn" onclick="shuffleQuiz()">↺ Shuffle Cards</button>
+</section>
+
+<!-- QUICK REF -->
+<section class="section" id="refsheet">
+<div class="section-title">Quick Reference <span class="label">all key terms at a glance</span></div>
+<div class="subsection-title">Literary Devices</div>
+<table class="ref-table">
+<tr><th>Device</th><th>Definition</th><th>Example</th></tr>
+<tr><td>Simile</td><td>Comparison using "like" or "as"</td><td>"Life is like a box of chocolates."</td></tr>
+<tr><td>Metaphor</td><td>Direct comparison (no like/as)</td><td>"Life is a journey."</td></tr>
+<tr><td>Personification</td><td>Human qualities to non-human things</td><td>"The wind whispered."</td></tr>
+<tr><td>Imagery</td><td>Vivid sensory language</td><td>"The bitter cold bit at her fingertips."</td></tr>
+<tr><td>Symbolism</td><td>Object represents something beyond itself</td><td>Green light in Gatsby = American Dream</td></tr>
+<tr><td>Irony (verbal)</td><td>Saying opposite of what you mean</td><td>Calling a disaster "just perfect."</td></tr>
+<tr><td>Irony (situational)</td><td>Opposite of expected outcome</td><td>Fire station burns down.</td></tr>
+<tr><td>Irony (dramatic)</td><td>Audience knows what character doesn't</td><td>Romeo doesn't know Juliet is alive.</td></tr>
+<tr><td>Foreshadowing</td><td>Hints of future events</td><td>Broken compass hints at getting lost later.</td></tr>
+<tr><td>Allusion</td><td>Reference to another text/event/culture</td><td>"He was a real Romeo."</td></tr>
+<tr><td>Anaphora</td><td>Repetition at beginning of successive sentences</td><td>"We shall fight…We shall never surrender."</td></tr>
+<tr><td>Alliteration</td><td>Repetition of beginning consonant sounds</td><td>"Peter Piper picked…"</td></tr>
+</table>
+<div class="subsection-title">Rhetorical Appeals</div>
+<table class="ref-table">
+<tr><th>Appeal</th><th>Type</th><th>How it Works</th></tr>
+<tr><td>Ethos</td><td>Credibility</td><td>"As a doctor with 20 years of experience…" — builds trust</td></tr>
+<tr><td>Pathos</td><td>Emotion</td><td>Personal stories, vivid imagery, emotional language — creates feeling</td></tr>
+<tr><td>Logos</td><td>Logic</td><td>Statistics, expert evidence, logical reasoning — appeals to reason</td></tr>
+</table>
+<div class="subsection-title">Exam Format</div>
+<table class="ref-table">
+<tr><th>Part</th><th>Task</th><th>Points</th></tr>
+<tr><td>Part 1 (1A)</td><td>Read 3 literary passages; 24 multiple choice + 2 written responses</td><td>44 pts</td></tr>
+<tr><td>Part 2</td><td>Read 4 informational texts; write a full argument essay using sources</td><td>24 pts</td></tr>
+<tr><td>Part 3</td><td>Read 1 text; write a 2-paragraph literary/rhetorical analysis</td><td>8 pts</td></tr>
+</table>
+<div class="subsection-title">Grammar Quick Reference</div>
+<table class="ref-table">
+<tr><th>Rule</th><th>Correct</th><th>Incorrect</th></tr>
+<tr><td>Its vs. It's</td><td>"The dog wagged its tail." / "It's raining."</td><td>"The dog wagged it's tail."</td></tr>
+<tr><td>Semicolons</td><td>"I studied; I passed."</td><td>"I studied, I passed." (comma splice)</td></tr>
+<tr><td>Parallel structure</td><td>"She likes reading, hiking, and swimming."</td><td>"She likes reading, hiking, and to swim."</td></tr>
+<tr><td>Literary present tense</td><td>"Hamlet contemplates suicide."</td><td>"Hamlet contemplated suicide."</td></tr>
+<tr><td>Apostrophe for possession</td><td>"The author's purpose" / "the authors' purposes"</td><td>"The authors purpose"</td></tr>
+</table>
+</section>
+
+<!-- GAME -->
+<section class="section" id="game">
+<div id="gm-wrap">
+<div id="gm-topbar">
+  <div class="gm-brand">📝 Sophia's <span>ELA</span> Game</div>
+  <div id="gm-stats">
+    <div class="gm-stat"><div class="gm-stat-val" id="gm-score">0</div><div class="gm-stat-lbl">Score</div></div>
+    <div class="gm-stat"><div class="gm-stat-val" id="gm-streak">0</div><div class="gm-stat-lbl">Streak</div></div>
+    <div id="gm-fire">🔥</div>
+    <div class="gm-stat"><div class="gm-stat-val" id="gm-ratio">0/0</div><div class="gm-stat-lbl">Correct</div></div>
+  </div>
+</div>
+<div id="gm-timerbar-wrap"><div id="gm-timerbar"></div></div>
+<div id="gm-modescreen">
+  <h2>Choose Your Mode</h2>
+  <p style="color:var(--mid);font-size:.9rem;text-align:center">60+ ELA questions. New mix every round!</p>
+  <div class="gm-mode-grid">
+    <div class="gm-mode-card selected" data-mode="blitz" onclick="gmSel(this)"><div class="gm-mode-icon">⚡</div><div class="gm-mode-name">Blitz</div><div class="gm-mode-desc">15 sec/question</div></div>
+    <div class="gm-mode-card" data-mode="standard" onclick="gmSel(this)"><div class="gm-mode-icon">📚</div><div class="gm-mode-name">Standard</div><div class="gm-mode-desc">30 sec/question</div></div>
+    <div class="gm-mode-card" data-mode="survival" onclick="gmSel(this)"><div class="gm-mode-icon">❤️</div><div class="gm-mode-name">Survival</div><div class="gm-mode-desc">3 lives only</div></div>
+    <div class="gm-mode-card" data-mode="endless" onclick="gmSel(this)"><div class="gm-mode-icon">♾️</div><div class="gm-mode-name">Endless</div><div class="gm-mode-desc">No timer</div></div>
+  </div>
+  <button id="gm-start-btn" onclick="gmStart()">Start Game →</button>
+</div>
+<div id="gm-gamescreen">
+  <div id="gm-qnum"></div>
+  <div id="gm-cat">Loading…</div>
+  <div id="gm-qcard"><div id="gm-qtext"></div></div>
+  <button id="gm-hintbtn" onclick="gmHint()">💡 Show hint</button>
+  <div id="gm-hint"></div>
+  <div id="gm-pups">
+    <button class="gm-pu" id="gm-p50" onclick="gmP50()">✂️ 50/50 (2)</button>
+    <button class="gm-pu" id="gm-psk" onclick="gmPSkip()">⏭ Skip (2)</button>
+    <button class="gm-pu" id="gm-pfr" onclick="gmPFreeze()">🧊 Freeze (2)</button>
+  </div>
+  <div id="gm-choices"></div>
+  <div id="gm-explain"></div>
+  <button id="gm-nextbtn" onclick="gmNext()">Next Question →</button>
+</div>
+<div id="gm-endscreen">
+  <div class="gm-end-grade" id="gm-end-emoji"></div>
+  <h2 id="gm-end-title"></h2>
+  <p id="gm-end-msg" style="color:var(--mid);font-size:.88rem;margin:.3rem 0 .8rem"></p>
+  <div class="gm-end-stats">
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-score"></div><div class="gm-end-stat-lbl">Score</div></div>
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-acc"></div><div class="gm-end-stat-lbl">Accuracy</div></div>
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-str"></div><div class="gm-end-stat-lbl">Best Streak</div></div>
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-time"></div><div class="gm-end-stat-lbl">Avg Time</div></div>
+  </div>
+  <button id="gm-replaybtn" onclick="gmMenu()">Play Again 🎮</button>
+</div>
+<div id="gm-fboverlay"><div id="gm-fbmsg"></div></div>
+</div>
+</section>
+</main>
+
+<script>
+function showPrimary(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#primaryNav .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  var nav=document.getElementById('secondaryNav');
+  if(id==='concepts'){nav.classList.add('visible');showSubtab('kc-narrative',nav.querySelector('.subtab-btn'));}
+  else nav.classList.remove('visible');
+  if(id==='quiz') buildQuiz();
+  window.scrollTo(0,0);
+}
+function showSubtab(id,btn){
+  document.querySelectorAll('#concepts .subsection').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#secondaryNav .subtab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleUnit(el){
+  var isOpen=el.classList.contains('open');
+  document.querySelectorAll('.unit-card.open').forEach(c=>c.classList.remove('open'));
+  if(!isOpen) el.classList.add('open');
+}
+function toggleKC(el){el.classList.toggle('open');}
+function revealAns(btn,e){
+  e.stopPropagation();
+  var ans=btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent=ans.classList.contains('show')?'Hide Answer':'Show Answer';
+}
+
+// FLASH QUIZ
+var quizData=[
+  {q:"What is a theme?",a:"A universal message or insight about life expressed through the text",note:"Goes beyond plot — it's what the author wants you to understand"},
+  {q:"What is the difference between a simile and a metaphor?",a:"Simile uses 'like' or 'as'; metaphor makes a direct comparison",note:"Simile: 'brave as a lion' / Metaphor: 'He is a lion'"},
+  {q:"Define 'point of view' in a narrative.",a:"The perspective from which a story is told (1st, 2nd, 3rd person)",note:"1st = I/we; 3rd limited = he/she; 3rd omniscient = all-knowing narrator"},
+  {q:"What is the purpose of a thesis statement in an argument essay?",a:"States the main claim/argument that the essay will prove",note:"Must be debatable, specific, and placed in the introduction"},
+  {q:"What are the three rhetorical appeals?",a:"Ethos (credibility), Pathos (emotion), Logos (logic)",note:"Every argument uses at least one of these"},
+  {q:"What is textual evidence?",a:"A direct quote or paraphrase from the text used to support a claim",note:"Always introduce, quote, and explain evidence (ICE method)"},
+  {q:"What does 'tone' mean in a literary text?",a:"The author's attitude toward the subject or audience",note:"Expressed through word choice (diction), imagery, and structure"},
+  {q:"What is foreshadowing?",a:"Hints or clues about events that will happen later in the story",note:"Builds suspense and gives the story deeper meaning on re-read"},
+  {q:"What is the difference between explicit and implicit meaning?",a:"Explicit = directly stated; implicit = implied, must be inferred",note:"Most literary analysis involves inferring implicit meaning"},
+  {q:"What is a 'counterclaim' in an argument essay?",a:"An opposing viewpoint that you acknowledge and then refute",note:"Including counterclaim makes your argument stronger"},
+  {q:"Define 'irony' (all three types).",a:"Verbal (saying opposite of meaning), Situational (opposite of expected), Dramatic (audience knows what character doesn't)",note:"All three create tension and deeper meaning"},
+  {q:"What is the ICE method for using evidence?",a:"Introduce the evidence, give the Citation/quote, Explain how it supports your claim",note:"Never drop a quote without explaining it"},
+  {q:"What does 'diction' mean?",a:"The author's specific word choice and its effect on tone and meaning",note:"Connotation vs. denotation — words carry emotional weight beyond literal meaning"},
+  {q:"What is a central idea (informational text)?",a:"The most important point the author makes about the topic",note:"Similar to 'theme' in fiction; must be supported by key details"},
+  {q:"What is anaphora?",a:"Repetition of a word or phrase at the beginning of successive sentences",note:"'We shall fight... We shall never surrender.' — Churchill"},
+  {q:"What is the difference between argument and evidence?",a:"Argument = your claim/interpretation; Evidence = the facts/quotes that prove it",note:"Evidence without explanation is not an argument"},
+  {q:"What is characterization?",a:"How the author develops and reveals a character's personality",note:"Direct (told outright) vs. Indirect (shown through actions, speech, thoughts)"},
+  {q:"What does 'structural choice' mean in literary analysis?",a:"How the author organizes the text (sentence length, paragraph order, transitions, etc.) and why",note:"Short sentences = urgency; flashbacks = contrasting past vs. present"},
+  {q:"What is a 'text-based response'?",a:"An answer that uses direct evidence from the text to support your interpretation",note:"Every claim must be anchored in the text — not personal opinion alone"},
+  {q:"What is 'literary present tense'?",a:"Writing about literature using present tense ('Hamlet says,' not 'Hamlet said')",note:"Standard in all literary analysis — treat the text as always happening now"},
+];
+var shuffledQuiz=quizData.slice();
+function buildQuiz(){
+  var grid=document.getElementById('quizGrid');grid.innerHTML='';
+  shuffledQuiz.forEach(function(item){
+    var card=document.createElement('div');card.className='flip-card';
+    card.innerHTML='<div class="flip-inner"><div class="flip-front"><div class="q-label">What is it?</div><div class="q-text">'+item.q+'</div></div><div class="flip-back"><div class="a-formula">'+item.a+'</div><div class="a-name">'+item.note+'</div></div></div>';
+    card.addEventListener('click',function(){card.classList.toggle('flipped');});
+    grid.appendChild(card);
+  });
+}
+function shuffleQuiz(){shuffledQuiz=shuffledQuiz.sort(()=>Math.random()-.5);document.querySelectorAll('.flip-card').forEach(c=>c.classList.remove('flipped'));buildQuiz();}
+
+// GAME
+var QB=[
+  {cat:"Literary Devices",q:"Which literary device is used in: 'The wind screamed through the empty streets'?",c:["Simile","Personification","Metaphor","Alliteration"],a:1,h:"The wind is being given a human action.",x:"<strong>Personification</strong> gives human qualities or actions to non-human things. 'Screamed' is a human action assigned to wind, creating vivid imagery and atmosphere."},
+  {cat:"Literary Devices",q:"'Her smile was a ray of sunshine' is an example of:",c:["Simile","Irony","Metaphor","Symbolism"],a:2,h:"There's no 'like' or 'as' — it's a direct comparison.",x:"<strong>Metaphor</strong> directly compares two unlike things without using 'like' or 'as.' The smile IS sunshine — equating her warmth/brightness with the sun."},
+  {cat:"Literary Devices",q:"Which device creates tension by hinting at events that will happen later in the story?",c:["Flashback","Foreshadowing","Symbolism","Allusion"],a:1,h:"It's about what's coming — not what happened.",x:"<strong>Foreshadowing</strong> plants clues about future events, creating suspense and making re-reads rewarding. Example: a character finding a gun in act 1 hints at violence later."},
+  {cat:"Literary Devices",q:"When a character says 'Oh great, another Monday' and means the opposite, this is:",c:["Situational irony","Dramatic irony","Verbal irony","Hyperbole"],a:2,h:"They're saying one thing but meaning another.",x:"<strong>Verbal irony</strong> occurs when someone says the opposite of what they mean — often sarcastically. 'Oh great' when things are bad is verbal irony."},
+  {cat:"Literary Devices",q:"A green light in a novel representing hope and the American Dream is an example of:",c:["Foreshadowing","Imagery","Irony","Symbolism"],a:3,h:"The object represents something beyond its literal meaning.",x:"<strong>Symbolism</strong> is when an object, color, or image represents a deeper concept. In <em>The Great Gatsby</em>, the green light symbolizes Gatsby's unattainable dreams."},
+  {cat:"Literary Devices",q:"'She sells seashells by the seashore' is an example of:",c:["Assonance","Alliteration","Anaphora","Onomatopoeia"],a:1,h:"Focus on the repeated beginning consonant sound.",x:"<strong>Alliteration</strong> repeats the same consonant sound at the beginning of successive words ('s' sound here). It creates rhythm and musicality in language."},
+  {cat:"Literary Devices",q:"In Romeo and Juliet, when the audience knows Juliet is alive but Romeo thinks she's dead, this is:",c:["Verbal irony","Situational irony","Dramatic irony","Tragic flaw"],a:2,h:"The audience knows something the character doesn't.",x:"<strong>Dramatic irony</strong> occurs when the audience knows information that a character doesn't. This creates tension and heartbreak — we watch Romeo make a fatal mistake we can't prevent."},
+  {cat:"Argument Writing",q:"The purpose of a thesis statement in an argument essay is to:",c:["Summarize the entire text","State your main debatable claim","Provide background information","List all your evidence"],a:1,h:"It tells the reader exactly what you're going to argue and prove.",x:"A <strong>thesis statement</strong> states your main argument — it must be debatable (not a fact), specific, and provable. It's the foundation that your entire essay proves."},
+  {cat:"Argument Writing",q:"Which rhetorical appeal relies on statistics, data, and logical reasoning?",c:["Ethos","Pathos","Logos","Kairos"],a:2,h:"Logic, facts, reason — think 'logical'.",x:"<strong>Logos</strong> appeals to logic and reason using evidence like statistics, expert data, and logical arguments. 'Studies show that 80% of students who study daily improve their grades' is logos."},
+  {cat:"Argument Writing",q:"'As a doctor with 20 years of experience...' uses which rhetorical appeal?",c:["Pathos","Logos","Ethos","Anaphora"],a:2,h:"The speaker is establishing their credibility.",x:"<strong>Ethos</strong> builds trust by establishing the speaker's credibility, expertise, or moral character. Credentials, experience, and fair representation of opposing views all build ethos."},
+  {cat:"Argument Writing",q:"A counterclaim in an argument essay is:",c:["Your strongest supporting evidence","An opposing viewpoint you acknowledge and refute","The conclusion of your essay","A direct quote from a source"],a:1,h:"It's the 'other side' — but you address it to strengthen your argument.",x:"Including a <strong>counterclaim</strong> strengthens your argument by showing you've considered opposing views. You acknowledge the opposition, then explain why your argument is still more valid."},
+  {cat:"Argument Writing",q:"The ICE method for using evidence stands for:",c:["Introduce, Copy, Evaluate","Identify, Connect, Explain","Introduce, Cite, Explain","Include, Clarify, Evaluate"],a:2,h:"It's a three-step method: set up the quote, give it, then analyze it.",x:"<strong>ICE = Introduce, Cite, Explain.</strong> Always introduce who's speaking before a quote, give the citation, then explain HOW it proves your point. Never drop a quote without analysis."},
+  {cat:"Argument Writing",q:"Which transition word signals a COUNTERARGUMENT?",c:["Furthermore","Therefore","However","Similarly"],a:2,h:"It introduces an opposing or contrasting idea.",x:"<strong>'However'</strong> signals a contrast or opposing view — perfect for introducing a counterclaim. Other counterargument signals: 'Although,' 'While,' 'On the other hand,' 'Critics argue.'"},
+  {cat:"Reading Skills",q:"The 'central idea' of an informational text is best described as:",c:["A fact stated in the first paragraph","The author's most important point supported by evidence throughout","The topic sentence of the first paragraph","A summary of all the details"],a:1,h:"It's the big message — not just the topic.",x:"The <strong>central idea</strong> is the author's most important point about the topic — what they want you to understand. It must be supported by key details throughout. Don't confuse topic ('climate change') with central idea ('climate change requires urgent international action')."},
+  {cat:"Reading Skills",q:"When a question asks for 'implicit' meaning, it wants you to:",c:["Find a direct quote","Summarize the plot","Make an inference based on evidence","Identify the author's purpose"],a:2,h:"It's not stated outright — you have to read between the lines.",x:"<strong>Implicit meaning</strong> is not directly stated — you must <strong>infer</strong> it from clues in the text. This is different from explicit meaning (directly stated). Most literary analysis involves reading implicit meaning."},
+  {cat:"Reading Skills",q:"'Sourcing' a document means examining:",c:["The font and layout","The author, date, purpose, and how these affect reliability","The length and vocabulary level","Whether it uses statistics"],a:1,h:"Think: WHO wrote this, WHEN, and WHY does that matter?",x:"<strong>Sourcing</strong> means analyzing who created a document, when, for what purpose, and what biases they might have. A speech by a government official has a different purpose than a letter from a refugee — both are evidence, but context matters."},
+  {cat:"Reading Skills",q:"When analyzing an author's structural choices, you should explain:",c:["What the words mean literally","Why the author organized the text this way and what effect it creates","How long each paragraph is","The spelling and grammar choices"],a:1,h:"'Why did the author choose this?' — then explain the effect.",x:"<strong>Structural analysis</strong> means examining how the author organized the text and WHY. Short sentences create urgency. Flashbacks contrast past and present. A shift from optimistic to dark tone signals a turning point. Always connect structure to meaning."},
+  {cat:"Reading Skills",q:"In the NYS ELA Regents Part 2, you must write:",c:["A personal narrative","A text analysis of one passage","An argument essay drawing on multiple informational sources","A summary of a literary text"],a:2,h:"Part 2 is argument — using informational sources.",x:"<strong>Part 2</strong> requires a full <strong>argument essay</strong> drawing on 4 informational texts. You must take a position, support it with evidence from the texts, acknowledge a counterclaim, and demonstrate strong writing skills."},
+  {cat:"Grammar",q:"Which sentence uses the semicolon correctly?",c:["I studied; because I wanted to pass.","I studied; I was ready for the exam.","I studied; and I passed.","I studied; for the test"],a:1,h:"A semicolon joins two complete, related sentences.",x:"A <strong>semicolon</strong> joins two complete, independent clauses that are closely related. Never use it before 'because,' 'and,' or other conjunctions. 'I studied; I was ready' = two complete sentences joined correctly."},
+  {cat:"Grammar",q:"Which sentence demonstrates parallel structure?",c:["She likes to run, swimming, and biking.","She likes running, to swim, and biking.","She likes running, swimming, and biking.","She likes to run, swim, and liked biking."],a:2,h:"All items in a list should follow the same grammatical form.",x:"<strong>Parallel structure</strong> means all items in a list follow the same grammatical pattern. 'Running, swimming, biking' — all gerunds (-ing form). Mixing 'to run' with 'swimming' breaks parallelism."},
+  {cat:"Grammar",q:"'The author's purpose' vs 'the authors' purposes' — what's the difference?",c:["No difference — both are correct","One author vs. multiple authors","One purpose vs. multiple purposes","Both are grammatically incorrect"],a:1,h:"The apostrophe placement tells you how many authors there are.",x:"<strong>Apostrophe placement</strong> shows possession: 'author's' = one author; 'authors'' = multiple authors. This is a common error on exams — always check whether you're referring to one or many."},
+  {cat:"Grammar",q:"In literary analysis, you should write:",c:["In past tense ('Hamlet said')","In present tense ('Hamlet says')","In future tense ('Hamlet will say')","In whatever tense feels right"],a:1,h:"Treat the text as always happening NOW.",x:"<strong>Literary present tense</strong> is the standard for all literary analysis. The text exists in an eternal present — 'Hamlet contemplates suicide,' not 'contemplated.' This is a professional convention all writers must follow."},
+  {cat:"Figurative Language",q:"'I've told you a million times' is an example of:",c:["Simile","Alliteration","Hyperbole","Onomatopoeia"],a:2,h:"It's an extreme exaggeration for effect.",x:"<strong>Hyperbole</strong> is deliberate exaggeration used for emphasis or humor. 'A million times' doesn't mean literally one million — it emphasizes extreme repetition. It's not meant to be taken literally."},
+  {cat:"Figurative Language",q:"Words like 'buzz,' 'crash,' 'sizzle,' and 'hiss' are examples of:",c:["Alliteration","Imagery","Onomatopoeia","Assonance"],a:2,h:"These words sound like what they describe.",x:"<strong>Onomatopoeia</strong> is when a word's sound imitates the thing it describes. 'Buzz' sounds like a bee; 'crash' sounds like impact. It makes writing more vivid and sensory."},
+  {cat:"Figurative Language",q:"An 'allusion' in a text refers to:",c:["A visual image the reader creates","A reference to another work, event, or cultural knowledge","A comparison using 'like' or 'as'","A repeated sound pattern"],a:1,h:"It assumes the reader knows something outside this text.",x:"An <strong>allusion</strong> is an indirect reference to another text, historical event, or cultural knowledge. 'He was a real Romeo' alludes to Shakespeare. Allusions add depth by bringing in external associations — but only work if the reader shares the reference."},
+];
+
+var gmMode='blitz',gmScore=0,gmStreak=0,gmBestStreak=0,gmCorrect=0,gmTotal=0;
+var gmLives=3,gmFrozen=false,gmAnswered=false;
+var gmTimerInterval=null,gmTimerSec=30;
+var gmTimeUsed=[],gmStartTime=0;
+var gmUsed=new Set(),gmCurQ=null,gmQCount=0;
+var gmPU={fifty:2,skip:2,freeze:2};
+
+function gmSel(el){document.querySelectorAll('.gm-mode-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');gmMode=el.dataset.mode;}
+function gmGetLim(){return gmMode==='blitz'?15:gmMode==='standard'?30:gmMode==='survival'?25:0;}
+
+function gmStart(){
+  gmScore=0;gmStreak=0;gmBestStreak=0;gmCorrect=0;gmTotal=0;gmLives=3;gmQCount=0;
+  gmUsed=new Set();gmTimeUsed=[];gmPU={fifty:2,skip:2,freeze:2};
+  gmUpdPU();
+  document.getElementById('gm-modescreen').style.display='none';
+  document.getElementById('gm-endscreen').style.display='none';
+  document.getElementById('gm-gamescreen').style.display='block';
+  gmUpdSt();gmNext();
+}
+
+function gmPick(){
+  var avail=QB.map((_,i)=>i).filter(i=>!gmUsed.has(i));
+  if(avail.length===0){gmUsed=new Set();avail=QB.map((_,i)=>i);}
+  var idx=avail[Math.floor(Math.random()*avail.length)];gmUsed.add(idx);return QB[idx];
+}
+
+function gmNext(){
+  gmQCount++;
+  if(gmMode!=='endless'&&gmMode!=='survival'&&gmQCount>25){gmQCount=0;gmEnd();return;}
+  if(gmMode==='survival'&&gmLives<=0){gmEnd();return;}
+  gmAnswered=false;gmFrozen=false;clearInterval(gmTimerInterval);
+  gmCurQ=gmPick();gmTotal++;gmStartTime=Date.now();
+  document.getElementById('gm-cat').textContent=gmCurQ.cat;
+  document.getElementById('gm-qnum').textContent='Question '+gmTotal+(gmMode==='survival'?' · '+'❤️'.repeat(gmLives):'');
+  document.getElementById('gm-qtext').textContent=gmCurQ.q;
+  document.getElementById('gm-hint').style.display='none';
+  document.getElementById('gm-hintbtn').style.display='block';
+  document.getElementById('gm-explain').style.display='none';
+  document.getElementById('gm-nextbtn').style.display='none';
+  var ch=document.getElementById('gm-choices');ch.innerHTML='';
+  var sh=gmCurQ.c.map((c,i)=>({t:c,o:i})).sort(()=>Math.random()-.5);
+  gmCurQ._sh=sh;
+  sh.forEach(function(opt){
+    var btn=document.createElement('button');btn.className='gm-ch';btn.textContent=opt.t;
+    btn.onclick=function(){gmChk(opt.o,btn);};ch.appendChild(btn);
+  });
+  var lim=gmGetLim();
+  if(lim>0){
+    gmTimerSec=lim;
+    document.getElementById('gm-timerbar').style.width='100%';document.getElementById('gm-timerbar').style.background='var(--gold)';
+    gmTimerInterval=setInterval(function(){
+      if(gmFrozen)return;gmTimerSec-=.05;
+      var pct=Math.max(0,gmTimerSec/lim*100);
+      document.getElementById('gm-timerbar').style.width=pct+'%';
+      document.getElementById('gm-timerbar').style.background=pct<30?'#dc2626':pct<60?'#f59e0b':'var(--gold)';
+      if(gmTimerSec<=0){clearInterval(gmTimerInterval);gmTimeout();}
+    },50);
+  } else {document.getElementById('gm-timerbar').style.width='100%';}
+  gmUpdPU();
+}
+
+function gmTimeout(){if(gmAnswered)return;gmAnswered=true;gmStreak=0;gmFB('⏰');gmReveal(false);}
+
+function gmChk(orig,btn){
+  if(gmAnswered)return;gmAnswered=true;clearInterval(gmTimerInterval);
+  var el=(Date.now()-gmStartTime)/1000;gmTimeUsed.push(el);
+  var ok=orig===gmCurQ.a;
+  if(ok){btn.classList.add('correct');gmCorrect++;gmStreak++;if(gmStreak>gmBestStreak)gmBestStreak=gmStreak;
+    var bonus=Math.max(0,10-Math.floor(el));gmScore+=10+bonus+(gmStreak>=3?5:0);
+    gmFB(gmStreak>=5?'🔥🔥':'✅');if(gmStreak>=3)gmBurst();
+    var fire=document.getElementById('gm-fire');fire.classList.remove('pop');requestAnimationFrame(()=>fire.classList.add('pop'));
+  } else {btn.classList.add('wrong');gmStreak=0;if(gmMode==='survival'){gmLives--;if(gmLives<=0){gmReveal(false);setTimeout(gmEnd,1200);return;}}gmFB('❌');}
+  gmUpdSt();gmReveal(ok);
+}
+
+function gmReveal(ok){
+  document.querySelectorAll('.gm-ch').forEach(function(btn,i){
+    btn.disabled=true;if(gmCurQ._sh[i].o===gmCurQ.a)btn.classList.add('correct');
+  });
+  var box=document.getElementById('gm-explain');
+  box.style.display='block';box.style.borderLeftColor=ok?'#16a34a':'#dc2626';
+  box.style.background=ok?'#f0fdf4':'#fef2f2';
+  box.innerHTML=(ok?'✅ ':'❌ ')+gmCurQ.x;
+  document.getElementById('gm-nextbtn').style.display='block';
+  document.getElementById('gm-hintbtn').style.display='none';
+}
+
+function gmHint(){var h=document.getElementById('gm-hint');h.style.display='block';h.textContent='💡 '+gmCurQ.h;document.getElementById('gm-hintbtn').style.display='none';}
+
+function gmUpdPU(){
+  document.getElementById('gm-p50').textContent='✂️ 50/50 ('+gmPU.fifty+')';
+  document.getElementById('gm-psk').textContent='⏭ Skip ('+gmPU.skip+')';
+  document.getElementById('gm-pfr').textContent='🧊 Freeze ('+gmPU.freeze+')';
+  document.getElementById('gm-p50').disabled=gmPU.fifty<=0||gmAnswered;
+  document.getElementById('gm-psk').disabled=gmPU.skip<=0||gmAnswered;
+  document.getElementById('gm-pfr').disabled=gmPU.freeze<=0||gmAnswered;
+}
+function gmP50(){if(gmPU.fifty<=0||gmAnswered)return;gmPU.fifty--;var btns=document.querySelectorAll('.gm-ch'),r=0;btns.forEach(function(btn,i){if(gmCurQ._sh[i].o!==gmCurQ.a&&r<2){btn.style.opacity='.2';btn.disabled=true;r++;}});gmUpdPU();}
+function gmPSkip(){if(gmPU.skip<=0||gmAnswered)return;gmPU.skip--;gmAnswered=true;clearInterval(gmTimerInterval);gmFB('⏭');setTimeout(gmNext,600);gmUpdPU();}
+function gmPFreeze(){if(gmPU.freeze<=0||gmAnswered)return;gmPU.freeze--;gmFrozen=true;document.getElementById('gm-timerbar').style.background='#60a5fa';setTimeout(function(){gmFrozen=false;},5000);gmUpdPU();}
+
+function gmUpdSt(){
+  document.getElementById('gm-score').textContent=gmScore;
+  document.getElementById('gm-streak').textContent=gmStreak;
+  document.getElementById('gm-ratio').textContent=gmCorrect+'/'+(gmTotal||0);
+}
+
+function gmFB(msg){
+  var el=document.getElementById('gm-fbmsg');el.textContent=msg;el.className='show';
+  setTimeout(function(){el.className='hide';},700);setTimeout(function(){el.className='';},950);
+}
+
+function gmBurst(){
+  var cols=['#4a1a6b','#c8961a','#6b2d96','#1e7a4a','#1a5f8a'];
+  for(var i=0;i<18;i++){
+    var c=document.createElement('div');c.className='gm-confetti-piece';
+    c.style.left=Math.random()*100+'vw';c.style.background=cols[Math.floor(Math.random()*cols.length)];
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';c.style.width=(8+Math.random()*8)+'px';c.style.height=(8+Math.random()*8)+'px';
+    c.style.animationDuration=(.8+Math.random()*.8)+'s';c.style.animationDelay=(Math.random()*.3)+'s';
+    document.body.appendChild(c);setTimeout(function(){c.remove();},1500);
+  }
+}
+
+function gmEnd(){
+  clearInterval(gmTimerInterval);
+  document.getElementById('gm-gamescreen').style.display='none';
+  document.getElementById('gm-endscreen').style.display='block';
+  var acc=gmTotal>0?Math.round(gmCorrect/gmTotal*100):0;
+  var avg=gmTimeUsed.length>0?(gmTimeUsed.reduce((a,b)=>a+b,0)/gmTimeUsed.length).toFixed(1):'—';
+  var emoji='😐',title='Keep Studying',msg='Review your notes and try again!';
+  if(acc>=90){emoji='🏆';title='ELA Master!';msg='Outstanding! Regents-ready! 📝';}
+  else if(acc>=75){emoji='⭐';title='Great Work!';msg='Solid! Keep practicing your analysis!';}
+  else if(acc>=60){emoji='👍';title='Good Effort!';msg='Getting there — focus on your weak areas!';}
+  document.getElementById('gm-end-emoji').textContent=emoji;document.getElementById('gm-end-title').textContent=title;document.getElementById('gm-end-msg').textContent=msg;
+  document.getElementById('gm-es-score').textContent=gmScore;document.getElementById('gm-es-acc').textContent=acc+'%';
+  document.getElementById('gm-es-str').textContent=gmBestStreak;document.getElementById('gm-es-time').textContent=avg+'s';
+  if(acc>=75)gmBurst();
+}
+
+function gmMenu(){
+  document.getElementById('gm-endscreen').style.display='none';
+  document.getElementById('gm-modescreen').style.display='flex';
+  gmQCount=0;document.getElementById('gm-timerbar').style.width='100%';
+}
+
+document.addEventListener('keydown',function(e){
+  if(['1','2','3','4'].includes(e.key)&&!gmAnswered&&document.getElementById('gm-gamescreen').style.display==='block'){
+    var btns=document.querySelectorAll('.gm-ch:not(:disabled)');var idx=parseInt(e.key)-1;if(btns[idx])btns[idx].click();
+  }
+  if(e.key==='Enter'&&document.getElementById('gm-nextbtn').style.display==='block')gmNext();
+});
+</script>
+</body>
+</html>
