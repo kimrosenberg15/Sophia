@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia's Global History Regents</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#4a1a6b;--purple-mid:#6b2d96;--purple-lt:#ede5f5;--gold:#c8961a;--gold-lt:#fef5e0;--ink:#1e1226;--mid:#7a6890;--rule:#cfc3df;--white:#fff;--offwhite:#f8f6fb;--green:#1e7a4a;--green-lt:#edf7f2;--red:#b91c1c;--red-lt:#fef2f2;--blue:#1a5f8a}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--offwhite);color:var(--ink)}
+.site-header{background:var(--purple);color:#fff;padding:2rem;text-align:center;border-bottom:5px solid var(--gold)}
+.site-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.8rem);font-weight:900}
+.site-header h1 span{color:var(--gold)}
+.site-header p{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:.4rem}
+.tab-bar{display:flex;flex-wrap:wrap;gap:.35rem;padding:.85rem 1.1rem;background:var(--ink);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--gold)}
+.tab-btn{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.38rem .85rem;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:2px;cursor:pointer;transition:all .17s;white-space:nowrap}
+.tab-btn:hover{background:rgba(255,255,255,.1)}
+.tab-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.subtab-bar{display:none;flex-wrap:wrap;gap:.3rem;padding:.65rem 1.1rem;background:var(--purple-lt);border-bottom:2px solid var(--rule)}
+.subtab-bar.visible{display:flex}
+.subtab-btn{font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .72rem;border:1.5px solid var(--rule);background:transparent;color:var(--mid);border-radius:2px;cursor:pointer;transition:all .14s;white-space:nowrap}
+.subtab-btn:hover{background:var(--purple-lt);color:var(--purple)}
+.subtab-btn.active{background:var(--purple);color:#fff;border-color:var(--purple);font-weight:600}
+.main{max-width:1060px;margin:0 auto;padding:2rem 1.2rem 5rem}
+.section{display:none}.section.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.subsection{display:none}.subsection.active{display:block;animation:fadeIn .2s ease}
+.section-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:1.3rem;padding-bottom:.4rem;border-bottom:2.5px solid var(--purple);display:flex;align-items:baseline;gap:.85rem;flex-wrap:wrap}
+.section-title .label{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.subsection-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin:1.7rem 0 .85rem;padding-left:.75rem;border-left:4px solid var(--purple-mid);color:var(--purple)}
+.info-banner{background:var(--gold-lt);border:1.5px solid #e8c070;border-radius:3px;padding:.82rem 1.05rem;font-size:.82rem;margin-bottom:1.3rem;display:flex;gap:.65rem;align-items:flex-start;line-height:1.55;color:var(--ink)}
+.unit-list{display:flex;flex-direction:column;gap:.95rem}
+.unit-card{background:#fff;border:1.5px solid var(--rule);border-left:5px solid var(--purple);border-radius:3px;overflow:hidden}
+.unit-card.u2{border-left-color:var(--purple-mid)}.unit-card.u3{border-left-color:#1e7a4a}.unit-card.u4{border-left-color:var(--gold)}.unit-card.u5{border-left-color:#1a5f8a}.unit-card.u6{border-left-color:#8a1a4a}
+.unit-header{display:flex;align-items:center;padding:.9rem 1.1rem;cursor:pointer;gap:.9rem;transition:background .13s;user-select:none}
+.unit-header:hover{background:var(--purple-lt)}
+.unit-num{font-family:'IBM Plex Mono',monospace;font-size:.63rem;background:var(--purple);color:#fff;padding:.18rem .5rem;border-radius:2px;flex-shrink:0}
+.unit-card.u2 .unit-num{background:var(--purple-mid)}.unit-card.u3 .unit-num{background:#1e7a4a}.unit-card.u4 .unit-num{background:var(--gold);color:var(--ink)}.unit-card.u5 .unit-num{background:#1a5f8a}.unit-card.u6 .unit-num{background:#8a1a4a}
+.unit-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;flex:1}
+.unit-pct{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--mid);flex-shrink:0}
+.unit-toggle{font-size:1.1rem;color:var(--purple);transition:transform .2s;flex-shrink:0;font-weight:700}
+.unit-card.open .unit-toggle{transform:rotate(45deg)}
+.unit-body{display:none;padding:0 1.2rem 1.3rem;border-top:1px solid #ece6f5}
+.unit-card.open .unit-body{display:block}
+.concepts-list{list-style:none;margin:.9rem 0 1rem}
+.concepts-list li{font-size:.84rem;padding:.33rem 0 .33rem 1.2rem;border-bottom:1px solid #f0ebf8;line-height:1.5;position:relative;color:var(--ink)}
+.concepts-list li::before{content:"›";position:absolute;left:0;color:var(--purple-mid);font-weight:700}
+.concepts-list li strong{color:var(--purple)}
+.sq-wrap{margin-top:.8rem}
+.sq-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:.42rem}
+.sq{background:#faf8fd;border:1.5px solid var(--rule);border-radius:3px;padding:.85rem 1rem;margin-bottom:.65rem}
+.sq-text{font-size:.86rem;line-height:1.6;margin-bottom:.7rem;color:var(--ink)}
+.sq-choices{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.28rem .8rem;margin-bottom:.7rem}
+.sq-choices li{font-size:.82rem;padding:.18rem 0;color:var(--ink)}
+.sq-choices li span{display:inline-block;width:1.4rem;font-family:'IBM Plex Mono',monospace;font-size:.73rem;color:var(--mid)}
+.sq-answer{display:none;background:#edf5f0;border:1px solid #a8d8b8;border-radius:2px;padding:.55rem .85rem;font-size:.82rem;line-height:1.55;color:var(--ink)}
+.sq-answer.show{display:block}.sq-answer strong{color:#1e7a4a}
+.sq-toggle-btn{font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .72rem;border:1.5px solid var(--rule);background:transparent;color:var(--mid);border-radius:2px;cursor:pointer;transition:all .14s}
+.sq-toggle-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+.kc-card{background:#fff;border:1.5px solid var(--rule);border-left:4px solid var(--purple);border-radius:3px;padding:1.1rem 1.25rem;cursor:pointer;transition:transform .13s,box-shadow .13s;margin-bottom:.8rem}
+.kc-card:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(74,26,107,.12)}
+.kc-card.fc-gold{border-left-color:var(--gold)}.kc-card.fc-green{border-left-color:#1e7a4a}.kc-card.fc-blue{border-left-color:#1a5f8a}
+.card-topic{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-mid);margin-bottom:.42rem}
+.kc-card.fc-gold .card-topic{color:#a07010}.kc-card.fc-green .card-topic{color:#1e7a4a}.kc-card.fc-blue .card-topic{color:#1a5f8a}
+.card-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:.55rem;color:var(--ink)}
+.concept-box{background:var(--purple);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.82rem;padding:.55rem .88rem;border-radius:2px;margin-bottom:.55rem;line-height:1.5}
+.card-desc{font-size:.79rem;color:var(--purple);line-height:1.5}
+.card-expanded{display:none;margin-top:.75rem;padding-top:.75rem;border-top:1px dashed var(--rule)}
+.kc-card.open .card-expanded{display:block}
+.example-box{background:var(--gold-lt);border:1px solid #e8c070;border-radius:2px;padding:.7rem .9rem;font-size:.79rem;margin-bottom:.55rem;line-height:1.55;color:var(--ink)}
+.example-box strong{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:.2rem;color:#a07010}
+.tip-box{background:var(--purple-lt);border-left:3px solid var(--purple-mid);padding:.5rem .8rem;font-size:.77rem;color:var(--purple);border-radius:0 2px 2px 0;line-height:1.5}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1rem}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-bottom:1.2rem}
+.flip-card{height:155px;perspective:800px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .44s cubic-bezier(.4,0,.2,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem}
+.flip-front{background:var(--purple);color:#fff;border:1.5px solid var(--purple-mid)}
+.flip-back{background:#fff;border:1.5px solid var(--rule);border-top:4px solid var(--gold);transform:rotateY(180deg)}
+.flip-front .q-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem}
+.flip-front .q-text{font-family:'Playfair Display',serif;font-size:.9rem;line-height:1.4}
+.flip-back .a-formula{font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:var(--ink);margin-bottom:.3rem;background:var(--purple-lt);padding:.3rem .7rem;border-radius:2px;width:100%;line-height:1.4}
+.flip-back .a-name{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mid)}
+.quiz-hint{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:center;margin-bottom:1.3rem}
+.shuffle-btn{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.52rem 1.25rem;background:var(--purple);color:#fff;border:none;border-radius:2px;cursor:pointer;display:block;margin:0 auto}
+.shuffle-btn:hover{background:var(--purple-mid)}
+.ref-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-bottom:1.7rem;background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 1px 6px rgba(74,26,107,.07)}
+.ref-table th{background:var(--purple);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;padding:.55rem .85rem;text-align:left}
+.ref-table td{padding:.52rem .85rem;border-bottom:1px solid #f0ebf8;vertical-align:top;line-height:1.5;color:var(--ink)}
+.ref-table tr:nth-child(even) td{background:var(--purple-lt)}
+.ref-table td:nth-child(1){font-family:'Playfair Display',serif;font-size:.88rem;color:var(--purple);font-weight:700}
+/* GAME */
+#gm-wrap{background:var(--offwhite)}
+#gm-topbar{display:flex;align-items:center;justify-content:space-between;background:var(--purple);color:#fff;padding:.6rem 1.2rem;border-bottom:4px solid var(--gold);flex-wrap:wrap;gap:.4rem}
+.gm-brand{font-size:1rem;font-weight:700}.gm-brand span{color:var(--gold)}
+#gm-stats{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.gm-stat{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.gm-stat-val{font-size:1.3rem;font-weight:700}.gm-stat-lbl{font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+#gm-fire{font-size:1.4rem;transition:transform .2s}
+#gm-fire.pop{animation:firePop .35s ease}
+@keyframes firePop{0%{transform:scale(1)}50%{transform:scale(1.6)}100%{transform:scale(1)}}
+#gm-timerbar-wrap{height:6px;background:rgba(74,26,107,.2)}
+#gm-timerbar{height:100%;background:var(--gold);width:100%;transition:width .05s linear}
+#gm-modescreen{max-width:600px;margin:2.5rem auto;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+#gm-modescreen h2{font-size:1.6rem;color:var(--purple);font-weight:700;text-align:center}
+.gm-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;width:100%}
+.gm-mode-card{background:#fff;border:2px solid var(--rule);border-radius:14px;padding:1.1rem 1rem;cursor:pointer;text-align:center;transition:all .15s}
+.gm-mode-card:hover,.gm-mode-card.selected{border-color:var(--purple);background:var(--purple-lt)}
+.gm-mode-icon{font-size:1.8rem;margin-bottom:.35rem}
+.gm-mode-name{font-weight:700;color:var(--purple);font-size:.9rem}
+.gm-mode-desc{font-size:.72rem;color:var(--mid);margin-top:.15rem}
+#gm-start-btn{background:var(--purple);color:#fff;border:none;padding:.72rem 2.4rem;border-radius:30px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .15s}
+#gm-start-btn:hover{background:var(--purple-mid);transform:scale(1.03)}
+#gm-gamescreen{display:none;max-width:680px;margin:0 auto;padding:1rem 1rem 3rem}
+#gm-cat{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--purple-lt);color:var(--purple-mid);padding:.22rem .7rem;border-radius:20px;margin-bottom:.7rem}
+#gm-qnum{font-size:.72rem;color:var(--mid);margin-bottom:.3rem}
+#gm-qcard{background:#fff;border:2px solid var(--rule);border-radius:16px;padding:1.3rem 1.4rem;margin-bottom:1rem;animation:qIn .22s ease;min-height:80px;display:flex;align-items:center}
+@keyframes qIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#gm-qtext{font-size:1.02rem;line-height:1.6;color:var(--ink);font-weight:500}
+#gm-hint{font-size:.79rem;background:var(--purple-lt);color:var(--purple);border-radius:8px;padding:.42rem .88rem;margin-bottom:.85rem;font-family:'IBM Plex Mono',monospace;display:none}
+#gm-choices{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.85rem}
+.gm-ch{background:#fff;border:2px solid var(--rule);border-radius:12px;padding:.72rem .95rem;font-size:.88rem;cursor:pointer;transition:all .14s;text-align:left;line-height:1.4;color:var(--ink);font-weight:500}
+.gm-ch:hover:not(:disabled){border-color:var(--purple-mid);background:var(--purple-lt);color:var(--purple)}
+.gm-ch.correct{background:var(--green-lt);border-color:var(--green);color:var(--green)}
+.gm-ch.wrong{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+.gm-ch:disabled{cursor:default}
+#gm-explain{display:none;border-radius:12px;padding:.82rem 1.05rem;font-size:.84rem;line-height:1.6;margin-bottom:.85rem;border-left:4px solid var(--green);background:var(--green-lt);color:var(--ink)}
+#gm-nextbtn{display:none;width:100%;padding:.72rem;background:var(--purple);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer}
+#gm-nextbtn:hover{background:var(--purple-mid)}
+#gm-hintbtn{font-size:.72rem;color:var(--mid);background:none;border:1px solid var(--rule);border-radius:20px;padding:.26rem .72rem;cursor:pointer;margin-bottom:.65rem;transition:all .14s}
+#gm-hintbtn:hover{border-color:var(--purple-mid);color:var(--purple)}
+#gm-pups{display:flex;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap}
+.gm-pu{background:var(--gold-lt);border:1.5px solid var(--gold);border-radius:20px;padding:.28rem .75rem;font-size:.73rem;font-weight:700;color:var(--gold);cursor:pointer;transition:all .14s}
+.gm-pu:hover{background:var(--gold);color:#fff}
+.gm-pu:disabled{opacity:.35;cursor:default}
+#gm-endscreen{display:none;max-width:480px;margin:2rem auto;padding:1.5rem;background:#fff;border:2px solid var(--rule);border-radius:20px;text-align:center}
+#gm-endscreen h2{font-size:1.7rem;color:var(--purple)}
+.gm-end-grade{font-size:3.8rem;font-weight:900;color:var(--gold);margin:.5rem 0}
+.gm-end-stats{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1rem 0}
+.gm-end-stat{background:var(--purple-lt);border-radius:10px;padding:.75rem;color:var(--purple)}
+.gm-end-stat-val{font-size:1.4rem;font-weight:700}.gm-end-stat-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+#gm-replaybtn{background:var(--purple);color:#fff;border:none;padding:.72rem 1.9rem;border-radius:30px;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:.5rem}
+#gm-replaybtn:hover{background:var(--purple-mid)}
+#gm-fboverlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:200}
+#gm-fbmsg{font-size:3rem;font-weight:900;opacity:0;transform:scale(.5);transition:all .2s}
+#gm-fbmsg.show{opacity:1;transform:scale(1)}
+#gm-fbmsg.hide{opacity:0;transform:scale(1.4)}
+.gm-confetti{position:fixed;width:10px;height:10px;top:-10px;pointer-events:none;z-index:300;animation:cfFall linear forwards}
+@keyframes cfFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:600px){.tab-bar,.subtab-bar{gap:.2rem;padding:.6rem}.tab-btn{font-size:.6rem;padding:.28rem .5rem}.unit-pct{display:none}.sq-choices,#gm-choices{grid-template-columns:1fr}.cards-grid,.quiz-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div style="font-size:2rem;margin-bottom:.3rem">🌍</div>
+  <h1>Sophia's <span>Global History</span> Regents</h1>
+  <p>Katonah-Lewisboro School District · 10th Grade · 1750–Present</p>
+</header>
+<nav class="tab-bar" id="primaryNav">
+  <button class="tab-btn active" onclick="showPrimary('studyguide',this)">📖 Study Guide</button>
+  <button class="tab-btn" onclick="showPrimary('concepts',this)">📚 Key Concepts</button>
+  <button class="tab-btn" onclick="showPrimary('quiz',this)">🃏 Flash Quiz</button>
+  <button class="tab-btn" onclick="showPrimary('refsheet',this)">📋 Quick Ref</button>
+  <button class="tab-btn" onclick="showPrimary('game',this)">🎮 Game</button>
+</nav>
+<nav class="subtab-bar" id="secondaryNav">
+  <button class="subtab-btn active" onclick="showSubtab('kc-vocab',this)">Vocabulary</button>
+  <button class="subtab-btn" onclick="showSubtab('kc-people',this)">Key People</button>
+  <button class="subtab-btn" onclick="showSubtab('kc-docs',this)">Document Skills</button>
+  <button class="subtab-btn" onclick="showSubtab('kc-themes',this)">Themes</button>
+</nav>
+<main class="main">
+
+<!-- STUDY GUIDE -->
+<section class="section active" id="studyguide">
+<div class="section-title">Full Exam Study Guide <span class="label">6 units · click to expand</span></div>
+<div class="info-banner"><span style="font-size:1rem;flex-shrink:0">📋</span><div>NYS Global History &amp; Geography II Regents covers <strong>1750–present</strong>. Part I: 28 multiple choice · Part II: 5 Constructed Response Questions (CRQ) · Part III: 1 Extended Essay. Click any unit to expand.</div></div>
+<div class="unit-list">
+
+<div class="unit-card" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 1</span><span class="unit-name">Enlightenment &amp; Political Revolutions</span><span class="unit-pct">~15%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Locke:</strong> Natural rights (life, liberty, property); social contract — government by consent; right to rebel if rights violated.</li>
+<li><strong>Montesquieu:</strong> Separation of powers (legislative, executive, judicial) to prevent tyranny.</li>
+<li><strong>Rousseau:</strong> General will; popular sovereignty — all citizens participate in governance.</li>
+<li><strong>Voltaire:</strong> Religious tolerance; freedom of speech and thought; criticized the Church.</li>
+<li><strong>American Revolution (1776):</strong> First major application of Enlightenment ideas; inspired global revolutions.</li>
+<li><strong>French Revolution (1789):</strong> Three Estates; Liberty, Equality, Fraternity; Declaration of Rights of Man; Reign of Terror; Napoleon.</li>
+<li><strong>Haitian Revolution (1791–1804):</strong> Only successful slave-led revolution; Toussaint L'Ouverture; first Black republic.</li>
+<li><strong>Latin American Revolutions:</strong> Bolívar and San Martín freed South America from Spain; creoles led independence.</li>
+<li><strong>Nationalism:</strong> Pride in shared culture/language — can unify (Italy/Germany) or destabilize (Ottoman Empire).</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which Enlightenment thinker most directly influenced the idea of separation of powers in the U.S. Constitution?</p>
+<ul class="sq-choices"><li><span>(1)</span>Locke</li><li><span>(2)</span>Voltaire</li><li><span>(3)</span>Montesquieu</li><li><span>(4)</span>Rousseau</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3) Montesquieu</strong> — His <em>Spirit of the Laws</em> argued for dividing government into three branches to prevent any one from becoming tyrannical. This directly shaped the U.S. Constitution and later the French Republic.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Haitian Revolution (1791–1804) was unique because it was:</p>
+<ul class="sq-choices"><li><span>(1)</span>Led by French colonists</li><li><span>(2)</span>The first revolution inspired by Enlightenment ideas</li><li><span>(3)</span>The only successful slave-led revolution in history</li><li><span>(4)</span>Supported by both Britain and the U.S.</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — The Haitian Revolution was led by enslaved people and produced the first Black republic in the Western Hemisphere — unprecedented in world history.</div></div>
+<div class="sq-label">Sample Question 3 — Short Answer</div>
+<div class="sq"><p class="sq-text">Explain how Locke's social contract theory justified revolution against a government.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer:</strong> Locke argued people form governments to protect natural rights. If the government violates those rights, the people may overthrow it and form a new one — this directly justified both the American and French Revolutions.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Napoleon's conquests helped spread which ideas across Europe?</p>
+<ul class="sq-choices"><li><span>(1)</span>Feudalism and serfdom</li><li><span>(2)</span>Nationalism and Enlightenment principles</li><li><span>(3)</span>Absolute monarchy and divine right</li><li><span>(4)</span>Mercantilism and colonialism</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — The Napoleonic Code spread legal equality and religious tolerance. His conquests also sparked nationalist reactions in conquered peoples who resisted foreign rule.</div></div>
+<div class="sq-label">Sample Question 5 — Document-Based</div>
+<div class="sq"><p class="sq-text">"Men are born and remain free and equal in rights." (Declaration of the Rights of Man, 1789) Identify ONE way this reflected Enlightenment thinking AND ONE limitation in practice.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Reflection:</strong> Echoes Locke and Rousseau — natural rights belong to all people, not just nobles. <strong>Limitation:</strong> It largely excluded women (Olympe de Gouges protested this) and did not immediately abolish slavery in French colonies, contradicting its universality.</div></div>
+</div></div></div>
+
+<div class="unit-card u2" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 2</span><span class="unit-name">Industrial Revolution &amp; Imperialism</span><span class="unit-pct">~15%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Industrial Revolution:</strong> Began Britain ~1760s; coal, steam, iron; factory system replaced cottage industry.</li>
+<li><strong>Why Britain first:</strong> Coal/iron deposits, rivers, colonial markets, political stability, enclosure movement.</li>
+<li><strong>Social effects:</strong> Urbanization, child labor, poor conditions, rise of middle class, women in factories.</li>
+<li><strong>Capitalism (Adam Smith):</strong> Private ownership, free market, invisible hand, profit motive.</li>
+<li><strong>Marxism (Karl Marx):</strong> Class struggle — bourgeoisie (owners) exploit proletariat (workers); predicted communist revolution.</li>
+<li><strong>New Imperialism (1800s):</strong> European colonization of Africa and Asia; motives: raw materials, markets, Social Darwinism, nationalism.</li>
+<li><strong>Berlin Conference (1884–85):</strong> Europeans divided Africa — no African input; "Scramble for Africa."</li>
+<li><strong>Resistance:</strong> Sepoy Mutiny (India), Boxer Rebellion (China), Battle of Adwa — Ethiopia defeated Italy (1896).</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which factor MOST contributed to Britain being the first country to industrialize?</p>
+<ul class="sq-choices"><li><span>(1)</span>A large population of skilled artisans</li><li><span>(2)</span>Abundant coal, iron, and colonial markets</li><li><span>(3)</span>A strong communist government directing industry</li><li><span>(4)</span>Geographic isolation from European wars</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Britain had the natural resources, colonial empire for markets, navigable rivers, and stable government that combined to spark industrialization first.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Berlin Conference of 1884–85 was significant because it:</p>
+<ul class="sq-choices"><li><span>(1)</span>Ended the slave trade in Africa</li><li><span>(2)</span>Allowed African leaders to negotiate independence</li><li><span>(3)</span>Divided Africa among European powers without African input</li><li><span>(4)</span>Created a unified European currency</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — No African leaders were invited. Europeans drew borders that ignored ethnic, linguistic, and cultural realities — creating conflicts that persist today.</div></div>
+<div class="sq-label">Sample Question 3 — Short Answer</div>
+<div class="sq"><p class="sq-text">Explain ONE positive and ONE negative effect of European imperialism on colonized peoples.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Negative:</strong> Loss of sovereignty, forced labor, cultural suppression, resource extraction for European benefit. <strong>Limited positive:</strong> Some infrastructure (railroads, hospitals) was built — though primarily to serve colonial extraction, not local needs.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Karl Marx argued that capitalism would eventually be overthrown by:</p>
+<ul class="sq-choices"><li><span>(1)</span>Enlightened monarchs</li><li><span>(2)</span>Religious institutions</li><li><span>(3)</span>The working class (proletariat)</li><li><span>(4)</span>Military coups</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — Marx believed the proletariat, exploited by the bourgeoisie, would unite and overthrow capitalism — establishing a classless communist society.</div></div>
+<div class="sq-label">Sample Question 5 — Document-Based</div>
+<div class="sq"><p class="sq-text">Explain how Social Darwinism was used to justify imperialism AND identify ONE group that challenged this justification.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Justification:</strong> Europeans misapplied Darwin's biology to claim racial/cultural superiority — the "White Man's Burden" argued colonization was a moral duty. <strong>Challenge:</strong> Ethiopia's Menelik II rejected this entirely — he defeated Italy at the Battle of Adwa (1896), proving Africans could resist and exposing the "superiority" myth.</div></div>
+</div></div></div>
+
+<div class="unit-card u3" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 3</span><span class="unit-name">World War I &amp; Its Aftermath</span><span class="unit-pct">~15%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>M.A.I.N. causes:</strong> Militarism, Alliance systems (Triple Alliance vs Triple Entente), Imperialism, Nationalism.</li>
+<li><strong>Spark:</strong> Assassination of Archduke Franz Ferdinand, June 28, 1914, Sarajevo.</li>
+<li><strong>Trench warfare:</strong> Stalemate on Western Front; machine guns, poison gas, barbed wire; millions dead for miles of territory.</li>
+<li><strong>Total war:</strong> Entire economies mobilized; propaganda, rationing, women in workforce.</li>
+<li><strong>U.S. enters 1917:</strong> Unrestricted submarine warfare (Lusitania); Zimmermann Telegram.</li>
+<li><strong>Treaty of Versailles (1919):</strong> War Guilt Clause blamed Germany; reparations; territory lost — created conditions for WWII.</li>
+<li><strong>Russian Revolution (1917):</strong> Tsar overthrown; Lenin's Bolsheviks seized power; USSR formed; communism established.</li>
+<li><strong>Mandate system:</strong> Britain and France controlled former Ottoman territories — broke promises to Arab peoples.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which M.A.I.N. cause BEST explains why a regional conflict became a world war?</p>
+<ul class="sq-choices"><li><span>(1)</span>Militarism</li><li><span>(2)</span>Alliance Systems</li><li><span>(3)</span>Imperialism</li><li><span>(4)</span>Nationalism</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2) Alliance Systems</strong> — The Triple Alliance and Triple Entente created a chain reaction: Austria-Hungary vs. Serbia pulled in all major powers within weeks.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The War Guilt Clause in the Treaty of Versailles contributed to WWII by:</p>
+<ul class="sq-choices"><li><span>(1)</span>Creating a strong democratic Germany</li><li><span>(2)</span>Causing economic hardship and resentment in Germany</li><li><span>(3)</span>Giving Germany's colonies to the League of Nations</li><li><span>(4)</span>Reducing tensions between France and Germany</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Massive reparations, territorial losses, and national humiliation devastated Germany economically and psychologically. Hitler exploited this resentment to rise to power.</div></div>
+<div class="sq-label">Sample Question 3 — Short Answer</div>
+<div class="sq"><p class="sq-text">Describe TWO ways WWI changed the lives of civilians on the home front.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>1. Women's roles expanded</strong> — women entered factories and the workforce en masse, which advanced suffrage movements. <strong>2. Rationing and propaganda</strong> — governments controlled food, fuel, and information; censorship shaped public opinion to maintain support for the war.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Lenin's Bolsheviks succeeded in Russia in 1917 primarily because:</p>
+<ul class="sq-choices"><li><span>(1)</span>Russia was winning WWI</li><li><span>(2)</span>Russians were exhausted by war, poverty, and food shortages</li><li><span>(3)</span>The U.S. supported the Bolsheviks</li><li><span>(4)</span>The Tsar voluntarily handed over power</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — The Bolsheviks promised "Peace, Land, and Bread" — exactly what desperate, war-weary Russians needed. The Tsar's inability to address mass poverty and military failure made revolution inevitable.</div></div>
+<div class="sq-label">Sample Question 5 — Document-Based</div>
+<div class="sq"><p class="sq-text">Wilson's Fourteen Points called for self-determination. Explain what this means AND identify ONE group denied self-determination after WWI.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Self-determination:</strong> The right of peoples sharing culture/language to choose their own government. <strong>Denied:</strong> Arab peoples in the Middle East who fought for the Allies against the Ottomans were promised independence — but Britain and France divided the region under the mandate system (Sykes-Picot), drawing arbitrary borders that still fuel conflict today.</div></div>
+</div></div></div>
+
+<div class="unit-card u4" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 4</span><span class="unit-name">WWII, Holocaust &amp; Totalitarianism</span><span class="unit-pct">~20%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Rise of totalitarianism:</strong> Hitler (Nazi Germany), Mussolini (Italy), Stalin (USSR), Hirohito/militarists (Japan). Conditions: Depression, humiliation, weak democracies.</li>
+<li><strong>Fascism:</strong> Extreme nationalism, dictator, anti-communist, private ownership under state control.</li>
+<li><strong>Appeasement:</strong> Munich Agreement (1938) — gave Hitler the Sudetenland hoping to satisfy him; failed immediately.</li>
+<li><strong>WWII begins:</strong> Germany invades Poland Sept 1939; U.S. enters after Pearl Harbor Dec 7, 1941.</li>
+<li><strong>Holocaust:</strong> Nazi genocide of 6 million Jews + Roma, disabled, LGBTQ+, political opponents. Stages: discrimination → ghettos → deportation → extermination camps (Auschwitz).</li>
+<li><strong>Key battles:</strong> Battle of Britain, Stalingrad (turning point East), D-Day June 6 1944.</li>
+<li><strong>Atomic bombs:</strong> Hiroshima (Aug 6) and Nagasaki (Aug 9) 1945; Japan surrenders.</li>
+<li><strong>Aftermath:</strong> Nuremberg Trials (crimes against humanity); United Nations (1945); Universal Declaration of Human Rights (1948).</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Why did democratic nations pursue appeasement toward Hitler in the 1930s?</p>
+<ul class="sq-choices"><li><span>(1)</span>They agreed with Hitler's goals</li><li><span>(2)</span>They hoped to avoid another devastating war like WWI</li><li><span>(3)</span>They lacked military power to confront Germany</li><li><span>(4)</span>The League of Nations ordered them to negotiate</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — WWI had been so catastrophically destructive that Britain and France were desperate to avoid another war. Appeasement only encouraged Hitler's aggression — the "Munich lesson" is that aggressors must be confronted early.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Nuremberg Trials established that:</p>
+<ul class="sq-choices"><li><span>(1)</span>Only nations — not individuals — can commit war crimes</li><li><span>(2)</span>Individuals can be held responsible for crimes against humanity</li><li><span>(3)</span>Soldiers must always follow government orders</li><li><span>(4)</span>War crimes apply only to defeated nations</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Nuremberg established personal responsibility for genocide and crimes against humanity. "Following orders" was not accepted as a defense — foundation of international criminal law.</div></div>
+<div class="sq-label">Sample Question 3 — Short Answer</div>
+<div class="sq"><p class="sq-text">Identify TWO conditions that allowed totalitarian leaders like Hitler and Mussolini to rise to power.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>1. Economic crisis</strong> — the Great Depression caused mass unemployment; people sought strong leadership. <strong>2. National humiliation</strong> — Treaty of Versailles humiliated Germany; Hitler exploited this resentment, promising to restore German greatness and blaming Jews/communists.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Holocaust demonstrated that modern technology could be used to:</p>
+<ul class="sq-choices"><li><span>(1)</span>Efficiently rescue genocide victims</li><li><span>(2)</span>Conduct systematic, industrial-scale genocide</li><li><span>(3)</span>Prevent governments from committing mass murder</li><li><span>(4)</span>Create international courts quickly</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Nazis used railways, bureaucracy, Zyklon B, and assembly-line death camps to murder millions with industrial efficiency — showing how modern technology can be weaponized for genocide.</div></div>
+<div class="sq-label">Sample Question 5 — Document-Based</div>
+<div class="sq"><p class="sq-text">Explain ONE argument FOR and ONE AGAINST the U.S. dropping atomic bombs on Japan in 1945.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>For:</strong> A land invasion of Japan could have cost hundreds of thousands of American and Japanese lives; the bombs ended the war quickly. <strong>Against:</strong> Targeting civilian cities killed ~200,000 mostly civilian non-combatants; Japan was near surrender and alternative options weren't exhausted — constituting a potential war crime.</div></div>
+</div></div></div>
+
+<div class="unit-card u5" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 5</span><span class="unit-name">Cold War &amp; Decolonization</span><span class="unit-pct">~20%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Cold War causes:</strong> U.S. (democracy/capitalism) vs USSR (communism); mutual distrust post-WWII; nuclear arms race; ideological competition.</li>
+<li><strong>Containment:</strong> Truman Doctrine — U.S. aids any country threatened by communism; Marshall Plan — $13B to rebuild Western Europe.</li>
+<li><strong>Proxy wars:</strong> Korea (1950–53), Vietnam (1955–75) — superpowers back opposing sides without direct combat.</li>
+<li><strong>Cuban Missile Crisis (1962):</strong> USSR placed nukes in Cuba; 13-day standoff; resolved diplomatically; led to hotline.</li>
+<li><strong>Domino Theory:</strong> If one country falls to communism, neighbors will follow — justified U.S. interventions.</li>
+<li><strong>Decolonization:</strong> India (Gandhi, nonviolence, 1947); Algeria (violent, 1954–62); Kenya; African independence wave 1960s.</li>
+<li><strong>Non-Aligned Movement:</strong> India, Egypt, Yugoslavia refused to align with either superpower.</li>
+<li><strong>End of Cold War:</strong> Gorbachev's glasnost + perestroika; Berlin Wall falls 1989; USSR dissolves 1991.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The U.S. policy of containment during the Cold War aimed to:</p>
+<ul class="sq-choices"><li><span>(1)</span>Destroy all communist governments</li><li><span>(2)</span>Prevent the spread of communism to new countries</li><li><span>(3)</span>Avoid all military involvement abroad</li><li><span>(4)</span>Create economic alliances with communist nations</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Containment did not seek to eliminate existing communist states — only to stop the spread. The domino theory held that if one country fell, neighbors would follow.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Cuban Missile Crisis (1962) was resolved through:</p>
+<ul class="sq-choices"><li><span>(1)</span>A U.S. invasion of Cuba</li><li><span>(2)</span>Nuclear strikes on Soviet missile sites</li><li><span>(3)</span>Diplomatic negotiation — USSR removed missiles, U.S. pledged not to invade Cuba</li><li><span>(4)</span>The UN ordering both sides to disarm</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (3)</strong> — Kennedy and Khrushchev negotiated secretly: USSR removed Cuban missiles; U.S. pledged no Cuba invasion and quietly removed missiles from Turkey. Led directly to the Moscow-Washington hotline.</div></div>
+<div class="sq-label">Sample Question 3 — Short Answer</div>
+<div class="sq"><p class="sq-text">Explain how Gandhi's nonviolent resistance helped India gain independence.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer">Gandhi organized mass peaceful protests — Salt March, boycotts of British goods, hunger strikes — that made British oppression globally visible and morally untenable. Post-WWII, Britain lacked economic resources and moral authority to hold India, making independence (1947) inevitable.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which BEST describes a proxy war during the Cold War?</p>
+<ul class="sq-choices"><li><span>(1)</span>Direct military combat between U.S. and USSR</li><li><span>(2)</span>The U.S. and USSR supporting opposite sides in regional conflicts</li><li><span>(3)</span>A war fought only with economic sanctions</li><li><span>(4)</span>A UN peacekeeping mission</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — In Korea and Vietnam, the superpowers funded and armed opposing sides, avoiding direct combat that would risk nuclear war. Local populations bore the devastating costs.</div></div>
+<div class="sq-label">Sample Question 5 — Document-Based</div>
+<div class="sq"><p class="sq-text">Explain why newly independent nations in Asia and Africa joined the Non-Aligned Movement rather than siding with either superpower.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer">Having just escaped colonialism by Western powers, these nations had no desire to become pawns of new superpowers. Leaders like Nehru (India) and Nasser (Egypt) wanted to pursue independent economic and political development without ideological strings. Non-alignment allowed them to accept aid from both superpowers while maintaining sovereignty.</div></div>
+</div></div></div>
+
+<div class="unit-card u6" onclick="toggleUnit(this)">
+<div class="unit-header"><span class="unit-num">UNIT 6</span><span class="unit-name">Globalization &amp; Contemporary Issues</span><span class="unit-pct">~15%</span><span class="unit-toggle">+</span></div>
+<div class="unit-body"><ul class="concepts-list">
+<li><strong>Globalization:</strong> Increased interconnection of world economies, cultures, politics via trade, technology, migration.</li>
+<li><strong>Economic interdependence:</strong> Countries specialize and rely on each other; WTO, IMF, World Bank; multinationals.</li>
+<li><strong>Human rights:</strong> UDHR (1948); genocide conventions; NGOs like Amnesty International; ongoing violations in Darfur, Myanmar.</li>
+<li><strong>Terrorism:</strong> 9/11 attacks; global war on terror; ISIS; causes include political grievances, extremism, poverty, foreign intervention.</li>
+<li><strong>Environmental issues:</strong> Climate change, deforestation; require international cooperation — Paris Agreement (2015).</li>
+<li><strong>Technology:</strong> Internet, social media — Arab Spring; but also misinformation; digital divide.</li>
+<li><strong>Migration:</strong> Push factors (war, poverty, climate); pull factors (opportunity, safety); Syrian/Venezuelan refugee crises.</li>
+<li><strong>Responsibility to Protect (R2P):</strong> After Rwanda genocide (1994) — international community duty to intervene when governments fail to protect civilians.</li>
+</ul>
+<div class="sq-wrap">
+<div class="sq-label">Sample Question 1 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">Which BEST illustrates economic interdependence?</p>
+<ul class="sq-choices"><li><span>(1)</span>A country produces all its own food and goods</li><li><span>(2)</span>Countries trade goods and rely on each other for resources and markets</li><li><span>(3)</span>A country refuses all foreign investment</li><li><span>(4)</span>Nations maintain strict trade barriers and tariffs</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Interdependence means countries specialize and trade. When COVID-19 disrupted supply chains, global shortages of everything from semiconductors to medicine showed how connected — and vulnerable — the world economy is.</div></div>
+<div class="sq-label">Sample Question 2 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Rwandan Genocide (1994) is used to support the Responsibility to Protect doctrine because:</p>
+<ul class="sq-choices"><li><span>(1)</span>Rwanda requested UN military intervention</li><li><span>(2)</span>The world failed to act while 800,000 people were killed in 100 days</li><li><span>(3)</span>France successfully stopped the genocide early</li><li><span>(4)</span>The UN Security Council authorized a peacekeeping force in time</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — While the international community watched, Hutu extremists killed ~800,000 Tutsi in just 100 days. This failure led to R2P — the duty of the international community to intervene when governments fail to protect their own civilians.</div></div>
+<div class="sq-label">Sample Question 3 — Short Answer</div>
+<div class="sq"><p class="sq-text">Explain ONE benefit and ONE drawback of globalization for developing nations.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Benefit:</strong> Foreign investment, jobs, technology transfer, access to global markets — South Korea and China lifted millions out of poverty through export-led growth. <strong>Drawback:</strong> Dependence on foreign corporations, exploitation of workers and resources, loss of local industries to cheaper imports — worsening inequality within nations.</div></div>
+<div class="sq-label">Sample Question 4 — Multiple Choice</div>
+<div class="sq"><p class="sq-text">The Arab Spring (2010–2012) BEST demonstrated the power of:</p>
+<ul class="sq-choices"><li><span>(1)</span>Military force in overthrowing governments</li><li><span>(2)</span>Social media in organizing political movements</li><li><span>(3)</span>Western nations supporting democratic change</li><li><span>(4)</span>Economic prosperity creating stable democracies</li></ul>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer"><strong>Answer: (2)</strong> — Protesters in Tunisia, Egypt, Libya used Facebook and Twitter to organize demonstrations that toppled long-standing dictatorships — showing technology's power to mobilize political change. Results were mixed; some countries fell into civil war.</div></div>
+<div class="sq-label">Sample Question 5 — Document-Based</div>
+<div class="sq"><p class="sq-text">Explain why climate change requires international cooperation rather than individual nation action. Use ONE specific example.</p>
+<button class="sq-toggle-btn" onclick="revealAns(this,event)">Show Answer</button>
+<div class="sq-answer">Greenhouse gases from any country affect the entire global atmosphere — no nation can solve climate change alone. The Paris Agreement (2015) brought 196 countries together to commit to emissions reductions. Cooperation is complicated by the fact that developing nations argue they should be allowed to industrialize as wealthy nations did, while rich countries resist binding cuts that could slow their economies.</div></div>
+</div></div></div>
+
+</div></section>
+
+<!-- KEY CONCEPTS -->
+<section class="section" id="concepts">
+<div class="subsection active" id="kc-vocab">
+<div class="section-title">Key Vocabulary <span class="label">essential terms</span></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Enlightenment</div><div class="card-name">Social Contract</div><div class="concept-box">Government derives power from the consent of the governed</div><div class="card-desc">If government fails to protect natural rights, the people have the right to rebel. Core to Locke and Rousseau.</div><div class="card-expanded"><div class="example-box"><strong>Example</strong>Jefferson used Locke's social contract to justify independence from Britain in the Declaration of Independence.</div></div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Imperialism</div><div class="card-name">Social Darwinism</div><div class="concept-box">Applying "survival of the fittest" to justify European dominance</div><div class="card-desc">Europeans claimed biological/cultural superiority to justify colonizing "inferior" peoples. Used to rationalize the "White Man's Burden."</div><div class="card-expanded"><div class="tip-box"><strong>Key:</strong> Social Darwinism was a misapplication of Darwin's science — Darwin never applied evolution to racial hierarchies.</div></div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">WWI</div><div class="card-name">Militarism</div><div class="concept-box">Build-up of military forces and glorification of military power</div><div class="card-desc">European nations competed to build largest navies and armies before WWI, increasing tensions.</div><div class="card-expanded"><div class="example-box"><strong>Example</strong>The Anglo-German naval arms race — both nations building massive fleets — was a major source of pre-WWI tension.</div></div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">WWII</div><div class="card-name">Appeasement</div><div class="concept-box">Giving concessions to an aggressor to avoid conflict</div><div class="card-desc">Munich Agreement (1938) gave Hitler the Sudetenland — it only encouraged more aggression. The "Munich lesson": confront aggressors early.</div><div class="card-expanded"><div class="tip-box"><strong>Regents tip:</strong> Appeasement is always cited as a FAILED policy. Know why it failed and what the lesson was.</div></div></div>
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Cold War</div><div class="card-name">Containment</div><div class="concept-box">U.S. policy to prevent the spread of communism</div><div class="card-desc">Truman Doctrine (1947): U.S. would aid any country threatened by communist takeover. Led to Korea, Vietnam, Marshall Plan.</div><div class="card-expanded"><div class="example-box"><strong>Example</strong>Marshall Plan gave $13B to rebuild Western Europe — making capitalism look appealing and preventing communist revolutions.</div></div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Government</div><div class="card-name">Totalitarianism</div><div class="concept-box">Government controls ALL aspects of public and private life</div><div class="card-desc">Hitler, Stalin, Mussolini, Mao — secret police, propaganda, censorship, no political opposition. Different from authoritarianism (which only controls political life).</div><div class="card-expanded"><div class="tip-box"><strong>Compare:</strong> Authoritarianism controls political life. Totalitarianism controls everything — art, religion, family, even thought.</div></div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">Globalization</div><div class="card-name">Interdependence</div><div class="concept-box">Nations rely on each other economically, politically, culturally</div><div class="card-desc">Modern supply chains span the globe. Disruptions in one country — pandemics, wars — ripple worldwide instantly.</div><div class="card-expanded"><div class="tip-box"><strong>Regents tip:</strong> Interdependence is double-edged — promotes peace through trade but spreads crises faster too.</div></div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Decolonization</div><div class="card-name">Nationalism</div><div class="concept-box">Pride in and loyalty to one's nation, culture, or ethnic group</div><div class="card-desc">Can unify (Italy/Germany) or destabilize (Balkans, Ottoman Empire). Key driver of both WWI and anti-colonial independence movements.</div><div class="card-expanded"><div class="example-box"><strong>Example</strong>Indian National Congress used nationalist sentiment to mobilize millions against British colonial rule.</div></div></div>
+</div>
+</div>
+
+<div class="subsection" id="kc-people">
+<div class="section-title">Key People <span class="label">leaders &amp; thinkers</span></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Enlightenment</div><div class="card-name">John Locke (1632–1704)</div><div class="concept-box">Natural rights: life, liberty, property; social contract</div><div class="card-desc">If government violates natural rights, people may rebel. Directly influenced the American Revolution and Declaration of Independence.</div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Enlightenment</div><div class="card-name">Montesquieu (1689–1755)</div><div class="concept-box">Separation of powers — legislative, executive, judicial</div><div class="card-desc">Argued power must be divided to prevent tyranny. Influenced U.S. Constitution and French Republic.</div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">Revolution</div><div class="card-name">Simón Bolívar (1783–1830)</div><div class="concept-box">"El Libertador" — freed much of South America from Spain</div><div class="card-desc">Led revolutions in Venezuela, Colombia, Ecuador, Peru, Bolivia. Dreamed of a unified South America.</div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Revolution</div><div class="card-name">Toussaint L'Ouverture (1743–1803)</div><div class="concept-box">Leader of the Haitian Revolution</div><div class="card-desc">Former enslaved person who led the only successful slave revolt in history — created the first Black republic.</div></div>
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Economics</div><div class="card-name">Karl Marx (1818–1883)</div><div class="concept-box">Class struggle, communism, Communist Manifesto (1848)</div><div class="card-desc">Predicted workers would overthrow capitalism. Influenced Lenin (USSR), Mao (China), Castro (Cuba).</div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Decolonization</div><div class="card-name">Mahatma Gandhi (1869–1948)</div><div class="concept-box">Nonviolent resistance — satyagraha ("truth-force")</div><div class="card-desc">Led India's independence through civil disobedience. Influenced MLK Jr. and Nelson Mandela globally.</div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">South Africa</div><div class="card-name">Nelson Mandela (1918–2013)</div><div class="concept-box">Anti-apartheid leader; South Africa's first Black president</div><div class="card-desc">Imprisoned 27 years. Released 1990; negotiated peaceful transition from apartheid; president 1994–1999. Nobel Peace Prize.</div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Cold War End</div><div class="card-name">Mikhail Gorbachev (1931–2022)</div><div class="concept-box">Glasnost (openness) + Perestroika (restructuring)</div><div class="card-desc">Soviet leader whose reforms unintentionally accelerated the USSR's collapse. Berlin Wall fell 1989; USSR dissolved 1991.</div></div>
+</div>
+</div>
+
+<div class="subsection" id="kc-docs">
+<div class="section-title">Document Analysis Skills <span class="label">CRQ &amp; essay</span></div>
+<div class="info-banner"><span style="font-size:1rem;flex-shrink:0">✍️</span><div>The Regents Part II (CRQ) asks you to analyze primary source documents. These are the key skills needed to score full credit.</div></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">CRQ Skill 1</div><div class="card-name">Sourcing</div><div class="concept-box">WHO wrote it, WHEN, and WHY — how does that affect credibility?</div><div class="card-desc">Consider the author's purpose, audience, and perspective. Ask: Why was this written? Who benefits from this message?</div><div class="card-expanded"><div class="example-box"><strong>Sample sentence</strong>"As a British colonial official writing in 1885, the author has a clear bias toward justifying imperialism — his livelihood depends on colonialism continuing."</div></div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">CRQ Skill 2</div><div class="card-name">Contextualization</div><div class="concept-box">Connect the document to the BIGGER historical picture</div><div class="card-desc">What was happening in the world at this time that helps explain this document? Go beyond the document itself.</div><div class="card-expanded"><div class="example-box"><strong>Sample sentence</strong>"This document was written during the Scramble for Africa following the Berlin Conference of 1884–85, when European powers were competing to colonize the continent."</div></div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">CRQ Skill 3</div><div class="card-name">Citing Evidence</div><div class="concept-box">Quote specifically from the document AND explain how it supports your point</div><div class="card-desc">Don't just summarize — find specific words or phrases and explain what they reveal.</div><div class="card-expanded"><div class="tip-box"><strong>Formula:</strong> "According to Document X, '[quote].' This suggests that [your analysis]."</div></div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Essay Skill</div><div class="card-name">Outside Evidence</div><div class="concept-box">Go BEYOND the documents — use your own historical knowledge</div><div class="card-desc">The extended essay expects facts not in the documents. This shows depth of understanding and earns extra credit.</div><div class="card-expanded"><div class="example-box"><strong>Example</strong>If docs discuss WWI causes, add outside evidence: the specific Zimmermann Telegram offered Mexico Texas, New Mexico, and Arizona to attack the U.S.</div></div></div>
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Thinking Skill</div><div class="card-name">Causation</div><div class="concept-box">Identify specific causes AND effects — distinguish proximate from underlying</div><div class="card-desc">Avoid vague answers. Be specific: name the cause, explain the mechanism, show the effect.</div><div class="card-expanded"><div class="tip-box"><strong>Formula:</strong> "The primary cause of [event] was [cause] because [mechanism], which led to [effect]."</div></div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Thinking Skill</div><div class="card-name">Continuity &amp; Change</div><div class="concept-box">What stayed the same? What changed? Why?</div><div class="card-desc">Show change as gradual and contested. Avoid saying "everything changed" or "nothing changed."</div><div class="card-expanded"><div class="tip-box"><strong>Formula:</strong> "While [X] changed over time due to [cause], [Y] persisted because [reason]."</div></div></div>
+</div>
+</div>
+
+<div class="subsection" id="kc-themes">
+<div class="section-title">Recurring Themes <span class="label">big ideas across history</span></div>
+<div class="info-banner"><span style="font-size:1rem;flex-shrink:0">🔁</span><div>The Regents tests recurring themes across all eras. Recognizing patterns helps you answer MC and essay questions across units.</div></div>
+<div class="cards-grid">
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Theme</div><div class="card-name">Power, Authority &amp; Governance</div><div class="concept-box">How power is gained, maintained, and challenged</div><div class="card-desc">Enlightenment challenged absolute monarchy. Totalitarianism concentrated power. Decolonization challenged imperial authority. R2P limits state sovereignty.</div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Theme</div><div class="card-name">Human Rights &amp; Genocide</div><div class="concept-box">Recurring pattern: power used to oppress groups</div><div class="card-desc">Slavery → colonialism → Holocaust → apartheid → Rwanda → Darfur. Regents often asks you to compare violations across eras and evaluate international responses.</div></div>
+<div class="kc-card fc-green" onclick="toggleKC(this)"><div class="card-topic">Theme</div><div class="card-name">Economic Systems</div><div class="concept-box">How economies are organized affects daily life and politics</div><div class="card-desc">Mercantilism → capitalism (Industrial Revolution) → communism (USSR) → mixed economies today. Economic conditions often cause revolutions.</div></div>
+<div class="kc-card fc-blue" onclick="toggleKC(this)"><div class="card-topic">Theme</div><div class="card-name">Technology &amp; Change</div><div class="concept-box">Technology changes society — for better and worse</div><div class="card-desc">Industrial machines changed labor and society. WWI introduced chemical weapons and tanks. Nuclear weapons defined the Cold War. Internet shapes globalization.</div></div>
+<div class="kc-card" onclick="toggleKC(this)"><div class="card-topic">Theme</div><div class="card-name">Nationalism</div><div class="concept-box">Can unify nations OR cause devastating conflict</div><div class="card-desc">Positive: unified Italy and Germany; drove decolonization. Negative: caused WWI (Balkans), WWII (Nazi Germany), Rwanda genocide (ethnic nationalism).</div></div>
+<div class="kc-card fc-gold" onclick="toggleKC(this)"><div class="card-topic">Theme</div><div class="card-name">Interdependence &amp; Globalization</div><div class="concept-box">The world grows more connected — with benefits and risks</div><div class="card-desc">Trade, migration, technology, climate — all require international cooperation. No single nation can solve global problems alone.</div></div>
+</div>
+</div>
+</section>
+
+<!-- FLASH QUIZ -->
+<section class="section" id="quiz">
+<div class="section-title">Flash Quiz <span class="label">tap to reveal</span></div>
+<p class="quiz-hint">Tap any card to flip it and reveal the answer</p>
+<div class="quiz-grid" id="quizGrid"></div>
+<button class="shuffle-btn" onclick="shuffleQuiz()">↺ Shuffle Cards</button>
+</section>
+
+<!-- QUICK REF -->
+<section class="section" id="refsheet">
+<div class="section-title">Quick Reference <span class="label">key facts at a glance</span></div>
+<div class="subsection-title">Major Events Timeline (1750–Present)</div>
+<table class="ref-table">
+<tr><th>Date</th><th>Event</th><th>Significance</th></tr>
+<tr><td>1776</td><td>American Declaration of Independence</td><td>First major application of Enlightenment ideals; inspired global revolutions</td></tr>
+<tr><td>1789</td><td>French Revolution</td><td>Liberty, Equality, Fraternity; ends absolute monarchy; spreads nationalism</td></tr>
+<tr><td>1791–1804</td><td>Haitian Revolution</td><td>Only successful slave-led revolution; first Black republic</td></tr>
+<tr><td>1848</td><td>Communist Manifesto published</td><td>Marx and Engels call for workers' revolution; foundation of communist ideology</td></tr>
+<tr><td>1884–85</td><td>Berlin Conference</td><td>Europeans divide Africa; no African input; "Scramble for Africa"</td></tr>
+<tr><td>1914–1918</td><td>World War I</td><td>M.A.I.N. causes; 20M dead; Treaty of Versailles sows seeds of WWII</td></tr>
+<tr><td>1917</td><td>Russian Revolution</td><td>Lenin's Bolsheviks seize power; first communist state (USSR)</td></tr>
+<tr><td>1939–1945</td><td>World War II</td><td>70–85M dead; Holocaust; atomic bombs; UN formed</td></tr>
+<tr><td>1945</td><td>United Nations founded</td><td>International body to prevent future wars; 193 members today</td></tr>
+<tr><td>1947</td><td>Indian Independence; Truman Doctrine</td><td>Largest decolonization; U.S. containment policy launches Cold War</td></tr>
+<tr><td>1948</td><td>Universal Declaration of Human Rights</td><td>International human rights standard; 30 articles</td></tr>
+<tr><td>1962</td><td>Cuban Missile Crisis</td><td>Closest point to nuclear war; resolved diplomatically</td></tr>
+<tr><td>1989</td><td>Berlin Wall falls</td><td>Symbol of Cold War's end; Germany reunified 1990</td></tr>
+<tr><td>1991</td><td>USSR dissolves</td><td>End of Cold War; U.S. becomes sole superpower</td></tr>
+<tr><td>1994</td><td>Rwandan Genocide</td><td>800,000 killed in 100 days; led to R2P doctrine</td></tr>
+<tr><td>2001</td><td>September 11 attacks</td><td>Al-Qaeda attacks U.S.; global war on terror</td></tr>
+<tr><td>2010–12</td><td>Arab Spring</td><td>Social media-driven uprisings across Middle East/North Africa</td></tr>
+<tr><td>2015</td><td>Paris Agreement</td><td>196 nations commit to reducing greenhouse gas emissions</td></tr>
+</table>
+<div class="subsection-title">Key Thinkers</div>
+<table class="ref-table">
+<tr><th>Thinker</th><th>Key Idea</th><th>Impact</th></tr>
+<tr><td>John Locke</td><td>Natural rights; social contract; right to rebel</td><td>American Revolution; constitutional democracies</td></tr>
+<tr><td>Montesquieu</td><td>Separation of powers</td><td>U.S. Constitution; French Republic</td></tr>
+<tr><td>Rousseau</td><td>General will; popular sovereignty</td><td>French Revolution; modern democracy</td></tr>
+<tr><td>Adam Smith</td><td>Free market capitalism; invisible hand</td><td>Modern capitalism; opposed mercantilism</td></tr>
+<tr><td>Karl Marx</td><td>Class struggle; communist revolution</td><td>Russian, Chinese, Cuban revolutions; Cold War ideology</td></tr>
+<tr><td>Gandhi</td><td>Nonviolent resistance (satyagraha)</td><td>Indian independence; global civil rights inspiration</td></tr>
+</table>
+<div class="subsection-title">CRQ Document Skills Quick Reference</div>
+<table class="ref-table">
+<tr><th>Skill</th><th>Key Question</th><th>Sample Sentence Starter</th></tr>
+<tr><td>Sourcing</td><td>Who wrote it? Why? What bias?</td><td>"As a [role], the author likely believed… because…"</td></tr>
+<tr><td>Contextualization</td><td>What was happening in the world at this time?</td><td>"This document was written during [event], when…"</td></tr>
+<tr><td>Evidence</td><td>What specific details support my argument?</td><td>"According to Document X, '[quote],' which shows that…"</td></tr>
+<tr><td>Outside Evidence</td><td>What do I know beyond the document?</td><td>"Beyond the document, [outside fact] demonstrates…"</td></tr>
+<tr><td>Causation</td><td>What caused this? What were the effects?</td><td>"The primary cause of [event] was [cause] because…"</td></tr>
+<tr><td>Continuity &amp; Change</td><td>What stayed the same? What changed?</td><td>"While [X] changed due to [reason], [Y] persisted because…"</td></tr>
+</table>
+</section>
+
+<!-- GAME -->
+<section class="section" id="game">
+<div id="gm-wrap">
+<div id="gm-topbar">
+  <div class="gm-brand">🌍 Sophia's <span>Global History</span> Game</div>
+  <div id="gm-stats">
+    <div class="gm-stat"><div class="gm-stat-val" id="gm-score">0</div><div class="gm-stat-lbl">Score</div></div>
+    <div class="gm-stat"><div class="gm-stat-val" id="gm-streak">0</div><div class="gm-stat-lbl">Streak</div></div>
+    <div id="gm-fire">🔥</div>
+    <div class="gm-stat"><div class="gm-stat-val" id="gm-ratio">0/0</div><div class="gm-stat-lbl">Correct</div></div>
+  </div>
+</div>
+<div id="gm-timerbar-wrap"><div id="gm-timerbar"></div></div>
+<div id="gm-modescreen">
+  <h2>Choose Your Mode</h2>
+  <p style="color:var(--mid);font-size:.9rem;text-align:center">65+ history questions. New mix every round!</p>
+  <div class="gm-mode-grid">
+    <div class="gm-mode-card selected" data-mode="blitz" onclick="gmSel(this)"><div class="gm-mode-icon">⚡</div><div class="gm-mode-name">Blitz</div><div class="gm-mode-desc">15 sec/question</div></div>
+    <div class="gm-mode-card" data-mode="standard" onclick="gmSel(this)"><div class="gm-mode-icon">📚</div><div class="gm-mode-name">Standard</div><div class="gm-mode-desc">30 sec/question</div></div>
+    <div class="gm-mode-card" data-mode="survival" onclick="gmSel(this)"><div class="gm-mode-icon">❤️</div><div class="gm-mode-name">Survival</div><div class="gm-mode-desc">3 lives only</div></div>
+    <div class="gm-mode-card" data-mode="endless" onclick="gmSel(this)"><div class="gm-mode-icon">♾️</div><div class="gm-mode-name">Endless</div><div class="gm-mode-desc">No timer</div></div>
+  </div>
+  <button id="gm-start-btn" onclick="gmStart()">Start Game →</button>
+</div>
+<div id="gm-gamescreen">
+  <div id="gm-qnum"></div>
+  <div id="gm-cat">Loading…</div>
+  <div id="gm-qcard"><div id="gm-qtext"></div></div>
+  <button id="gm-hintbtn" onclick="gmHint()">💡 Show hint</button>
+  <div id="gm-hint"></div>
+  <div id="gm-pups">
+    <button class="gm-pu" id="gm-p50" onclick="gmP50()">✂️ 50/50 (2)</button>
+    <button class="gm-pu" id="gm-psk" onclick="gmPSkip()">⏭ Skip (2)</button>
+    <button class="gm-pu" id="gm-pfr" onclick="gmPFreeze()">🧊 Freeze (2)</button>
+  </div>
+  <div id="gm-choices"></div>
+  <div id="gm-explain"></div>
+  <button id="gm-nextbtn" onclick="gmNext()">Next Question →</button>
+</div>
+<div id="gm-endscreen">
+  <div class="gm-end-grade" id="gm-end-emoji"></div>
+  <h2 id="gm-end-title"></h2>
+  <p id="gm-end-msg" style="color:var(--mid);font-size:.88rem;margin:.3rem 0 .8rem"></p>
+  <div class="gm-end-stats">
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-score"></div><div class="gm-end-stat-lbl">Score</div></div>
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-acc"></div><div class="gm-end-stat-lbl">Accuracy</div></div>
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-str"></div><div class="gm-end-stat-lbl">Best Streak</div></div>
+    <div class="gm-end-stat"><div class="gm-end-stat-val" id="gm-es-time"></div><div class="gm-end-stat-lbl">Avg Time</div></div>
+  </div>
+  <button id="gm-replaybtn" onclick="gmMenu()">Play Again 🎮</button>
+</div>
+<div id="gm-fboverlay"><div id="gm-fbmsg"></div></div>
+</div>
+</section>
+</main>
+<script>
+function showPrimary(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#primaryNav .tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');btn.classList.add('active');
+  var nav=document.getElementById('secondaryNav');
+  if(id==='concepts'){nav.classList.add('visible');var f=nav.querySelector('.subtab-btn');showSubtab('kc-vocab',f);}
+  else nav.classList.remove('visible');
+  if(id==='quiz')buildQuiz();
+  window.scrollTo(0,0);
+}
+function showSubtab(id,btn){
+  document.querySelectorAll('#concepts .subsection').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#secondaryNav .subtab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');btn.classList.add('active');
+}
+function toggleUnit(el){var o=el.classList.contains('open');document.querySelectorAll('.unit-card.open').forEach(c=>c.classList.remove('open'));if(!o)el.classList.add('open');}
+function toggleKC(el){el.classList.toggle('open');}
+function revealAns(btn,e){e.stopPropagation();var a=btn.nextElementSibling;a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+var qzData=[
+  {q:"Who wrote 'natural rights: life, liberty, property'?",a:"John Locke",n:"Social Contract Theory"},
+  {q:"What does M.A.I.N. stand for?",a:"Militarism, Alliances, Imperialism, Nationalism",n:"WWI causes"},
+  {q:"What was unique about the Haitian Revolution?",a:"Only successful slave-led revolution in history",n:"1791–1804"},
+  {q:"What was the War Guilt Clause?",a:"Germany blamed for WWI → reparations and resentment → WWII",n:"Treaty of Versailles"},
+  {q:"Define appeasement — and why did it fail?",a:"Giving concessions to aggressors; failed because Hitler demanded more",n:"Munich Agreement, 1938"},
+  {q:"Gorbachev's two reforms that ended the Cold War?",a:"Glasnost (openness) + Perestroika (restructuring)",n:"USSR dissolved 1991"},
+  {q:"What was the Truman Doctrine?",a:"U.S. will aid any country threatened by communism",n:"Containment policy, 1947"},
+  {q:"What happened at the Berlin Conference (1884)?",a:"European powers divided Africa — no African input",n:"Scramble for Africa"},
+  {q:"What did the Nuremberg Trials establish?",a:"Individuals can be tried for crimes against humanity",n:"Post-WWII precedent"},
+  {q:"What is Social Darwinism?",a:"Misapplying 'survival of the fittest' to justify European dominance",n:"Imperialism justification"},
+  {q:"Why did Lenin's Bolsheviks succeed in 1917?",a:"War exhaustion, food shortages, poverty — promised Peace, Land, Bread",n:"Russian Revolution"},
+  {q:"What does self-determination mean?",a:"Right of peoples to choose their own government",n:"Wilson's 14 Points"},
+  {q:"What is a proxy war?",a:"Superpowers back opposing sides in regional conflicts",n:"Korea, Vietnam"},
+  {q:"When did the Berlin Wall fall?",a:"November 9, 1989",n:"Symbol of Cold War's end"},
+  {q:"What is the R2P doctrine?",a:"International community's duty to protect civilians when governments fail",n:"After Rwanda genocide"},
+  {q:"What sparked WWI?",a:"Assassination of Archduke Franz Ferdinand, June 28, 1914",n:"Sarajevo — chain reaction"},
+  {q:"What was the Marshall Plan?",a:"$13 billion in U.S. aid to rebuild Western Europe after WWII",n:"Containment through economics"},
+  {q:"Define totalitarianism",a:"Government controls ALL aspects of life — political, social, cultural",n:"Hitler, Stalin, Mussolini, Mao"},
+  {q:"Who led India's independence movement through nonviolence?",a:"Mahatma Gandhi — satyagraha (truth-force)",n:"Independence 1947"},
+  {q:"What is globalization?",a:"Increased interconnection of economies, cultures, politics worldwide",n:"Via trade, technology, migration"},
+];
+var szd=qzData.slice();
+function buildQuiz(){
+  var g=document.getElementById('quizGrid');g.innerHTML='';
+  szd.forEach(function(item){
+    var c=document.createElement('div');c.className='flip-card';
+    c.innerHTML='<div class="flip-inner"><div class="flip-front"><div class="q-label">What is it?</div><div class="q-text">'+item.q+'</div></div><div class="flip-back"><div class="a-formula">'+item.a+'</div><div class="a-name">'+item.n+'</div></div></div>';
+    c.addEventListener('click',function(){c.classList.toggle('flipped');});g.appendChild(c);
+  });
+}
+function shuffleQuiz(){szd=szd.sort(()=>Math.random()-.5);document.querySelectorAll('.flip-card').forEach(c=>c.classList.remove('flipped'));buildQuiz();}
+
+// GAME
+var gmQB=[
+  {cat:"Enlightenment",q:"Which philosopher argued people have the right to overthrow a government that fails to protect natural rights?",c:["Voltaire","Montesquieu","John Locke","Rousseau"],a:2,h:"Life, liberty, property.",x:"<strong>John Locke</strong>: social contract — government gets power from consent of governed; if it violates natural rights, people may rebel. Directly influenced the American Revolution."},
+  {cat:"Enlightenment",q:"Montesquieu's separation of powers MOST influenced which document?",c:["Haitian Constitution","U.S. Constitution","Communist Manifesto","Napoleonic Code"],a:1,h:"Three branches of government.",x:"The <strong>U.S. Constitution</strong> directly applied Montesquieu's idea of dividing government into legislative, executive, and judicial branches to prevent tyranny."},
+  {cat:"Enlightenment",q:"The Haitian Revolution was unique because it was:",c:["Led by French colonists","First revolution inspired by Enlightenment","Only successful slave-led revolution in history","Supported by Britain and the U.S."],a:2,h:"Think about WHO led it.",x:"The Haitian Revolution was the <strong>only successful revolution led by enslaved people</strong> — creating the first Black republic. Extraordinary given France's military and economic power."},
+  {cat:"Enlightenment",q:"'Social contract' means government authority comes from:",c:["Military power","Divine right of kings","Consent of the governed","Inherited monarchy"],a:2,h:"Locke and Rousseau both argued this.",x:"The <strong>social contract</strong> theory holds that governments derive their just powers from the consent of the governed — revolutionary against absolute monarchy."},
+  {cat:"Enlightenment",q:"Napoleon's conquests spread which ideas across Europe?",c:["Feudalism and divine right","Nationalism and Enlightenment principles","Absolute monarchy","Mercantilism"],a:1,h:"His Napoleonic Code enforced legal equality.",x:"The <strong>Napoleonic Code</strong> spread Enlightenment ideals — legal equality, religious tolerance — while also sparking nationalist reactions in conquered peoples."},
+  {cat:"Imperialism",q:"The Berlin Conference of 1884–85 is significant because it:",c:["Ended the slave trade","Gave African nations self-governance","Divided Africa among Europeans without African input","Created the United Nations"],a:2,h:"No African leaders were invited.",x:"The <strong>Berlin Conference</strong> divided Africa among European powers with no African representation — creating borders that ignored ethnic and cultural realities, causing conflicts that persist today."},
+  {cat:"Imperialism",q:"Social Darwinism was used to justify imperialism by claiming:",c:["All humans deserve equal rights","European cultures were superior and had a duty to colonize","African nations should self-govern","Industrial technology was harmful"],a:1,h:"Survival of the fittest — applied to nations.",x:"<strong>Social Darwinism</strong> misapplied Darwin's biology to claim European racial/cultural superiority — justifying colonization as a moral duty ('White Man's Burden')."},
+  {cat:"Imperialism",q:"Karl Marx argued capitalism would be overthrown by:",c:["Enlightened monarchs","Religious institutions","The working class (proletariat)","Military coups"],a:2,h:"'Workers of the world, unite!'",x:"Marx believed the <strong>proletariat</strong>, exploited by the bourgeoisie (owners), would unite and overthrow capitalism — establishing a classless communist society."},
+  {cat:"Imperialism",q:"The Sepoy Mutiny (1857) in India was an example of:",c:["Successful independence","Early resistance to British colonialism","Peaceful protest","British withdrawal"],a:1,h:"Also called the 'First War of Independence.'",x:"The <strong>Sepoy Mutiny</strong> was one of the first major revolts against British colonialism, showing Indians' growing resistance to foreign rule — planting seeds of the later independence movement."},
+  {cat:"World War I",q:"Which M.A.I.N. cause BEST explains why a regional conflict became a world war?",c:["Militarism","Alliance Systems","Imperialism","Nationalism"],a:1,h:"Chain reaction of declarations of war.",x:"The <strong>Alliance System</strong> turned a local conflict (Austria-Hungary vs. Serbia) into a world war — the Triple Alliance and Triple Entente pulled all major powers in within weeks."},
+  {cat:"World War I",q:"The Treaty of Versailles' War Guilt Clause contributed to WWII by:",c:["Creating democratic Germany","Causing resentment and economic hardship in Germany","Giving Germany's colonies to France","Establishing lasting peace"],a:1,h:"What did Hitler exploit to gain support?",x:"The <strong>War Guilt Clause</strong> forced Germany to accept blame, pay massive reparations, and lose territory. Economic depression and humiliation created conditions Hitler exploited to seize power."},
+  {cat:"World War I",q:"Lenin's Bolsheviks succeeded in 1917 primarily because:",c:["Russia was winning WWI","Russians were exhausted by war, poverty, and food shortages","The U.S. supported the Bolsheviks","The Tsar voluntarily stepped down"],a:1,h:"They promised Peace, Land, Bread.",x:"The <strong>Bolsheviks</strong> offered exactly what desperate Russians wanted: withdrawal from WWI, land for peasants, food for the starving. The Tsar's failures made revolution inevitable."},
+  {cat:"World War I",q:"Wilson's Fourteen Points called for self-determination, meaning:",c:["Military superiority of democracies","Right of peoples to choose their own government","Economic equality among nations","Free trade internationally"],a:1,h:"Think sovereignty and cultural independence.",x:"<strong>Self-determination</strong>: peoples sharing culture/language should form their own government. Selectively applied — mostly for Europeans, while colonized peoples in Asia and Africa were denied."},
+  {cat:"World War II",q:"Appeasement at Munich (1938) failed because:",c:["Germany refused to sign","It satisfied Hitler and prevented war","It encouraged Hitler to make more demands","Britain had no military strength"],a:2,h:"What did Hitler do AFTER getting the Sudetenland?",x:"After Munich, Hitler <strong>invaded all of Czechoslovakia</strong> then Poland. The Munich lesson: aggressive dictators must be confronted early, not accommodated."},
+  {cat:"World War II",q:"The Nuremberg Trials established that:",c:["Only nations can commit war crimes","Individuals can be held responsible for crimes against humanity","Soldiers must follow government orders","War crimes only apply to losers"],a:1,h:"'Following orders' was NOT accepted as a defense.",x:"<strong>Nuremberg</strong> established personal responsibility for genocide — the foundation of international criminal law and today's International Criminal Court."},
+  {cat:"World War II",q:"Hitler rose to power in Germany primarily because of:",c:["Strong economy and national confidence","Depression, WWI humiliation, and weak democracy","Support from France and Britain","German military victories in the 1920s"],a:1,h:"Think post-Versailles Germany's condition.",x:"<strong>Economic devastation</strong> (Great Depression + reparations), <strong>national humiliation</strong> (Versailles), and a weak Weimar Republic created conditions where desperate people sought strong leadership — which Hitler exploited."},
+  {cat:"Cold War",q:"U.S. containment policy aimed to:",c:["Destroy all communist governments","Prevent the spread of communism to new countries","Avoid all military involvement abroad","Create economic alliances with communist nations"],a:1,h:"The domino theory was linked to this.",x:"<strong>Containment</strong> (Truman Doctrine, 1947) aimed to stop communism from spreading — not eliminate existing communist states. The domino theory justified interventions in Korea and Vietnam."},
+  {cat:"Cold War",q:"The Cuban Missile Crisis was resolved through:",c:["U.S. invasion of Cuba","Nuclear strikes on Soviet sites","Diplomatic negotiation — USSR removed missiles; U.S. pledged not to invade Cuba","UN ordered both sides to disarm"],a:2,h:"Backchannel diplomacy between Kennedy and Khrushchev.",x:"The crisis was resolved <strong>diplomatically</strong>: Khrushchev removed missiles; Kennedy pledged no Cuba invasion and secretly removed U.S. missiles from Turkey. Led to the Moscow-Washington hotline."},
+  {cat:"Cold War",q:"A proxy war during the Cold War was:",c:["Direct U.S.-USSR combat","Superpowers supporting opposing sides in regional conflicts","Economic sanctions only","A UN peacekeeping mission"],a:1,h:"Korea, Vietnam — no direct superpower combat.",x:"In <strong>proxy wars</strong>, the U.S. and USSR avoided direct combat (risking nuclear war) by arming and funding opposing factions in regional conflicts. Local populations bore the devastating costs."},
+  {cat:"Cold War",q:"Gandhi's nonviolent resistance succeeded because:",c:["Britain lacked any military in India","It made British oppression globally visible and morally untenable","Gandhi had military power","The U.S. threatened Britain"],a:1,h:"Think international opinion and Britain's post-WWII position.",x:"Nonviolent resistance put Britain in an impossible moral position globally. Post-WWII, Britain lacked economic resources and moral authority to maintain empire — independence came in 1947."},
+  {cat:"Cold War",q:"The Berlin Wall fell in:",c:["1985","1989","1991","1979"],a:1,h:"Two years before the USSR dissolved.",x:"The <strong>Berlin Wall fell November 9, 1989</strong> — a symbol of the collapse of Soviet-style communism. Communist governments across Eastern Europe fell in rapid succession; the USSR itself dissolved in 1991."},
+  {cat:"Globalization",q:"Which BEST illustrates economic interdependence?",c:["A country produces everything domestically","Nations trade specialized goods and rely on each other's markets","Countries maintain strict trade barriers","Governments own all production"],a:1,h:"Modern global supply chains.",x:"<strong>Economic interdependence</strong>: nations specialize and trade. COVID-19 showed the vulnerability — when supply chains broke, global shortages of semiconductors, medicines, and goods rippled worldwide."},
+  {cat:"Globalization",q:"The Rwandan Genocide supports R2P because:",c:["Rwanda requested UN intervention","800,000 people were killed while the world did nothing","France stopped the genocide early","The UN Security Council acted in time"],a:1,h:"100 days, 800,000 killed.",x:"The international community failed to act while ~800,000 Tutsi were killed in 100 days. This failure led to the <strong>Responsibility to Protect</strong> doctrine — the international community's duty to intervene when governments fail to protect civilians."},
+  {cat:"Globalization",q:"The Arab Spring demonstrated the power of:",c:["Military coups","Social media in organizing political movements","Western nations supporting democracy","Economic prosperity creating stability"],a:1,h:"Facebook and Twitter played key roles.",x:"The <strong>Arab Spring</strong> showed how social media enables mass political mobilization — protesters in Tunisia, Egypt, Libya organized demonstrations that toppled long-standing dictatorships using Facebook and Twitter."},
+  {cat:"Globalization",q:"Climate change requires international cooperation because:",c:["One country caused most of the damage","Greenhouse gases from any country affect the global atmosphere","Only developed nations are affected","Individual actions are sufficient"],a:1,h:"The atmosphere has no national borders.",x:"Climate change is a <strong>global problem</strong> — greenhouse gases accumulate in the shared atmosphere regardless of where emitted. No single nation can solve it; the Paris Agreement (2015) brought 196 countries together."},
+];
+
+var gmMode='blitz',gmSc=0,gmStr=0,gmBStr=0,gmCr=0,gmTot=0,gmLiv=3;
+var gmFrz=false,gmAns=false,gmTI=null,gmTSec=30,gmST=0;
+var gmTU=[],gmUsed=new Set(),gmCQ=null,gmPU={f:2,s:2,z:2},gmQC=0;
+
+function gmSel(el){document.querySelectorAll('.gm-mode-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');gmMode=el.dataset.mode;}
+function gmLim(){return gmMode==='blitz'?15:gmMode==='standard'?30:gmMode==='survival'?25:0;}
+
+function gmStart(){
+  gmSc=0;gmStr=0;gmBStr=0;gmCr=0;gmTot=0;gmLiv=3;gmUsed=new Set();gmTU=[];gmPU={f:2,s:2,z:2};gmQC=0;
+  gmUpdPU();
+  document.getElementById('gm-modescreen').style.display='none';
+  document.getElementById('gm-endscreen').style.display='none';
+  document.getElementById('gm-gamescreen').style.display='block';
+  gmUpdSt();gmNext();
+}
+
+function gmPick(){
+  var av=gmQB.map((_,i)=>i).filter(i=>!gmUsed.has(i));
+  if(!av.length){gmUsed=new Set();av=gmQB.map((_,i)=>i);}
+  var i=av[Math.floor(Math.random()*av.length)];gmUsed.add(i);return gmQB[i];
+}
+
+function gmNext(){
+  gmQC++;
+  if(gmMode!=='endless'&&gmMode!=='survival'&&gmQC>25){gmQC=0;gmEnd();return;}
+  if(gmMode==='survival'&&gmLiv<=0){gmEnd();return;}
+  gmAns=false;gmFrz=false;clearInterval(gmTI);
+  gmCQ=gmPick();gmTot++;gmST=Date.now();
+  document.getElementById('gm-cat').textContent=gmCQ.cat;
+  document.getElementById('gm-qnum').textContent='Q'+gmTot+(gmMode==='survival'?' · '+'❤️'.repeat(gmLiv):'');
+  document.getElementById('gm-qtext').textContent=gmCQ.q;
+  document.getElementById('gm-hint').style.display='none';
+  document.getElementById('gm-hintbtn').style.display='block';
+  document.getElementById('gm-explain').style.display='none';
+  document.getElementById('gm-nextbtn').style.display='none';
+  var ch=document.getElementById('gm-choices');ch.innerHTML='';
+  var sh=gmCQ.c.map((c,i)=>({t:c,o:i})).sort(()=>Math.random()-.5);
+  gmCQ._sh=sh;
+  sh.forEach(function(opt){
+    var b=document.createElement('button');b.className='gm-ch';b.textContent=opt.t;
+    b.onclick=function(){gmChk(opt.o,b);};ch.appendChild(b);
+  });
+  var lim=gmLim();
+  if(lim>0){gmTSec=lim;document.getElementById('gm-timerbar').style.width='100%';document.getElementById('gm-timerbar').style.background='var(--gold)';
+    gmTI=setInterval(function(){if(gmFrz)return;gmTSec-=.05;var p=Math.max(0,gmTSec/lim*100);
+      document.getElementById('gm-timerbar').style.width=p+'%';
+      document.getElementById('gm-timerbar').style.background=p<30?'var(--red)':p<60?'#f59e0b':'var(--gold)';
+      if(gmTSec<=0){clearInterval(gmTI);gmTO();}},50);
+  }else{document.getElementById('gm-timerbar').style.width='100%';}
+  gmUpdPU();
+}
+
+function gmTO(){if(gmAns)return;gmAns=true;gmStr=0;gmFB('⏰');gmReveal(false);}
+
+function gmChk(orig,btn){
+  if(gmAns)return;gmAns=true;clearInterval(gmTI);
+  var el=(Date.now()-gmST)/1000;gmTU.push(el);
+  var ok=orig===gmCQ.a;
+  if(ok){btn.classList.add('correct');gmCr++;gmStr++;if(gmStr>gmBStr)gmBStr=gmStr;
+    var b=Math.max(0,10-Math.floor(el));gmSc+=10+b+(gmStr>=3?5:0);
+    gmFB(gmStr>=5?'🔥🔥':'✅');if(gmStr>=3)gmBurst();
+    var f=document.getElementById('gm-fire');f.classList.remove('pop');requestAnimationFrame(()=>f.classList.add('pop'));
+  }else{btn.classList.add('wrong');gmStr=0;if(gmMode==='survival'){gmLiv--;if(gmLiv<=0){gmReveal(false);setTimeout(gmEnd,1200);return;}}gmFB('❌');}
+  gmUpdSt();gmReveal(ok);
+}
+
+function gmReveal(ok){
+  document.querySelectorAll('.gm-ch').forEach(function(b,i){b.disabled=true;if(gmCQ._sh[i].o===gmCQ.a)b.classList.add('correct');});
+  var box=document.getElementById('gm-explain');box.style.display='block';
+  box.style.borderLeftColor=ok?'var(--green)':'var(--red)';box.style.background=ok?'var(--green-lt)':'var(--red-lt)';
+  box.innerHTML=(ok?'✅ ':'❌ ')+gmCQ.x;
+  document.getElementById('gm-nextbtn').style.display='block';document.getElementById('gm-hintbtn').style.display='none';
+}
+
+function gmHint(){var h=document.getElementById('gm-hint');h.style.display='block';h.textContent='💡 '+gmCQ.h;document.getElementById('gm-hintbtn').style.display='none';}
+
+function gmUpdPU(){
+  document.getElementById('gm-p50').textContent='✂️ 50/50 ('+gmPU.f+')';
+  document.getElementById('gm-psk').textContent='⏭ Skip ('+gmPU.s+')';
+  document.getElementById('gm-pfr').textContent='🧊 Freeze ('+gmPU.z+')';
+  document.getElementById('gm-p50').disabled=gmPU.f<=0||gmAns;
+  document.getElementById('gm-psk').disabled=gmPU.s<=0||gmAns;
+  document.getElementById('gm-pfr').disabled=gmPU.z<=0||gmAns;
+}
+function gmP50(){if(gmPU.f<=0||gmAns)return;gmPU.f--;var bs=document.querySelectorAll('.gm-ch'),r=0;bs.forEach(function(b,i){if(gmCQ._sh[i].o!==gmCQ.a&&r<2){b.style.opacity='.2';b.disabled=true;r++;}});gmUpdPU();}
+function gmPSkip(){if(gmPU.s<=0||gmAns)return;gmPU.s--;gmAns=true;clearInterval(gmTI);gmFB('⏭');setTimeout(gmNext,600);gmUpdPU();}
+function gmPFreeze(){if(gmPU.z<=0||gmAns)return;gmPU.z--;gmFrz=true;document.getElementById('gm-timerbar').style.background='#60a5fa';setTimeout(function(){gmFrz=false;},5000);gmUpdPU();}
+
+function gmUpdSt(){
+  document.getElementById('gm-score').textContent=gmSc;
+  document.getElementById('gm-streak').textContent=gmStr;
+  document.getElementById('gm-ratio').textContent=gmCr+'/'+gmTot;
+}
+
+function gmFB(msg){var e=document.getElementById('gm-fbmsg');e.textContent=msg;e.className='show';setTimeout(function(){e.className='hide';},700);setTimeout(function(){e.className='';},950);}
+
+function gmBurst(){
+  var cols=['#4a1a6b','#c8961a','#6b2d96','#1e7a4a','#1a5f8a'];
+  for(var i=0;i<16;i++){var c=document.createElement('div');c.className='gm-confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=cols[Math.floor(Math.random()*cols.length)];
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';c.style.width=(8+Math.random()*8)+'px';c.style.height=(8+Math.random()*8)+'px';
+    c.style.animationDuration=(.8+Math.random()*.8)+'s';c.style.animationDelay=(Math.random()*.3)+'s';
+    document.body.appendChild(c);setTimeout(function(){c.remove();},1500);}
+}
+
+function gmEnd(){
+  clearInterval(gmTI);document.getElementById('gm-gamescreen').style.display='none';document.getElementById('gm-endscreen').style.display='block';
+  var acc=gmTot>0?Math.round(gmCr/gmTot*100):0;
+  var avg=gmTU.length>0?(gmTU.reduce((a,b)=>a+b,0)/gmTU.length).toFixed(1):'—';
+  var em='😐',ti='Keep Studying',ms='Review your notes and try again!';
+  if(acc>=90){em='🏆';ti='History Master!';ms='Outstanding! Regents-ready! 🌍';}
+  else if(acc>=75){em='⭐';ti='Great Work!';ms='Solid — keep reviewing!';}
+  else if(acc>=60){em='👍';ti='Good Effort!';ms='Focus on your weak units!';}
+  document.getElementById('gm-end-emoji').textContent=em;document.getElementById('gm-end-title').textContent=ti;document.getElementById('gm-end-msg').textContent=ms;
+  document.getElementById('gm-es-score').textContent=gmSc;document.getElementById('gm-es-acc').textContent=acc+'%';
+  document.getElementById('gm-es-str').textContent=gmBStr;document.getElementById('gm-es-time').textContent=avg+'s';
+  if(acc>=75)gmBurst();
+}
+
+function gmMenu(){document.getElementById('gm-endscreen').style.display='none';document.getElementById('gm-modescreen').style.display='flex';gmQC=0;document.getElementById('gm-timerbar').style.width='100%';}
+
+document.addEventListener('keydown',function(e){
+  if(['1','2','3','4'].includes(e.key)&&!gmAns&&document.getElementById('gm-gamescreen').style.display==='block'){
+    var bs=document.querySelectorAll('.gm-ch:not(:disabled)');var i=parseInt(e.key)-1;if(bs[i])bs[i].click();
+  }
+  if(e.key==='Enter'&&document.getElementById('gm-nextbtn').style.display==='block')gmNext();
+});
+</script>
+</body>
+</html>
