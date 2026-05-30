@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia's Geometry Regents — Study Guide &amp; Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple:    #4a1a6b;
+  --purple-mid:#6b2d96;
+  --purple-lt: #ede5f5;
+  --gold:      #c8961a;
+  --gold-lt:   #fef5e0;
+  --white:     #ffffff;
+  --offwhite:  #f8f6fb;
+  --ink:       #1e1226;
+  --rule:      #cfc3df;
+  --mid:       #7a6890;
+  --card-bg:   #ffffff;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+
+body {
+  background: var(--offwhite);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+
+}
+
+/* ── Header ── */
+.site-header {
+  background: var(--purple);
+  color: var(--white);
+  padding: 2rem 2rem 1.7rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 5px solid var(--gold);
+}
+.site-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 12px);
+}
+.site-header .wolf { font-size: 2rem; display: block; margin-bottom: .3rem; position: relative; }
+.site-header h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem,4vw,2.8rem);
+  font-weight: 900;
+  position: relative;
+  letter-spacing: -.01em;
+}
+.site-header h1 span { color: var(--gold); }
+.site-header p {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  margin-top: .45rem;
+  position: relative;
+}
+
+/* ── Primary tab bar ── */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: .85rem 1.1rem;
+  background: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--gold);
+}
+.tab-btn {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .38rem .85rem;
+  border: 1.5px solid rgba(255,255,255,.22);
+  background: transparent;
+  color: var(--white);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all .17s;
+  white-space: nowrap;
+}
+.tab-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+.tab-btn.active { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+
+/* ── Subtab bar ── */
+.subtab-bar {
+  display: none;
+  flex-wrap: wrap;
+  gap: .3rem;
+  padding: .65rem 1.1rem;
+  background: var(--purple-lt);
+  border-bottom: 2px solid var(--rule);
+}
+.subtab-bar.visible { display: flex; }
+.subtab-btn {
+  font-family: var(--mono);
+  font-size: .63rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .28rem .72rem;
+  border: 1.5px solid var(--rule);
+  background: transparent;
+  color: var(--mid);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all .14s;
+  white-space: nowrap;
+}
+.subtab-btn:hover { background: var(--purple-lt); color: var(--purple); border-color: var(--purple-mid); }
+.subtab-btn.active { background: var(--purple); color: var(--white); border-color: var(--purple); font-weight: 600; }
+
+/* ── Main ── */
+.main { max-width: 1060px; margin: 0 auto; padding: 2rem 1.2rem 5rem; }
+
+.section { display: none; }
+.section.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.subsection { display: none; }
+.subsection.active { display: block; animation: fadeIn .2s ease; }
+
+/* ── Titles ── */
+.section-title {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.3rem;
+  padding-bottom: .4rem;
+  border-bottom: 2.5px solid var(--purple);
+  display: flex;
+  align-items: baseline;
+  gap: .85rem;
+  flex-wrap: wrap;
+}
+.section-title .label {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+}
+.subsection-title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 1.7rem 0 .85rem;
+  padding-left: .75rem;
+  border-left: 4px solid var(--purple-mid);
+  color: var(--purple);
+}
+
+/* ── Info banner ── */
+.info-banner {
+  background: var(--gold-lt);
+  border: 1.5px solid #e8c070;
+  border-radius: 3px;
+  padding: .82rem 1.05rem;
+  font-size: .82rem;
+  margin-bottom: 1.3rem;
+  display: flex;
+  gap: .65rem;
+  align-items: flex-start;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.info-banner .icon { font-size: 1.05rem; flex-shrink: 0; margin-top: .05rem; }
+
+/* ════════════════════════
+   STUDY GUIDE
+════════════════════════ */
+.unit-list { display: flex; flex-direction: column; gap: .95rem; }
+
+.unit-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--rule);
+  border-left: 5px solid var(--purple);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.unit-card.u2 { border-left-color: var(--purple-mid); }
+.unit-card.u3 { border-left-color: #1e7a4a; }
+.unit-card.u4 { border-left-color: var(--gold); }
+.unit-card.u5 { border-left-color: #1a5f8a; }
+.unit-card.u6 { border-left-color: #8a1a4a; }
+
+.unit-header {
+  display: flex;
+  align-items: center;
+  padding: .9rem 1.1rem;
+  cursor: pointer;
+  gap: .9rem;
+  transition: background .13s;
+  user-select: none;
+}
+.unit-header:hover { background: var(--purple-lt); }
+.unit-num {
+  font-family: var(--mono);
+  font-size: .63rem;
+  background: var(--purple);
+  color: var(--white);
+  padding: .18rem .5rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+  letter-spacing: .06em;
+}
+.unit-card.u2 .unit-num { background: var(--purple-mid); }
+.unit-card.u3 .unit-num { background: #1e7a4a; }
+.unit-card.u4 .unit-num { background: var(--gold); color: var(--ink); }
+.unit-card.u5 .unit-num { background: #1a5f8a; }
+.unit-card.u6 .unit-num { background: #8a1a4a; }
+
+.unit-name { font-family: var(--serif); font-size: 1rem; font-weight: 700; flex: 1; }
+.unit-pct { font-family: var(--mono); font-size: .68rem; color: var(--mid); flex-shrink: 0; }
+.unit-toggle { font-size: 1.1rem; color: var(--purple); transition: transform .2s; flex-shrink: 0; font-weight: 700; }
+.unit-card.open .unit-toggle { transform: rotate(45deg); }
+
+.unit-body {
+  display: none;
+  padding: 0 1.2rem 1.3rem;
+  border-top: 1px solid #ece6f5;
+}
+.unit-card.open .unit-body { display: block; }
+
+.concepts-list { list-style: none; margin: .9rem 0 1rem; }
+.concepts-list li {
+  font-size: .84rem;
+  padding: .33rem 0 .33rem 1.2rem;
+  border-bottom: 1px solid #f0ebf8;
+  line-height: 1.5;
+  position: relative;
+  color: var(--ink);
+}
+.concepts-list li::before { content: '›'; position: absolute; left: 0; color: var(--purple-mid); font-weight: 700; }
+.concepts-list li strong { color: var(--purple); }
+
+/* ── Sample questions ── */
+.sq-wrap { margin-top: .8rem; }
+.sq-label {
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: .42rem;
+}
+.sq {
+  background: #faf8fd;
+  border: 1.5px solid var(--rule);
+  border-radius: 3px;
+  padding: .85rem 1rem;
+  margin-bottom: .65rem;
+}
+.sq-text { font-size: .86rem; line-height: 1.6; margin-bottom: .7rem; color: var(--ink); }
+.sq-choices { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .28rem .8rem; margin-bottom: .7rem; }
+.sq-choices li { font-size: .82rem; padding: .18rem 0; color: var(--ink); }
+.sq-choices li span { display: inline-block; width: 1.4rem; font-family: var(--mono); font-size: .73rem; color: var(--mid); }
+.sq-answer {
+  display: none;
+  background: #edf5f0;
+  border: 1px solid #a8d8b8;
+  border-radius: 2px;
+  padding: .55rem .85rem;
+  font-size: .82rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.sq-answer.show { display: block; }
+.sq-answer strong { color: #1e7a4a; }
+.sq-toggle-btn {
+  font-family: var(--mono);
+  font-size: .63rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .28rem .72rem;
+  border: 1.5px solid var(--rule);
+  background: transparent;
+  color: var(--mid);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all .14s;
+}
+.sq-toggle-btn:hover { background: var(--purple); color: var(--white); border-color: var(--purple); }
+
+/* ════════════════════════
+   FORMULA CARDS
+════════════════════════ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 1.05rem;
+}
+
+.formula-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--rule);
+  border-left: 4px solid var(--purple);
+  border-radius: 3px;
+  padding: 1.1rem 1.25rem;
+  cursor: pointer;
+  transition: transform .13s, box-shadow .13s;
+}
+.formula-card:hover { transform: translateY(-2px); box-shadow: 0 5px 16px rgba(74,26,107,.12); }
+.formula-card.fc-gold  { border-left-color: var(--gold); }
+.formula-card.fc-green { border-left-color: #1e7a4a; }
+.formula-card.fc-blue  { border-left-color: #1a5f8a; }
+
+.card-topic {
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--purple-mid);
+  margin-bottom: .42rem;
+}
+.formula-card.fc-gold  .card-topic { color: #a07010; }
+.formula-card.fc-green .card-topic { color: #1e7a4a; }
+.formula-card.fc-blue  .card-topic { color: #1a5f8a; }
+
+.card-name { font-family: var(--serif); font-size: 1rem; font-weight: 700; margin-bottom: .65rem; color: var(--ink); }
+
+.formula-box {
+  background: var(--purple);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: .92rem;
+  padding: .58rem .88rem;
+  border-radius: 2px;
+  text-align: center;
+  margin-bottom: .65rem;
+  letter-spacing: .04em;
+}
+.formula-box .var { color: #f9ca24; }
+.formula-box .op  { color: #e8a0c0; }
+.formula-box .num { color: #a0d0f0; }
+
+.card-desc { font-size: .79rem; color: var(--purple); line-height: 1.5; }
+.card-expanded {
+  display: none;
+  margin-top: .85rem;
+  padding-top: .85rem;
+  border-top: 1px dashed var(--rule);
+}
+.formula-card.open .card-expanded { display: block; }
+
+.example-box {
+  background: var(--gold-lt);
+  border: 1px solid #e8c070;
+  border-radius: 2px;
+  padding: .7rem .9rem;
+  font-size: .79rem;
+  margin-bottom: .6rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.example-box strong {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: .22rem;
+  color: #a07010;
+}
+.tip-box {
+  background: var(--purple-lt);
+  border-left: 3px solid var(--purple-mid);
+  padding: .52rem .82rem;
+  font-size: .77rem;
+  color: var(--purple);
+  border-radius: 0 2px 2px 0;
+  line-height: 1.5;
+}
+.tip-box strong { color: var(--purple); }
+
+/* ── Theorems ── */
+.theorem-card {
+  background: white;
+  border: 1.5px solid var(--rule);
+  border-radius: 3px;
+  margin-bottom: .85rem;
+  overflow: hidden;
+}
+.theorem-header {
+  display: flex;
+  align-items: center;
+  padding: .8rem 1.05rem;
+  cursor: pointer;
+  gap: .85rem;
+  transition: background .13s;
+}
+.theorem-header:hover { background: var(--purple-lt); }
+.theorem-num {
+  font-family: var(--mono);
+  font-size: .62rem;
+  background: var(--purple);
+  color: white;
+  padding: .17rem .47rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.theorem-name { font-family: var(--serif); font-size: .96rem; font-weight: 700; flex: 1; }
+.theorem-toggle { font-size: .9rem; color: var(--purple-mid); transition: transform .2s; flex-shrink: 0; font-weight: 700; }
+.theorem-card.open .theorem-toggle { transform: rotate(45deg); }
+.theorem-body { display: none; padding: 0 1.05rem .95rem; border-top: 1px solid #ece6f5; padding-top: .85rem; }
+.theorem-card.open .theorem-body { display: block; }
+.theorem-statement { font-size: .84rem; line-height: 1.62; color: var(--ink); margin-bottom: .65rem; }
+.theorem-formula {
+  font-family: var(--mono);
+  background: var(--purple);
+  color: #f9ca24;
+  padding: .42rem .88rem;
+  border-radius: 2px;
+  font-size: .82rem;
+  display: inline-block;
+  margin-bottom: .65rem;
+}
+
+/* ── Flash Quiz ── */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.05rem;
+  margin-bottom: 1.2rem;
+}
+.flip-card { height: 155px; perspective: 800px; cursor: pointer; }
+.flip-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .44s cubic-bezier(.4,0,.2,1);
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 3px;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center; padding: 1.05rem;
+}
+.flip-front {
+  background: var(--purple);
+  color: white;
+  border: 1.5px solid var(--purple-mid);
+}
+.flip-back {
+  background: var(--card-bg);
+  border: 1.5px solid var(--rule);
+  border-top: 4px solid var(--gold);
+  transform: rotateY(180deg);
+}
+.flip-front .q-label {
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  margin-bottom: .52rem;
+}
+.flip-front .q-text { font-family: var(--serif); font-size: .94rem; line-height: 1.4; }
+.flip-back .a-formula {
+  font-family: var(--mono);
+  font-size: .93rem;
+  color: var(--ink);
+  margin-bottom: .32rem;
+  background: var(--purple-lt);
+  padding: .33rem .72rem;
+  border-radius: 2px;
+  width: 100%;
+}
+.flip-back .a-name {
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.quiz-hint {
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  text-align: center;
+  margin-bottom: 1.3rem;
+}
+.shuffle-btn {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .52rem 1.25rem;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background .15s;
+  display: block;
+  margin: 0 auto;
+}
+.shuffle-btn:hover { background: var(--purple-mid); }
+
+/* ── Ref table ── */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .83rem;
+  margin-bottom: 1.7rem;
+  background: white;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(74,26,107,.07);
+}
+.ref-table th {
+  background: var(--purple);
+  color: white;
+  font-family: var(--mono);
+  font-size: .63rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .55rem .85rem;
+  text-align: left;
+}
+.ref-table td {
+  padding: .52rem .85rem;
+  border-bottom: 1px solid #f0ebf8;
+  vertical-align: top;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.ref-table tr:nth-child(even) td { background: var(--purple-lt); }
+.ref-table td:nth-child(2) { font-family: var(--mono); font-size: .83rem; color: var(--purple); }
+.ref-table td:nth-child(1) { font-family: var(--serif); font-size: .88rem; }
+
+/* ── Responsive ── */
+@media (max-width: 620px) {
+  .tab-bar { gap: .22rem; padding: .65rem; }
+  .tab-btn { font-size: .6rem; padding: .3rem .52rem; }
+  .subtab-btn { font-size: .58rem; padding: .25rem .5rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .quiz-grid { grid-template-columns: 1fr; }
+  .sq-choices { grid-template-columns: 1fr; }
+  .unit-pct { display: none; }
+}
+
+/* ── GAME SECTION SCOPED CSS ── */
+
+
+
+/* ── TOP BAR ── */
+#game-section #topbar {
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--purple);color:var(--white);
+  padding:.6rem 1.2rem;position:sticky;top:0;z-index:50;
+  border-bottom:4px solid var(--gold);
+  flex-wrap:wrap;gap:.4rem;
+}
+#game-section #topbar .brand {font-size:1rem;font-weight:700;letter-spacing:-.01em}
+#game-section #topbar .brand span {color:var(--gold)}
+#game-section #stats {display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+#game-section .stat {display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#game-section .stat-val {font-size:1.3rem;font-weight:700}
+#game-section .stat-lbl {font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+#game-section #streak-fire {font-size:1.4rem;transition:transform .2s}
+#game-section #streak-fire.pop {animation:firePop .35s ease}
+@keyframes firePop{0%{transform:scale(1)}50%{transform:scale(1.6)}100%{transform:scale(1)}}
+
+/* ── TIMER BAR ── */
+#game-section #timerbar-wrap {height:6px;background:rgba(255,255,255,.2)}
+#game-section #timerbar {height:100%;background:var(--gold);transition:width .05s linear;width:100%}
+
+/* ── MODE SELECT ── */
+#game-section #modescreen {
+  max-width:620px;margin:3rem auto;padding:1.5rem;
+  display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+}
+#game-section #modescreen h2 {font-size:1.6rem;color:var(--purple);font-weight:700;text-align:center}
+#game-section #modescreen p {text-align:center;color:var(--mid);font-size:.9rem;max-width:440px;line-height:1.6}
+#game-section .mode-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem;width:100%}
+#game-section .mode-card {
+  background:var(--white);border:2px solid var(--rule);border-radius:14px;
+  padding:1.2rem 1rem;cursor:pointer;transition:all .15s;text-align:center;
+}
+#game-section .mode-card:hover {border-color:var(--purple-mid);background:var(--purple-lt);transform:translateY(-2px)}
+#game-section .mode-card.selected {border-color:var(--purple);background:var(--purple-lt)}
+#game-section .mode-icon {font-size:2rem;margin-bottom:.4rem}
+#game-section .mode-name {font-weight:700;color:var(--purple);font-size:.95rem}
+#game-section .mode-desc {font-size:.75rem;color:var(--mid);margin-top:.2rem;line-height:1.4}
+#game-section #start-btn {
+  background:var(--purple);color:var(--white);border:none;
+  padding:.75rem 2.5rem;border-radius:30px;font-size:1rem;font-weight:700;
+  cursor:pointer;letter-spacing:.03em;transition:all .15s;
+}
+#game-section #start-btn:hover {background:var(--purple-mid);transform:scale(1.03)}
+
+/* ── GAME SCREEN ── */
+#game-section #gamescreen {display:none;max-width:680px;margin:0 auto;padding:1rem 1rem 3rem}
+
+/* category badge */
+#game-section #cat-badge {
+  display:inline-block;font-size:.65rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:var(--purple-lt);color:var(--purple-mid);
+  padding:.25rem .75rem;border-radius:20px;margin-bottom:.75rem;
+}
+/* question num */
+#game-section #q-num {font-size:.72rem;color:var(--mid);margin-bottom:.3rem;letter-spacing:.06em}
+
+/* question card */
+#game-section #q-card {
+  background:var(--white);border:2px solid var(--rule);border-radius:16px;
+  padding:1.4rem 1.5rem;margin-bottom:1.1rem;
+  animation:slideIn .25s ease;min-height:80px;
+  display:flex;align-items:center;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#game-section #q-text {font-size:1.05rem;line-height:1.6;color:var(--ink);font-weight:500}
+
+/* formula hint */
+#game-section #formula-hint {
+  font-size:.8rem;background:var(--purple-lt);color:var(--purple);
+  border-radius:8px;padding:.45rem .9rem;margin-bottom:.9rem;
+  font-family:monospace;display:none;
+}
+
+/* choices */
+#game-section #choices {display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.9rem}
+#game-section .choice-btn {
+  background:var(--white);border:2px solid var(--rule);border-radius:12px;
+  padding:.75rem 1rem;font-size:.9rem;cursor:pointer;
+  transition:all .14s;text-align:left;line-height:1.4;color:var(--ink);font-weight:500;
+}
+#game-section .choice-btn:hover:not(:disabled) {border-color:var(--purple-mid);background:var(--purple-lt);color:var(--purple)}
+#game-section .choice-btn.correct {background:var(--green-lt);border-color:var(--green);color:var(--green)}
+#game-section .choice-btn.wrong {background:var(--red-lt);border-color:var(--red);color:var(--red)}
+#game-section .choice-btn:disabled {cursor:default}
+
+/* free answer */
+#game-section #free-wrap {margin-bottom:.9rem;display:none}
+#game-section #free-input {
+  width:100%;padding:.7rem 1rem;font-size:.95rem;
+  border:2px solid var(--rule);border-radius:10px;
+  background:var(--white);color:var(--ink);outline:none;
+}
+#game-section #free-input:focus {border-color:var(--purple-mid)}
+#game-section #free-submit {
+  margin-top:.5rem;padding:.55rem 1.5rem;
+  background:var(--purple);color:var(--white);border:none;
+  border-radius:8px;font-size:.88rem;font-weight:700;cursor:pointer;
+}
+#game-section #free-submit:hover {background:var(--purple-mid)}
+
+/* explanation box */
+#game-section #explain-box {
+  display:none;border-radius:12px;padding:.85rem 1.1rem;
+  font-size:.85rem;line-height:1.6;margin-bottom:.9rem;
+  border-left:4px solid var(--green);background:var(--green-lt);color:var(--ink);
+}
+#game-section #explain-box.wrong-expl {border-color:var(--red);background:var(--red-lt)}
+#game-section #explain-box strong {font-weight:700}
+
+/* next btn */
+#game-section #next-btn {
+  display:none;width:100%;padding:.75rem;
+  background:var(--purple);color:var(--white);border:none;
+  border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;
+  transition:all .14s;letter-spacing:.02em;
+}
+#game-section #next-btn:hover {background:var(--purple-mid)}
+
+/* hint btn */
+#game-section #hint-btn {
+  font-size:.72rem;color:var(--mid);background:none;border:1px solid var(--rule);
+  border-radius:20px;padding:.28rem .75rem;cursor:pointer;margin-bottom:.7rem;
+  transition:all .14s;
+}
+#game-section #hint-btn:hover {border-color:var(--purple-mid);color:var(--purple)}
+
+/* power-ups */
+#game-section #powerups {display:flex;gap:.5rem;margin-bottom:.8rem;flex-wrap:wrap}
+#game-section .pu-btn {
+  background:var(--gold-lt);border:1.5px solid var(--gold);border-radius:20px;
+  padding:.3rem .8rem;font-size:.75rem;font-weight:700;color:var(--gold);
+  cursor:pointer;transition:all .14s;display:flex;align-items:center;gap:.3rem;
+}
+#game-section .pu-btn:hover {background:var(--gold);color:var(--white)}
+#game-section .pu-btn:disabled {opacity:.35;cursor:default;background:var(--gold-lt)}
+
+/* ── FEEDBACK OVERLAY ── */
+#game-section #feedback-overlay {
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;z-index:200;
+}
+#game-section #feedback-msg {
+  font-size:3rem;font-weight:900;opacity:0;
+  transform:scale(.5);transition:all .2s;
+  text-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+#game-section #feedback-msg.show {opacity:1;transform:scale(1)}
+#game-section #feedback-msg.hide {opacity:0;transform:scale(1.4)}
+
+/* ── END SCREEN ── */
+#game-section #endscreen {
+  display:none;max-width:500px;margin:2rem auto;padding:1.5rem;
+  background:var(--white);border:2px solid var(--rule);border-radius:20px;
+  text-align:center;
+}
+#game-section #endscreen h2 {font-size:1.8rem;color:var(--purple);margin-bottom:.5rem}
+#game-section .end-grade {font-size:4rem;font-weight:900;color:var(--gold);margin:.5rem 0}
+#game-section .end-stats {display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1rem 0}
+#game-section .end-stat {background:var(--purple-lt);border-radius:10px;padding:.8rem;color:var(--purple)}
+#game-section .end-stat-val {font-size:1.5rem;font-weight:700}
+#game-section .end-stat-lbl {font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+#game-section #replay-btn {
+  background:var(--purple);color:var(--white);border:none;
+  padding:.75rem 2rem;border-radius:30px;font-size:1rem;font-weight:700;
+  cursor:pointer;margin-top:.5rem;transition:all .15s;
+}
+#game-section #replay-btn:hover {background:var(--purple-mid);transform:scale(1.03)}
+
+/* ── CONFETTI ── */
+#game-section .confetti-piece {
+  position:fixed;width:10px;height:10px;top:-10px;
+  pointer-events:none;z-index:300;opacity:1;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:480px){
+  #choices{grid-template-columns:1fr}
+  .mode-grid{grid-template-columns:1fr 1fr}
+  #q-text{font-size:.95rem}
+}
+
+
+/* extra game spacing */
+#game-section { padding: 0; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="wolf">🐺</span>
+  <h1>Sophia's <span>Geometry</span> Regents Study Guide</h1>
+  <p>Katonah-Lewisboro School District · Study Guide &amp; Game</p>
+</header>
+
+<nav class="tab-bar" id="primaryNav">
+  <button class="tab-btn active" onclick="showPrimary('studyguide',this)">📖 Study Guide</button>
+  <button class="tab-btn" onclick="showPrimary('formulas',this)">📐 Formulas</button>
+  <button class="tab-btn" onclick="showPrimary('quiz',this)">🃏 Flash Quiz</button>
+  <button class="tab-btn" onclick="showPrimary('refsheet',this)">📋 Quick Ref</button>
+  <button class="tab-btn" onclick="showPrimary('game',this)">🎮 Game</button>
+</nav>
+
+<nav class="subtab-bar" id="secondaryNav">
+  <button class="subtab-btn active" onclick="showSubtab('f-area',this)">Area &amp; Perimeter</button>
+  <button class="subtab-btn" onclick="showSubtab('f-volume',this)">Volume &amp; SA</button>
+  <button class="subtab-btn" onclick="showSubtab('f-trig',this)">Trig &amp; Angles</button>
+  <button class="subtab-btn" onclick="showSubtab('f-circle',this)">Circles</button>
+  <button class="subtab-btn" onclick="showSubtab('f-coord',this)">Coordinate Geo</button>
+  <button class="subtab-btn" onclick="showSubtab('f-theorems',this)">Theorems</button>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════
+     STUDY GUIDE
+═══════════════════════════════ -->
+<section class="section active" id="studyguide">
+  <div class="section-title">Full Exam Study Guide <span class="label">6 units · click to expand</span></div>
+  <div class="info-banner">
+    <span class="icon">📋</span>
+    <div>The NYS Geometry Regents has <strong>86 points total</strong>: Part I = 24 multiple choice (2 pts each) · Part II = 7 short answer (2 pts each) · Part III = 3 questions (4 pts each) · Part IV = 1 extended response (6 pts). Expand each unit to review key concepts and practice with sample questions.</div>
+  </div>
+  <div class="unit-list">
+
+    <div class="unit-card" onclick="toggleUnit(this)">
+      <div class="unit-header">
+        <span class="unit-num">UNIT 1</span>
+        <span class="unit-name">Congruence, Proofs &amp; Constructions</span>
+        <span class="unit-pct">~27% of exam</span>
+        <span class="unit-toggle">+</span>
+      </div>
+      <div class="unit-body">
+        <ul class="concepts-list">
+          <li><strong>Transformations:</strong> Reflections, rotations, translations, dilations — know the coordinate rules for each.</li>
+          <li><strong>Rigid motions</strong> (reflections, rotations, translations) preserve distance and angle → congruence. Dilations preserve angle only → similarity.</li>
+          <li><strong>Triangle congruence:</strong> SSS, SAS, ASA, AAS, HL. Know which applies — SSA and AAA do NOT prove congruence.</li>
+          <li><strong>CPCTC:</strong> Corresponding Parts of Congruent Triangles are Congruent — used after proving triangles congruent.</li>
+          <li><strong>Two-column proofs:</strong> Given → statements with justifications → conclusion. Practice the format.</li>
+          <li><strong>Constructions:</strong> Perpendicular bisector, angle bisector, parallel line through a point, equilateral triangle.</li>
+          <li><strong>Parallel lines + transversal:</strong> Corresponding ≅, Alternate interior ≅, Co-interior supplementary.</li>
+          <li><strong>Angle relationships:</strong> Vertical angles, linear pairs, supplementary (180°), complementary (90°).</li>
+        </ul>
+        <div class="sq-wrap">
+          <div class="sq-label">Sample Question 1 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">Triangle ABC is mapped onto triangle DEF by the transformation (x, y) → (x + 3, y − 2). Which statement must be true?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>Similar but not congruent.</li>
+              <li><span>(2)</span>The triangles are congruent.</li>
+              <li><span>(3)</span>They have the same orientation.</li>
+              <li><span>(4)</span>Both (2) and (3).</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (4)</strong> — A translation is a rigid motion that preserves distance, angle measure, AND orientation. The triangles are both congruent and have the same orientation.</div>
+          </div>
+          <div class="sq-label">Sample Question 2 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">Parallel lines m and n are cut by transversal t. Co-interior angles measure (3x + 15)° and (2x + 5)°. Find x and each angle measure.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> Co-interior angles are supplementary: (3x+15)+(2x+5)=180 → 5x+20=180 → <strong>x=32</strong>. Angles: <strong>111°</strong> and <strong>69°</strong>. Check: 111+69=180 ✓</div>
+          </div>
+          <div class="sq-label">Sample Question 3 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">Which transformation does NOT preserve the size and shape of a figure?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>Reflection over the x-axis</li>
+              <li><span>(2)</span>Rotation of 270° about the origin</li>
+              <li><span>(3)</span>Dilation by a scale factor of 3</li>
+              <li><span>(4)</span>Translation 5 units right</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3)</strong> — Reflections, rotations, and translations are all rigid motions that preserve distance and angle measure. A dilation changes size (unless k=1), so it does NOT preserve congruence.</div>
+          </div>
+          <div class="sq-label">Sample Question 4 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">In the diagram, △ABC ≅ △DEF. If m∠A = 42° and m∠B = 75°, find m∠F.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> First find m∠C: 180 − 42 − 75 = 63°. Since △ABC ≅ △DEF, corresponding angles are congruent. ∠F corresponds to ∠C, so m∠F = <strong>63°</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 5 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">Two lines are cut by a transversal. A pair of alternate interior angles measures (4x + 10)° and (6x − 8)°. For what value of x are the lines parallel?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>x = 7</li>
+              <li><span>(2)</span>x = 9</li>
+              <li><span>(3)</span>x = 11</li>
+              <li><span>(4)</span>x = 13</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (2) x = 9</strong> — Alternate interior angles are congruent when lines are parallel: 4x+10 = 6x−8 → 18 = 2x → <strong>x = 9</strong>. Check: 4(9)+10 = 46° = 6(9)−8 = 46° ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card u2" onclick="toggleUnit(this)">
+      <div class="unit-header">
+        <span class="unit-num">UNIT 2</span>
+        <span class="unit-name">Similarity &amp; Proportional Reasoning</span>
+        <span class="unit-pct">~15% of exam</span>
+        <span class="unit-toggle">+</span>
+      </div>
+      <div class="unit-body">
+        <ul class="concepts-list">
+          <li><strong>AA, SAS~, SSS~ similarity:</strong> AA (two pairs of congruent angles) is most common on the Regents.</li>
+          <li><strong>Proportional sides:</strong> Corresponding sides of similar figures are proportional — set up and cross-multiply.</li>
+          <li><strong>Scale factor k:</strong> Lengths scale by k, areas by k², volumes by k³.</li>
+          <li><strong>Triangle Proportionality Theorem:</strong> A line parallel to one side divides the other two sides proportionally.</li>
+          <li><strong>Geometric mean (altitude on hyp):</strong> h² = p·q; each leg² = hyp × adjacent segment.</li>
+          <li><strong>Midsegment of a triangle:</strong> Parallel to the third side and half its length.</li>
+          <li><strong>Dilations:</strong> (x,y) → (kx, ky) for center at origin. Specify center, scale factor, and direction.</li>
+          <li><strong>Indirect measurement:</strong> Use similar triangles for shadows, mirrors, and real-world problems.</li>
+        </ul>
+        <div class="sq-wrap">
+          <div class="sq-label">Sample Question 1 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">In △ABC, DE ∥ BC with D on AB and E on AC. If AD = 4, DB = 6, and AE = 5, find EC.</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>6</li><li><span>(2)</span>7</li>
+              <li><span>(3)</span>7.5</li><li><span>(4)</span>8</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) 7.5</strong> — Triangle Proportionality Theorem: AD/DB = AE/EC → 4/6 = 5/EC → EC = 30/4 = <strong>7.5</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 2 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">Two similar triangles have sides 6, 8, 10 (small) and longest side 25 (large). Find the perimeter of the larger triangle.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> Scale factor = 25/10 = 2.5. Perimeter of small = 24. Perimeter of large = 24 × 2.5 = <strong>60</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 3 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">△ABC ~ △XYZ. AB = 6, BC = 8, AC = 10, and XY = 9. What is the perimeter of △XYZ?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>24</li>
+              <li><span>(2)</span>30</li>
+              <li><span>(3)</span>36</li>
+              <li><span>(4)</span>45</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) 36</strong> — Scale factor = XY/AB = 9/6 = 1.5. Perimeter of △ABC = 6+8+10 = 24. Perimeter of △XYZ = 24 × 1.5 = <strong>36</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 4 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">In right triangle ABC, altitude CD is drawn to hypotenuse AB. If AD = 4 and DB = 9, find CD.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> By the geometric mean: CD² = AD × DB = 4 × 9 = 36. CD = <strong>6</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 5 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A figure is dilated by a scale factor of 3. Which statement about the image is true?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>The image is congruent to the original.</li>
+              <li><span>(2)</span>The area of the image is 3 times the original.</li>
+              <li><span>(3)</span>The area of the image is 9 times the original.</li>
+              <li><span>(4)</span>The angles change in measure.</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3)</strong> — A dilation by scale factor k scales lengths by k, so areas scale by k² = 9. Angles are preserved (similarity). The figures are similar, not congruent.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card u3" onclick="toggleUnit(this)">
+      <div class="unit-header">
+        <span class="unit-num">UNIT 3</span>
+        <span class="unit-name">Right Triangles &amp; Trigonometry</span>
+        <span class="unit-pct">~13% of exam</span>
+        <span class="unit-toggle">+</span>
+      </div>
+      <div class="unit-body">
+        <ul class="concepts-list">
+          <li><strong>Pythagorean Theorem:</strong> a²+b²=c². Common triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25.</li>
+          <li><strong>SOH-CAH-TOA:</strong> sin=opp/hyp, cos=adj/hyp, tan=opp/adj. Right triangles only.</li>
+          <li><strong>Inverse trig:</strong> Use sin⁻¹, cos⁻¹, tan⁻¹ to find a missing angle.</li>
+          <li><strong>45-45-90:</strong> Legs = x, hypotenuse = x√2.</li>
+          <li><strong>30-60-90:</strong> Short leg = x, long leg = x√3, hypotenuse = 2x.</li>
+          <li><strong>Angles of elevation/depression:</strong> Both measured from horizontal — they are alternate interior angles (equal).</li>
+          <li><strong>Law of Sines:</strong> a/sinA = b/sinB = c/sinC. Use for AAS, ASA, SSA (watch for ambiguous case).</li>
+          <li><strong>Law of Cosines:</strong> c²=a²+b²−2ab cosC. Use for SAS or SSS.</li>
+          <li><strong>SAS Area:</strong> A = ½ab sinC.</li>
+        </ul>
+        <div class="sq-wrap">
+          <div class="sq-label">Sample Question 1 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A ladder makes a 72° angle with the ground. Its base is 5 feet from the building. How long is the ladder?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>4.76 ft</li><li><span>(2)</span>15.4 ft</li>
+              <li><span>(3)</span>16.2 ft</li><li><span>(4)</span>5.26 ft</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) 16.2 ft</strong> — 5 ft is adjacent to 72°; ladder is hypotenuse. cos72° = 5/hyp → hyp = 5/cos72° ≈ <strong>16.2 ft</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 2 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">In △ABC, a=9, b=12, C=50°. Find the area to the nearest tenth.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> A = ½ab sinC = ½(9)(12)sin50° = 54(0.766) ≈ <strong>41.4 units²</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 3 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A right triangle has legs of 7 and 24. What is the length of the hypotenuse?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>25</li>
+              <li><span>(2)</span>26</li>
+              <li><span>(3)</span>31</li>
+              <li><span>(4)</span>√527</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (1) 25</strong> — 7²+24² = 49+576 = 625 = 25². This is the 7-24-25 Pythagorean triple.</div>
+          </div>
+          <div class="sq-label">Sample Question 4 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">From the top of a 60-foot building, the angle of depression to a car is 38°. To the nearest foot, how far is the car from the base of the building?</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> The angle of depression = angle of elevation from the car = 38°. tan38° = 60/d → d = 60/tan38° = 60/0.7813 ≈ <strong>77 feet</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 5 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">In △ABC, a = 10, b = 14, and A = 32°. Using the Law of Sines, which of the following could be m∠B?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>22°</li>
+              <li><span>(2)</span>49°</li>
+              <li><span>(3)</span>65°</li>
+              <li><span>(4)</span>Both (2) and (3)</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (2) 49°</strong> — sinB/14 = sin32°/10 → sinB = 14×0.5299/10 = 0.742 → B ≈ 47.8° ≈ <strong>49°</strong>. (The supplement 131° would make A+B > 180°, so only one solution.)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card u4" onclick="toggleUnit(this)">
+      <div class="unit-header">
+        <span class="unit-num">UNIT 4</span>
+        <span class="unit-name">Circles</span>
+        <span class="unit-pct">~17% of exam</span>
+        <span class="unit-toggle">+</span>
+      </div>
+      <div class="unit-body">
+        <ul class="concepts-list">
+          <li><strong>Parts of a circle:</strong> Center, radius, diameter, chord, secant, tangent, arc, sector, segment.</li>
+          <li><strong>Inscribed angle theorem:</strong> Inscribed angle = ½ intercepted arc. Angle in semicircle = 90°.</li>
+          <li><strong>Central angle</strong> = intercepted arc (equal in degrees).</li>
+          <li><strong>Chord-chord (inside):</strong> ∠ = ½(arc₁+arc₂). Secant/tangent (outside): ∠ = ½(far arc − near arc).</li>
+          <li><strong>Chord segments:</strong> a·b = c·d. Secant from outside: whole × external = whole × external.</li>
+          <li><strong>Tangent-radius:</strong> Always perpendicular. Two tangents from an external point are equal.</li>
+          <li><strong>Arc length:</strong> L = (θ/360)·2πr. Sector area: A = (θ/360)·πr².</li>
+          <li><strong>Equation of a circle:</strong> (x−h)²+(y−k)²=r². Complete the square to convert from general form.</li>
+        </ul>
+        <div class="sq-wrap">
+          <div class="sq-label">Sample Question 1 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">In circle O, arc AB=110° and arc CD=70°. Chords AC and BD intersect inside at E. Find m∠AEB.</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>40°</li><li><span>(2)</span>55°</li>
+              <li><span>(3)</span>90°</li><li><span>(4)</span>110°</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) 90°</strong> — Chord-chord angle = ½(sum of arcs) = ½(110+70) = ½(180) = <strong>90°</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 2 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">Write the equation of a circle with center (−3, 5) passing through (1, 5). Find the area in terms of π.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> r = |1−(−3)| = 4. Equation: <strong>(x+3)²+(y−5)²=16</strong>. Area = 16π.</div>
+          </div>
+          <div class="sq-label">Sample Question 3 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A circle has the equation x² + y² − 4x + 6y − 12 = 0. What is the radius?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>√12</li>
+              <li><span>(2)</span>5</li>
+              <li><span>(3)</span>√29</li>
+              <li><span>(4)</span>√17</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (2) 5</strong> — Complete the square: (x²−4x+4)+(y²+6y+9)=12+4+9=25. So (x−2)²+(y+3)²=25. r=√25=<strong>5</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 4 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">In circle O, a tangent and a secant are drawn from external point P. The tangent length is 8 and the external part of the secant is 4. Find the length of the whole secant.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> Tangent² = external × whole secant. 8² = 4 × whole → 64 = 4w → w = <strong>16</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 5 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A sector of a circle has radius 12 and central angle 150°. What is the area of the sector in terms of π?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>20π</li>
+              <li><span>(2)</span>30π</li>
+              <li><span>(3)</span>60π</li>
+              <li><span>(4)</span>5π</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) 60π</strong> — A = (θ/360)πr² = (150/360)π(144) = (5/12)(144π) = <strong>60π</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card u5" onclick="toggleUnit(this)">
+      <div class="unit-header">
+        <span class="unit-num">UNIT 5</span>
+        <span class="unit-name">Coordinate Geometry</span>
+        <span class="unit-pct">~15% of exam</span>
+        <span class="unit-toggle">+</span>
+      </div>
+      <div class="unit-body">
+        <ul class="concepts-list">
+          <li><strong>Distance formula:</strong> d = √[(x₂−x₁)²+(y₂−y₁)²]. Derived from Pythagorean theorem.</li>
+          <li><strong>Midpoint formula:</strong> M = ((x₁+x₂)/2, (y₁+y₂)/2).</li>
+          <li><strong>Slope:</strong> m=(y₂−y₁)/(x₂−x₁). Parallel → equal slopes. Perpendicular → m₁·m₂=−1.</li>
+          <li><strong>Line equations:</strong> Slope-intercept y=mx+b; Point-slope y−y₁=m(x−x₁).</li>
+          <li><strong>Proving quadrilaterals:</strong> Use slope (parallel/perpendicular sides) + distance (equal sides) to classify.</li>
+          <li><strong>Partition ratio m:n:</strong> P = A + m/(m+n)·(B−A). Think "travel m/(m+n) of the way from A to B."</li>
+          <li><strong>Rotation rules (origin):</strong> 90° CCW:(x,y)→(−y,x); 180°:(x,y)→(−x,−y); 270° CCW:(x,y)→(y,−x).</li>
+          <li><strong>Reflection rules:</strong> Over x-axis:(x,y)→(x,−y); over y-axis:(x,y)→(−x,y); over y=x:(x,y)→(y,x).</li>
+        </ul>
+        <div class="sq-wrap">
+          <div class="sq-label">Sample Question 1 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">Segment AB has A(2,−1) and B(8,5). Point P divides AB in ratio 2:1 from A. Find P.</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>(4,1)</li><li><span>(2)</span>(5,3)</li>
+              <li><span>(3)</span>(6,3)</li><li><span>(4)</span>(6,5)</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) (6,3)</strong> — Travel 2/3 of the way: x = 2+(2/3)(6)=6; y = −1+(2/3)(6)=3. P=<strong>(6,3)</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 2 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">ABCD has A(0,0), B(4,0), C(5,3), D(1,3). Prove ABCD is a parallelogram using coordinate geometry.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> Slope AB = 0; Slope DC = 0 → AB∥DC. Slope AD = 3; Slope BC = 3 → AD∥BC. Both pairs of opposite sides are parallel, so ABCD is a <strong>parallelogram</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 3 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">Line ℓ passes through (2, 5) and is perpendicular to y = 3x − 1. What is the equation of line ℓ?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>y = 3x − 1</li>
+              <li><span>(2)</span>y = −⅓x + 17/3</li>
+              <li><span>(3)</span>y = ⅓x + 13/3</li>
+              <li><span>(4)</span>y = −3x + 11</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (2)</strong> — Perpendicular slope = −1/3. Using point (2,5): y−5 = −⅓(x−2) → y = −⅓x + 2/3 + 5 = −⅓x + 17/3.</div>
+          </div>
+          <div class="sq-label">Sample Question 4 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">Point A is at (−2, 4). After a reflection over the line y = x, then a translation of (3, −1), what are the final coordinates?</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> Reflect over y=x: (−2,4)→(4,−2). Translate (3,−1): (4+3, −2−1) = <strong>(7, −3)</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 5 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">The vertices of quadrilateral ABCD are A(0,0), B(6,0), C(7,4), D(1,4). Which best describes ABCD?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>Rectangle</li>
+              <li><span>(2)</span>Rhombus</li>
+              <li><span>(3)</span>Parallelogram (not rectangle)</li>
+              <li><span>(4)</span>Trapezoid</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) Parallelogram</strong> — Slope AB=0, slope DC=0 (parallel). Slope AD=4, slope BC=4 (parallel). Both pairs ∥ → parallelogram. But slope AB≠slope AD, so it's not a rectangle (sides are not perpendicular).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-card u6" onclick="toggleUnit(this)">
+      <div class="unit-header">
+        <span class="unit-num">UNIT 6</span>
+        <span class="unit-name">3D Geometry &amp; Volume</span>
+        <span class="unit-pct">~13% of exam</span>
+        <span class="unit-toggle">+</span>
+      </div>
+      <div class="unit-body">
+        <ul class="concepts-list">
+          <li><strong>Volume:</strong> Prism=Bh; Cylinder=πr²h; Pyramid=⅓Bh; Cone=⅓πr²h; Sphere=4/3πr³.</li>
+          <li><strong>Surface area:</strong> Cylinder: 2πr²+2πrh. Cone: πr²+πrl (l=slant height). Sphere: 4πr².</li>
+          <li><strong>Cavalieri's Principle:</strong> Equal height + equal cross-sections at every level → equal volume.</li>
+          <li><strong>Cross sections:</strong> Identify the 2D shape from slicing a 3D solid (e.g., cone cut parallel to base → circle).</li>
+          <li><strong>Rotations of 2D figures:</strong> Rectangle→cylinder; triangle→cone; semicircle→sphere.</li>
+          <li><strong>Composite solids:</strong> Add or subtract volumes of component shapes.</li>
+          <li><strong>Density:</strong> density = mass/volume. Find volume first, then divide.</li>
+          <li><strong>Scale factor and volume:</strong> Lengths scale by k → volume scales by k³.</li>
+        </ul>
+        <div class="sq-wrap">
+          <div class="sq-label">Sample Question 1 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A sphere has radius 6 cm. A cone with the same radius has the same volume. Find the cone's height.</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>6 cm</li><li><span>(2)</span>12 cm</li>
+              <li><span>(3)</span>18 cm</li><li><span>(4)</span>24 cm</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (4) 24 cm</strong> — V sphere = (4/3)π(216)=288π. Cone: ⅓π(36)h=288π → 12πh=288π → <strong>h=24</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 2 — Extended Response</div>
+          <div class="sq">
+            <p class="sq-text">A water tank (cylinder, r=4 ft, h=10 ft) has a pipe (cylinder, r=0.5 ft, h=10 ft) through its center. Find the volume of water the tank holds. Use π≈3.14.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> V large = π(16)(10)=160π≈502.4 ft³. V pipe = π(0.25)(10)=2.5π≈7.85 ft³. V water = 502.4−7.85 ≈ <strong>494.6 ft³</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 3 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A rectangular prism has a length of 8, width of 5, and height of 3. A similar prism has a length of 16. What is the volume of the larger prism?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>240</li>
+              <li><span>(2)</span>480</li>
+              <li><span>(3)</span>960</li>
+              <li><span>(4)</span>1920</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (4) 1920</strong> — Scale factor k = 16/8 = 2. Volume scales by k³ = 8. Original volume = 8×5×3 = 120. New volume = 120×8 = <strong>1920</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 4 — Short Answer</div>
+          <div class="sq">
+            <p class="sq-text">A right triangle with legs 5 and 12 is rotated 360° about its longer leg. Describe and find the volume of the solid formed. Use π ≈ 3.14.</p>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer:</strong> Rotating about the leg of length 12 creates a <strong>cone</strong> with r=5 and h=12. V = ⅓π(25)(12) = 100π ≈ <strong>314 units³</strong>.</div>
+          </div>
+          <div class="sq-label">Sample Question 5 — Multiple Choice</div>
+          <div class="sq">
+            <p class="sq-text">A plane intersects a cone parallel to its circular base. What is the shape of the cross section?</p>
+            <ul class="sq-choices">
+              <li><span>(1)</span>Triangle</li>
+              <li><span>(2)</span>Ellipse</li>
+              <li><span>(3)</span>Circle</li>
+              <li><span>(4)</span>Rectangle</li>
+            </ul>
+            <button class="sq-toggle-btn" onclick="revealAnswer(this,event)">Show Answer</button>
+            <div class="sq-answer"><strong>Answer: (3) Circle</strong> — A plane parallel to the base of a cone creates a circular cross section. If the plane were at an angle, it would create an ellipse.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     FORMULAS (with subtabs)
+═══════════════════════════════ -->
+<section class="section" id="formulas">
+
+  <div class="subsection active" id="f-area">
+    <div class="section-title">Area &amp; Perimeter <span class="label">plane figures</span></div>
+    <div class="info-banner"><span class="icon">📋</span><span>These appear on the NYS Regents reference sheet. Know <em>when</em> and <em>how</em> to apply each. Tap a card for a worked example.</span></div>
+    <div class="cards-grid">
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Rectangle</div><div class="card-name">Rectangle Area</div>
+        <div class="formula-box">A <span class="op">=</span> <span class="var">l</span> <span class="op">×</span> <span class="var">w</span></div>
+        <div class="card-desc">Area = length × width. Perimeter = 2l + 2w.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>l=8, w=5. A=40 units². P=2(8)+2(5)=26 units.</div><div class="tip-box"><strong>Tip:</strong> Given area and one side, solve for the missing dimension algebraically.</div></div>
+      </div>
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Parallelogram</div><div class="card-name">Parallelogram Area</div>
+        <div class="formula-box">A <span class="op">=</span> <span class="var">b</span> <span class="op">×</span> <span class="var">h</span></div>
+        <div class="card-desc">h = perpendicular height, NOT the slant side.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>b=10, h=6. A=60 units². The slant side is irrelevant.</div><div class="tip-box"><strong>Tip:</strong> Don't confuse the slant leg with the height.</div></div>
+      </div>
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Trapezoid</div><div class="card-name">Trapezoid Area</div>
+        <div class="formula-box">A <span class="op">=</span> ½(<span class="var">b₁</span><span class="op">+</span><span class="var">b₂</span>)<span class="var">h</span></div>
+        <div class="card-desc">Average of the two parallel bases × height.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>b₁=6, b₂=10, h=4. A=½(16)(4)=32 units².</div><div class="tip-box"><strong>Tip:</strong> Midsegment = ½(b₁+b₂), so A = midsegment × h.</div></div>
+      </div>
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Triangle</div><div class="card-name">Triangle Area</div>
+        <div class="formula-box">A <span class="op">=</span> ½<span class="var">b</span><span class="var">h</span></div>
+        <div class="card-desc">Half base times perpendicular height.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>b=12, h=9. A=54 units².</div><div class="tip-box"><strong>Tip:</strong> Two sides + included angle? Use A=½ab sinC instead.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">Triangle · SAS</div><div class="card-name">SAS Triangle Area</div>
+        <div class="formula-box">A <span class="op">=</span> ½<span class="var">a</span><span class="var">b</span> sin<span class="var">C</span></div>
+        <div class="card-desc">Two sides and the included angle. Very common on Regents.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>a=8, b=11, C=35°. A=½(88)sin35°≈25.2 units².</div><div class="tip-box"><strong>Tip:</strong> C must be the angle between sides a and b.</div></div>
+      </div>
+      <div class="formula-card fc-green" onclick="toggleCard(this)">
+        <div class="card-topic">Regular Polygon</div><div class="card-name">Regular Polygon Area</div>
+        <div class="formula-box">A <span class="op">=</span> ½<span class="var">a</span><span class="var">P</span></div>
+        <div class="card-desc">a = apothem (center to midpoint of side), P = perimeter.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Regular hexagon: side=6, a≈5.196, P=36. A≈93.5 units².</div><div class="tip-box"><strong>Tip:</strong> apothem = side/(2·tan(180°/n)).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="f-volume">
+    <div class="section-title">Volume &amp; Surface Area <span class="label">3D solids</span></div>
+    <div class="info-banner"><span class="icon">📋</span><span>All volume and SA formulas are on the Regents sheet. Focus on choosing the right formula and substituting carefully.</span></div>
+    <div class="cards-grid">
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Prism</div><div class="card-name">Prism Volume</div>
+        <div class="formula-box">V <span class="op">=</span> <span class="var">B</span><span class="var">h</span></div>
+        <div class="card-desc">B = base area, h = height. Works for any prism shape.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Rect. prism l=5, w=3, h=8. B=15. V=120 units³.</div><div class="tip-box"><strong>Tip:</strong> Base can be any polygon. Always find B first.</div></div>
+      </div>
+      <div class="formula-card fc-blue" onclick="toggleCard(this)">
+        <div class="card-topic">Cylinder</div><div class="card-name">Cylinder Volume</div>
+        <div class="formula-box">V <span class="op">=</span> π<span class="var">r</span>²<span class="var">h</span></div>
+        <div class="card-desc">SA = 2πr² + 2πrh (two circles + lateral rectangle).</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>r=4, h=10. V=160π≈502.7 units³.</div><div class="tip-box"><strong>Tip:</strong> Lateral SA only = 2πrh (no circles).</div></div>
+      </div>
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Pyramid</div><div class="card-name">Pyramid Volume</div>
+        <div class="formula-box">V <span class="op">=</span> ⅓<span class="var">B</span><span class="var">h</span></div>
+        <div class="card-desc">One-third of the corresponding prism volume.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Square base 6×6, h=9. V=⅓(36)(9)=108 units³.</div><div class="tip-box"><strong>Tip:</strong> Use perpendicular h — not slant height.</div></div>
+      </div>
+      <div class="formula-card fc-blue" onclick="toggleCard(this)">
+        <div class="card-topic">Cone</div><div class="card-name">Cone Volume</div>
+        <div class="formula-box">V <span class="op">=</span> ⅓π<span class="var">r</span>²<span class="var">h</span></div>
+        <div class="card-desc">Lateral SA = πrl where l = slant height (l²=r²+h²).</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>r=3, h=4, l=5. V=12π≈37.7. Lat SA=15π≈47.1.</div><div class="tip-box"><strong>Tip:</strong> Find slant height with Pythagorean theorem.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">Sphere</div><div class="card-name">Sphere Volume &amp; SA</div>
+        <div class="formula-box">V<span class="op">=</span><span class="num">4</span>/<span class="num">3</span>π<span class="var">r</span>³ &nbsp;·&nbsp; SA<span class="op">=</span><span class="num">4</span>π<span class="var">r</span>²</div>
+        <div class="card-desc">Both formulas are on the reference sheet.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>r=6. V=288π≈904.8. SA=144π≈452.4.</div><div class="tip-box"><strong>Tip:</strong> If given diameter, halve it first — classic Regents trap!</div></div>
+      </div>
+      <div class="formula-card fc-green" onclick="toggleCard(this)">
+        <div class="card-topic">Composite</div><div class="card-name">Composite Solids</div>
+        <div class="formula-box">V <span class="op">=</span> V₁ <span class="op">+</span> V₂</div>
+        <div class="card-desc">Add or subtract volumes of component shapes.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Cylinder + cone on top: compute each volume, then add.</div><div class="tip-box"><strong>Tip:</strong> Hollow/pipe shapes: subtract inner from outer volume.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="f-trig">
+    <div class="section-title">Trigonometry &amp; Angles <span class="label">right triangles · laws</span></div>
+    <div class="cards-grid">
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Right Triangle</div><div class="card-name">Pythagorean Theorem</div>
+        <div class="formula-box"><span class="var">a</span>²<span class="op">+</span><span class="var">b</span>²<span class="op">=</span><span class="var">c</span>²</div>
+        <div class="card-desc">a,b=legs; c=hypotenuse (side opposite the right angle).</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>a=6, b=8 → c=10. Triples: 3-4-5, 5-12-13, 8-15-17.</div><div class="tip-box"><strong>Tip:</strong> Memorize Pythagorean triples — saves significant exam time.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">SOH-CAH-TOA</div><div class="card-name">Basic Trig Ratios</div>
+        <div class="formula-box">sin<span class="var">A</span><span class="op">=</span>opp/hyp · cos<span class="var">A</span><span class="op">=</span>adj/hyp</div>
+        <div class="card-desc">tan A = opp/adj. Right triangles only.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>hyp=10, opp=6. sinA=0.6 → A=sin⁻¹(0.6)≈36.87°.</div><div class="tip-box"><strong>Tip:</strong> Finding angle → inverse trig. Finding side → hyp × ratio.</div></div>
+      </div>
+      <div class="formula-card fc-green" onclick="toggleCard(this)">
+        <div class="card-topic">Oblique Triangle</div><div class="card-name">Law of Sines</div>
+        <div class="formula-box">a/sin<span class="var">A</span><span class="op">=</span>b/sin<span class="var">B</span><span class="op">=</span>c/sin<span class="var">C</span></div>
+        <div class="card-desc">AAS, ASA, or SSA (watch for ambiguous case).</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>A=40°, a=8, B=70°. b=8·sin70°/sin40°≈11.69.</div><div class="tip-box"><strong>Tip:</strong> SSA can yield 0, 1, or 2 triangles.</div></div>
+      </div>
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Oblique Triangle</div><div class="card-name">Law of Cosines</div>
+        <div class="formula-box"><span class="var">c</span>²<span class="op">=</span><span class="var">a</span>²<span class="op">+</span><span class="var">b</span>²<span class="op">−</span><span class="num">2</span><span class="var">ab</span>cos<span class="var">C</span></div>
+        <div class="card-desc">Use for SAS or SSS.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>a=7, b=10, C=60°. c²=79. c≈8.89.</div><div class="tip-box"><strong>Tip:</strong> Finding angle: cosC=(a²+b²−c²)/(2ab).</div></div>
+      </div>
+      <div class="formula-card fc-blue" onclick="toggleCard(this)">
+        <div class="card-topic">Special Triangle</div><div class="card-name">45-45-90</div>
+        <div class="formula-box">sides: <span class="var">x</span> · <span class="var">x</span> · <span class="var">x</span>√<span class="num">2</span></div>
+        <div class="card-desc">Legs equal; hypotenuse = leg × √2.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Hyp=10. Leg=10/√2=5√2≈7.07.</div><div class="tip-box"><strong>Tip:</strong> Diagonal of square with side s = s√2.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">Special Triangle</div><div class="card-name">30-60-90</div>
+        <div class="formula-box">sides: <span class="var">x</span> · <span class="var">x</span>√<span class="num">3</span> · <span class="num">2</span><span class="var">x</span></div>
+        <div class="card-desc">Short leg×√3=long leg. Short leg×2=hypotenuse.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Hyp=14. Short leg=7. Long leg=7√3≈12.12.</div><div class="tip-box"><strong>Tip:</strong> 30° angle always faces the short leg.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="f-circle">
+    <div class="section-title">Circles <span class="label">arcs · sectors · chords</span></div>
+    <div class="cards-grid">
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Basic</div><div class="card-name">Circumference &amp; Area</div>
+        <div class="formula-box">C<span class="op">=</span><span class="num">2</span>π<span class="var">r</span> &nbsp;·&nbsp; A<span class="op">=</span>π<span class="var">r</span>²</div>
+        <div class="card-desc">Also C=πd. Leave in terms of π unless told to round.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>d=14→r=7. C=14π≈44.0. A=49π≈153.9.</div><div class="tip-box"><strong>Tip:</strong> "Exact form" means leave as π, no decimals.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">Arc</div><div class="card-name">Arc Length</div>
+        <div class="formula-box">L<span class="op">=</span>(<span class="var">θ</span>/<span class="num">360</span>)·<span class="num">2</span>π<span class="var">r</span></div>
+        <div class="card-desc">θ = central angle in degrees. Fraction of circumference.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>r=9, θ=120°. L=(1/3)(18π)=6π≈18.85.</div><div class="tip-box"><strong>Tip:</strong> In radians: L=rθ.</div></div>
+      </div>
+      <div class="formula-card fc-green" onclick="toggleCard(this)">
+        <div class="card-topic">Sector</div><div class="card-name">Sector Area</div>
+        <div class="formula-box">A<span class="op">=</span>(<span class="var">θ</span>/<span class="num">360</span>)·π<span class="var">r</span>²</div>
+        <div class="card-desc">Fraction of the full circle area.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>r=9, θ=120°. A=(1/3)(81π)=27π≈84.8.</div><div class="tip-box"><strong>Tip:</strong> Segment area = Sector − Triangle. Draw it!</div></div>
+      </div>
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Angle Theorem</div><div class="card-name">Inscribed Angle</div>
+        <div class="formula-box">Inscribed∠ <span class="op">=</span> ½ · arc</div>
+        <div class="card-desc">Half the intercepted arc. Semicircle → always 90°.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Arc=80° → Inscribed∠=40°.</div><div class="tip-box"><strong>Tip:</strong> All inscribed angles intercepting the same arc are congruent.</div></div>
+      </div>
+      <div class="formula-card fc-blue" onclick="toggleCard(this)">
+        <div class="card-topic">Chords</div><div class="card-name">Intersecting Chords</div>
+        <div class="formula-box"><span class="var">a</span>·<span class="var">b</span><span class="op">=</span><span class="var">c</span>·<span class="var">d</span></div>
+        <div class="card-desc">Products of chord segments are equal when chords intersect inside.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Segments 4 and x vs 6 and 5: 4x=30 → x=7.5.</div><div class="tip-box"><strong>Tip:</strong> Secants from outside: whole×external = whole×external.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">Equation</div><div class="card-name">Equation of a Circle</div>
+        <div class="formula-box">(<span class="var">x</span><span class="op">−</span><span class="var">h</span>)²<span class="op">+</span>(<span class="var">y</span><span class="op">−</span><span class="var">k</span>)²<span class="op">=</span><span class="var">r</span>²</div>
+        <div class="card-desc">Center (h,k), radius r. Complete the square for general form.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>Center(3,−5), r=4: (x−3)²+(y+5)²=16.</div><div class="tip-box"><strong>Tip:</strong> Complete the square: add (b/2)² to both sides for each variable.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="f-coord">
+    <div class="section-title">Coordinate Geometry <span class="label">distance · midpoint · slope</span></div>
+    <div class="cards-grid">
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Distance</div><div class="card-name">Distance Formula</div>
+        <div class="formula-box">d<span class="op">=</span>√[(<span class="var">x₂</span><span class="op">−</span><span class="var">x₁</span>)²<span class="op">+</span>(<span class="var">y₂</span><span class="op">−</span><span class="var">y₁</span>)²]</div>
+        <div class="card-desc">Pythagorean theorem on a coordinate plane.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>A(1,2), B(4,6). d=√(9+16)=5.</div><div class="tip-box"><strong>Tip:</strong> Square both differences before adding.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">Midpoint</div><div class="card-name">Midpoint Formula</div>
+        <div class="formula-box">M<span class="op">=</span>((<span class="var">x₁</span><span class="op">+</span><span class="var">x₂</span>)/<span class="num">2</span>, (<span class="var">y₁</span><span class="op">+</span><span class="var">y₂</span>)/<span class="num">2</span>)</div>
+        <div class="card-desc">Average of x-coordinates and y-coordinates.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>A(1,2), B(7,8). M=(4,5).</div><div class="tip-box"><strong>Tip:</strong> Know midpoint + one endpoint? Solve algebraically for the other.</div></div>
+      </div>
+      <div class="formula-card fc-green" onclick="toggleCard(this)">
+        <div class="card-topic">Slope</div><div class="card-name">Slope Formula</div>
+        <div class="formula-box">m<span class="op">=</span>(<span class="var">y₂</span><span class="op">−</span><span class="var">y₁</span>)/(<span class="var">x₂</span><span class="op">−</span><span class="var">x₁</span>)</div>
+        <div class="card-desc">Rise over run. Parallel: equal slopes. Perpendicular: m₁·m₂=−1.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>A(2,1), B(6,9). m=8/4=2.</div><div class="tip-box"><strong>Tip:</strong> Negative reciprocal = flip and negate. m=3 → perp = −1/3.</div></div>
+      </div>
+      <div class="formula-card" onclick="toggleCard(this)">
+        <div class="card-topic">Partition</div><div class="card-name">Directed Ratio Partition</div>
+        <div class="formula-box">P<span class="op">=</span>A<span class="op">+</span>m/(m<span class="op">+</span>n)·(B<span class="op">−</span>A)</div>
+        <div class="card-desc">Point dividing segment AB in ratio m:n from A.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>A(0,0), B(10,8), ratio 3:2. x=6, y=4.8.</div><div class="tip-box"><strong>Tip:</strong> Think "travel m/(m+n) of the way from A toward B."</div></div>
+      </div>
+      <div class="formula-card fc-blue" onclick="toggleCard(this)">
+        <div class="card-topic">Transformation</div><div class="card-name">Dilation Rule</div>
+        <div class="formula-box">(<span class="var">x</span>,<span class="var">y</span>)→(<span class="var">k</span><span class="var">x</span>,<span class="var">k</span><span class="var">y</span>)</div>
+        <div class="card-desc">Scale factor k, center at origin.</div>
+        <div class="card-expanded"><div class="example-box"><strong>Example</strong>A(3,−2), k=4 → A'=(12,−8).</div><div class="tip-box"><strong>Tip:</strong> Not at origin: subtract center, scale, add center back.</div></div>
+      </div>
+      <div class="formula-card fc-gold" onclick="toggleCard(this)">
+        <div class="card-topic">Transformation</div><div class="card-name">Rotation Rules (origin)</div>
+        <div class="formula-box">90°:(x,y)→(−y,x) · 180°:→(−x,−y)</div>
+        <div class="card-desc">Counterclockwise rotations about the origin.</div>
+        <div class="card-expanded"><div class="example-box"><strong>90° CCW:</strong> (3,5)→(−5,3). <strong>180°:</strong> (3,5)→(−3,−5). <strong>270° CCW:</strong> (3,5)→(5,−3).</div><div class="tip-box"><strong>Tip:</strong> 270° CCW = 90° CW: (x,y)→(y,−x).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection" id="f-theorems">
+    <div class="section-title">Key Theorems <span class="label">proofs &amp; properties</span></div>
+    <div class="subsection-title">Triangle Theorems</div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-01</span><span class="theorem-name">Triangle Angle Sum</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement">The sum of the interior angles of any triangle is 180°. An exterior angle equals the sum of the two non-adjacent (remote) interior angles.</p><div class="theorem-formula">∠A + ∠B + ∠C = 180°</div></div>
+    </div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-02</span><span class="theorem-name">Triangle Similarity (AA, SAS~, SSS~)</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement"><strong>AA:</strong> Two pairs of congruent angles. <strong>SAS~:</strong> Two sides proportional + included angle congruent. <strong>SSS~:</strong> All three sides proportional. Corresponding sides are proportional; corresponding angles are congruent.</p><div class="theorem-formula">ΔABC ~ ΔDEF ⟹ AB/DE = BC/EF = AC/DF</div></div>
+    </div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-03</span><span class="theorem-name">Triangle Congruence (SSS, SAS, ASA, AAS, HL)</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement"><strong>SSS, SAS, ASA, AAS, HL</strong> (right triangles only). SSA and AAA do NOT prove congruence.</p><div class="theorem-formula">CPCTC: Corresponding Parts of Congruent Triangles are Congruent</div><div class="tip-box"><strong>Tip:</strong> CPCTC is used after proving congruence — never before.</div></div>
+    </div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-04</span><span class="theorem-name">Geometric Mean (Altitude on Hypotenuse)</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement">The altitude drawn to the hypotenuse of a right triangle creates three similar triangles. The altitude is the geometric mean of the two hypotenuse segments.</p><div class="theorem-formula">h² = p·q &nbsp;|&nbsp; leg² = hyp × adjacent segment</div></div>
+    </div>
+    <div class="subsection-title">Circle Theorems</div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-05</span><span class="theorem-name">Tangent-Radius Perpendicularity</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement">A tangent to a circle is perpendicular to the radius at the point of tangency. Two tangents drawn from the same external point are equal in length.</p><div class="theorem-formula">tangent ⊥ radius at point of tangency</div></div>
+    </div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-06</span><span class="theorem-name">Angles formed by Chords, Secants &amp; Tangents</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement"><strong>On circle (inscribed):</strong> ∠ = ½ arc. <strong>Inside circle (chords):</strong> ∠ = ½(arc₁+arc₂). <strong>Outside circle:</strong> ∠ = ½(far arc − near arc).</p><div class="theorem-formula">Inside: ½(sum) &nbsp;|&nbsp; Outside: ½(difference)</div></div>
+    </div>
+    <div class="subsection-title">Parallel Lines &amp; Polygons</div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-07</span><span class="theorem-name">Parallel Lines &amp; Transversals</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement">Alternate interior angles are congruent. Corresponding angles are congruent. Co-interior (same-side interior) angles are supplementary. All converses are also true.</p><div class="theorem-formula">Alt Int ≅ · Corresponding ≅ · Co-Int supplementary</div></div>
+    </div>
+    <div class="theorem-card" onclick="toggleTheorem(this)">
+      <div class="theorem-header"><span class="theorem-num">T-08</span><span class="theorem-name">Interior &amp; Exterior Angles of Polygons</span><span class="theorem-toggle">+</span></div>
+      <div class="theorem-body"><p class="theorem-statement">Sum of interior angles of an n-gon = (n−2)×180°. Each interior angle of a regular n-gon = (n−2)×180°/n. Sum of all exterior angles of any convex polygon = always 360°.</p><div class="theorem-formula">Sum interior = (n−2)·180° &nbsp;|&nbsp; Sum exterior = 360°</div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════
+     FLASH QUIZ
+═══════════════════════════════ -->
+<section class="section" id="quiz">
+  <div class="section-title">Flash Quiz <span class="label">tap to reveal</span></div>
+  <p class="quiz-hint">Tap any card to flip it and reveal the formula</p>
+  <div class="quiz-grid" id="quizGrid"></div>
+  <button class="shuffle-btn" onclick="shuffleQuiz()">↺ Shuffle Cards</button>
+</section>
+
+<!-- ═══════════════════════════════
+     QUICK REF
+═══════════════════════════════ -->
+<section class="section" id="refsheet">
+  <div class="section-title">Quick Reference <span class="label">all formulas at a glance</span></div>
+  <div class="subsection-title">Plane Figures</div>
+  <table class="ref-table">
+    <tr><th>Shape</th><th>Area</th><th>Notes</th></tr>
+    <tr><td>Rectangle</td><td>A = lw</td><td>P = 2l + 2w</td></tr>
+    <tr><td>Parallelogram</td><td>A = bh</td><td>h = perpendicular height</td></tr>
+    <tr><td>Trapezoid</td><td>A = ½(b₁+b₂)h</td><td>b₁, b₂ = parallel bases</td></tr>
+    <tr><td>Triangle</td><td>A = ½bh</td><td>or ½ab sinC</td></tr>
+    <tr><td>Regular Polygon</td><td>A = ½aP</td><td>a = apothem</td></tr>
+    <tr><td>Circle</td><td>A = πr²</td><td>C = 2πr</td></tr>
+  </table>
+  <div class="subsection-title">3D Solids</div>
+  <table class="ref-table">
+    <tr><th>Solid</th><th>Volume</th><th>Surface Area</th></tr>
+    <tr><td>Prism</td><td>V = Bh</td><td>2B + Ph</td></tr>
+    <tr><td>Cylinder</td><td>V = πr²h</td><td>2πr² + 2πrh</td></tr>
+    <tr><td>Pyramid</td><td>V = ⅓Bh</td><td>B + ½Pl</td></tr>
+    <tr><td>Cone</td><td>V = ⅓πr²h</td><td>πr² + πrl</td></tr>
+    <tr><td>Sphere</td><td>V = 4/3 πr³</td><td>4πr²</td></tr>
+  </table>
+  <div class="subsection-title">Coordinate Geometry</div>
+  <table class="ref-table">
+    <tr><th>Concept</th><th>Formula</th><th>Notes</th></tr>
+    <tr><td>Distance</td><td>d = √[(Δx)²+(Δy)²]</td><td>Pythagorean on a plane</td></tr>
+    <tr><td>Midpoint</td><td>M = ((x₁+x₂)/2, (y₁+y₂)/2)</td><td>Average of coordinates</td></tr>
+    <tr><td>Slope</td><td>m = (y₂−y₁)/(x₂−x₁)</td><td>∥: equal slopes; ⊥: m₁m₂=−1</td></tr>
+    <tr><td>Circle</td><td>(x−h)²+(y−k)²=r²</td><td>Center (h,k), radius r</td></tr>
+    <tr><td>Partition m:n</td><td>P = A + m/(m+n)·(B−A)</td><td>From A toward B</td></tr>
+  </table>
+  <div class="subsection-title">Trigonometry</div>
+  <table class="ref-table">
+    <tr><th>Rule</th><th>Formula</th><th>When to Use</th></tr>
+    <tr><td>SOH-CAH-TOA</td><td>sin=opp/hyp · cos=adj/hyp · tan=opp/adj</td><td>Right triangles only</td></tr>
+    <tr><td>Law of Sines</td><td>a/sinA = b/sinB = c/sinC</td><td>AAS, ASA, SSA</td></tr>
+    <tr><td>Law of Cosines</td><td>c²=a²+b²−2ab cosC</td><td>SAS, SSS</td></tr>
+    <tr><td>SAS Area</td><td>A = ½ab sinC</td><td>Two sides + included angle</td></tr>
+    <tr><td>45-45-90</td><td>x : x : x√2</td><td>Isosceles right triangle</td></tr>
+    <tr><td>30-60-90</td><td>x : x√3 : 2x</td><td>Half an equilateral triangle</td></tr>
+  </table>
+  <div class="subsection-title">Angle Rules</div>
+  <table class="ref-table">
+    <tr><th>Situation</th><th>Rule</th><th>Notes</th></tr>
+    <tr><td>Triangle interior angles</td><td>∠A+∠B+∠C = 180°</td><td>Always</td></tr>
+    <tr><td>Exterior angle of triangle</td><td>ext∠ = sum of remote interior ∠</td><td>Exterior angle theorem</td></tr>
+    <tr><td>Polygon interior angle sum</td><td>(n−2)×180°</td><td>n = number of sides</td></tr>
+    <tr><td>Polygon exterior angle sum</td><td>360°</td><td>Any convex polygon</td></tr>
+    <tr><td>Inscribed angle</td><td>½ intercepted arc</td><td>Vertex on circle</td></tr>
+    <tr><td>Chord-chord (inside)</td><td>½(arc₁+arc₂)</td><td>Vertex inside circle</td></tr>
+    <tr><td>Secant/tangent (outside)</td><td>½(far arc − near arc)</td><td>Vertex outside circle</td></tr>
+  </table>
+</section>
+
+
+<!-- ═══════════════════════════════
+     GAME SECTION
+═══════════════════════════════ -->
+<section class="section" id="game">
+<div id="game-section">
+
+
+<div id="gm-topbar">
+  <div class="brand">🐺 Sophia's <span>Geometry</span> Game</div>
+  <div id="gm-stats">
+    <div class="stat"><div class="stat-val" id="gm-score-display">0</div><div class="stat-lbl">Score</div></div>
+    <div class="stat"><div class="stat-val" id="gm-streak-display">0</div><div class="stat-lbl">Streak</div></div>
+    <div id="gm-streak-fire">🔥</div>
+    <div class="stat"><div class="stat-val" id="gm-correct-display">0/0</div><div class="stat-lbl">Correct</div></div>
+  </div>
+</div>
+<div id="gm-timerbar-wrap"><div id="gm-timerbar"></div></div>
+
+<!-- MODE SELECT -->
+<div id="gm-modescreen">
+  <h2>Choose Your Game Mode</h2>
+  <p>Questions refresh constantly — no two rounds are the same. Pick a mode and go!</p>
+  <div class="mode-grid">
+    <div class="mode-card selected" data-mode="blitz" onclick="gmSelectMode(this)">
+      <div class="mode-icon">⚡</div>
+      <div class="mode-name">Blitz</div>
+      <div class="mode-desc">15 sec per question. Fast &amp; furious.</div>
+    </div>
+    <div class="mode-card" data-mode="standard" onclick="gmSelectMode(this)">
+      <div class="mode-icon">📐</div>
+      <div class="mode-name">Standard</div>
+      <div class="mode-desc">30 sec per question. Think it through.</div>
+    </div>
+    <div class="mode-card" data-mode="survival" onclick="gmSelectMode(this)">
+      <div class="mode-icon">❤️</div>
+      <div class="mode-name">Survival</div>
+      <div class="mode-desc">3 lives. One mistake too many and it's over.</div>
+    </div>
+    <div class="mode-card" data-mode="endless" onclick="gmSelectMode(this)">
+      <div class="mode-icon">♾️</div>
+      <div class="mode-name">Endless</div>
+      <div class="mode-desc">No timer. Just keep going.</div>
+    </div>
+  </div>
+  <div style="font-size:.85rem;color:var(--mid);margin-top:-.5rem">
+    <strong style="color:var(--purple)">Topic:</strong>
+    <span id="gm-topic-filter-btns" style="margin-left:.4rem"></span>
+  </div>
+  <button id="gm-start-btn" onclick="gmStartGame()">Start Game →</button>
+</div>
+
+<!-- GAME -->
+<div id="gm-gamescreen">
+  <div id="gm-q-num"></div>
+  <div id="gm-cat-badge">Loading…</div>
+  <div id="gm-q-card"><div id="gm-q-text"></div></div>
+  <button id="gm-hint-btn" onclick="gmShowHint()">💡 Show formula hint</button>
+  <div id="gm-formula-hint"></div>
+  <div id="gm-powerups">
+    <button class="pu-btn" id="gm-pu-50" onclick="gmUse5050()" title="Remove 2 wrong answers">✂️ 50/50</button>
+    <button class="pu-btn" id="gm-pu-skip" onclick="gmUseSkip()" title="Skip this question">⏭ Skip</button>
+    <button class="pu-btn" id="gm-pu-freeze" onclick="gmUseFreeze()" title="Freeze the timer">🧊 Freeze</button>
+  </div>
+  <div id="gm-choices"></div>
+  <div id="gm-free-wrap">
+    <input id="gm-free-input" type="text" placeholder="Type your answer…" autocomplete="off">
+    <button id="gm-free-submit" onclick="gmCheckFreeAnswer()">Submit</button>
+  </div>
+  <div id="gm-explain-box"></div>
+  <button id="gm-next-btn" onclick="gmNextQuestion()">Next Question →</button>
+</div>
+
+<!-- END -->
+<div id="gm-endscreen">
+  <div class="end-grade" id="gm-end-emoji"></div>
+  <h2 id="gm-end-title"></h2>
+  <p id="gm-end-msg" style="color:var(--mid);font-size:.9rem;margin:.3rem 0 .8rem"></p>
+  <div class="end-stats">
+    <div class="end-stat"><div class="end-stat-val" id="gm-end-score"></div><div class="end-stat-lbl">Score</div></div>
+    <div class="end-stat"><div class="end-stat-val" id="gm-end-acc"></div><div class="end-stat-lbl">Accuracy</div></div>
+    <div class="end-stat"><div class="end-stat-val" id="gm-end-streak"></div><div class="end-stat-lbl">Best Streak</div></div>
+    <div class="end-stat"><div class="end-stat-val" id="gm-end-time"></div><div class="end-stat-lbl">Avg Time</div></div>
+  </div>
+  <button id="gm-replay-btn" onclick="gmBackToMenu()">Play Again 🎮</button>
+</div>
+
+<div id="gm-feedback-overlay"><div id="gm-feedback-msg"></div></div>
+
+
+
+</div>
+</section>
+
+</main>
+
+<script>
+function showPrimary(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('#primaryNav .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  var nav = document.getElementById('secondaryNav');
+  if (id === 'formulas') {
+    nav.classList.add('visible');
+    var firstBtn = nav.querySelector('.subtab-btn');
+    showSubtab('f-area', firstBtn);
+  } else {
+    nav.classList.remove('visible');
+  }
+  if (id === 'quiz') buildQuiz();
+  window.scrollTo(0, 0);
+}
+
+function showSubtab(id, btn) {
+  document.querySelectorAll('#formulas .subsection').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('#secondaryNav .subtab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleUnit(el) {
+  var isOpen = el.classList.contains('open');
+  document.querySelectorAll('.unit-card.open').forEach(c => c.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+function revealAnswer(btn, e) {
+  e.stopPropagation();
+  var ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+}
+
+function toggleCard(el) { el.classList.toggle('open'); }
+function toggleTheorem(el) { el.classList.toggle('open'); }
+
+var quizData = [
+  {q:"Area of a Triangle", a:"A = \u00bdbh", note:"or \u00bdab sinC"},
+  {q:"Pythagorean Theorem", a:"a\u00b2 + b\u00b2 = c\u00b2", note:"right triangles"},
+  {q:"Area of a Trapezoid", a:"A = \u00bd(b\u2081+b\u2082)h", note:"parallel bases"},
+  {q:"Volume of a Sphere", a:"V = 4/3 \u03c0r\u00b3", note:"SA = 4\u03c0r\u00b2"},
+  {q:"Volume of a Cone", a:"V = \u2153\u03c0r\u00b2h", note:"l = slant height"},
+  {q:"Law of Sines", a:"a/sinA = b/sinB", note:"oblique triangles"},
+  {q:"Law of Cosines", a:"c\u00b2 = a\u00b2+b\u00b2\u22122ab cosC", note:"SAS or SSS"},
+  {q:"Distance Formula", a:"d = \u221a[(\u0394x)\u00b2+(\u0394y)\u00b2]", note:"coordinate plane"},
+  {q:"Midpoint Formula", a:"M = ((x\u2081+x\u2082)/2, (y\u2081+y\u2082)/2)", note:"average of coords"},
+  {q:"Equation of a Circle", a:"(x\u2212h)\u00b2+(y\u2212k)\u00b2=r\u00b2", note:"center (h,k)"},
+  {q:"Arc Length", a:"L = (\u03b8/360)\u00b72\u03c0r", note:"\u03b8 in degrees"},
+  {q:"Sector Area", a:"A = (\u03b8/360)\u00b7\u03c0r\u00b2", note:"fraction of circle"},
+  {q:"Volume of a Cylinder", a:"V = \u03c0r\u00b2h", note:"SA = 2\u03c0r\u00b2+2\u03c0rh"},
+  {q:"Volume of a Prism", a:"V = Bh", note:"B = base area"},
+  {q:"45-45-90 sides", a:"x : x : x\u221a2", note:"half a square"},
+  {q:"30-60-90 sides", a:"x : x\u221a3 : 2x", note:"half equilateral"},
+  {q:"Area of a Parallelogram", a:"A = bh", note:"h is perpendicular"},
+  {q:"Slope Formula", a:"m = (y\u2082\u2212y\u2081)/(x\u2082\u2212x\u2081)", note:"rise over run"},
+  {q:"Surface Area of Sphere", a:"SA = 4\u03c0r\u00b2", note:"V = 4/3\u03c0r\u00b3"},
+  {q:"Inscribed Angle", a:"\u2220 = \u00bd \u00b7 arc", note:"intercepted arc"},
+  {q:"Interior Angle Sum", a:"(n\u22122) \u00d7 180\u00b0", note:"n-sided polygon"},
+  {q:"SAS Triangle Area", a:"A = \u00bdab sinC", note:"two sides + angle"}
+];
+
+var shuffled = quizData.slice();
+
+function buildQuiz() {
+  var grid = document.getElementById('quizGrid');
+  grid.innerHTML = '';
+  shuffled.forEach(function(item) {
+    var card = document.createElement('div');
+    card.className = 'flip-card';
+    card.innerHTML = '<div class="flip-inner"><div class="flip-front"><div class="q-label">Formula?</div><div class="q-text">' + item.q + '</div></div><div class="flip-back"><div class="a-formula">' + item.a + '</div><div class="a-name">' + item.note + '</div></div></div>';
+    card.addEventListener('click', function() { card.classList.toggle('flipped'); });
+    grid.appendChild(card);
+  });
+}
+
+function shuffleQuiz() {
+  shuffled = shuffled.sort(function() { return Math.random() - 0.5; });
+  document.querySelectorAll('.flip-card').forEach(function(c) { c.classList.remove('flipped'); });
+  buildQuiz();
+}
+
+
+/* ════════ GAME SCRIPT ════════ */
+
+/* ════════════════════════════════════════
+   QUESTION BANK  — 100+ unique questions
+   across 6 Geometry Regents topics
+════════════════════════════════════════ */
+const QB = [
+/* ── CONGRUENCE & PROOFS ── */
+{cat:"Congruence & Proofs",q:"Which transformation is NOT a rigid motion?",choices:["Reflection","Translation","Dilation","Rotation"],ans:2,hint:"Rigid motions preserve distance and angle measure.",explain:"<strong>Dilation</strong> changes the size of a figure (unless k=1), so it is NOT a rigid motion. Reflections, translations, and rotations all preserve distance and angle."},
+{cat:"Congruence & Proofs",q:"Two triangles are proven congruent by SAS. Which parts were used?",choices:["2 angles + included side","2 sides + included angle","3 sides","2 sides + any angle"],ans:1,hint:"SAS = Side-Angle-Side",explain:"<strong>SAS</strong> uses two sides and the angle between (included) them. The angle must be between the two sides, not at the end."},
+{cat:"Congruence & Proofs",q:"CPCTC stands for:",choices:["Congruent Parts Create Triangle Congruency","Corresponding Parts of Congruent Triangles are Congruent","Corresponding Parts Check Triangle Congruence","Congruent Parts Confirm Triangle Congruency"],ans:1,hint:"CPCTC is used after proving triangles congruent.",explain:"<strong>CPCTC</strong>: Corresponding Parts of Congruent Triangles are Congruent. You must prove the triangles congruent first, then use CPCTC to conclude individual parts are equal."},
+{cat:"Congruence & Proofs",q:"Which congruence shortcut does NOT work?",choices:["ASA","SSA","AAS","HL"],ans:1,hint:"Think about how many triangles can be formed with two sides and a non-included angle.",explain:"<strong>SSA</strong> (Side-Side-Angle) does NOT prove congruence — the 'ambiguous case' can produce two different triangles, one triangle, or no triangle with the same two sides and non-included angle."},
+{cat:"Congruence & Proofs",q:"A figure is reflected over the y-axis. Point (3, -5) maps to:",choices:["(-3, -5)","(3, 5)","(-3, 5)","(5, -3)"],ans:0,hint:"Reflection over y-axis: (x, y) → (-x, y)",explain:"Reflection over the y-axis negates the x-coordinate: (3, -5) → <strong>(-3, -5)</strong>. The y-coordinate stays the same."},
+{cat:"Congruence & Proofs",q:"Alternate interior angles formed by parallel lines cut by a transversal are:",choices:["Supplementary","Complementary","Congruent","Vertical"],ans:2,hint:"Think about the 'Z' or 'N' shape they form.",explain:"<strong>Alternate interior angles</strong> are congruent when lines are parallel. They are on opposite sides of the transversal, between the parallel lines — they form a 'Z' shape."},
+{cat:"Congruence & Proofs",q:"A rotation of 180° about the origin maps (x, y) to:",choices:["(-x, y)","(y, -x)","(-x, -y)","(x, -y)"],ans:2,hint:"180° rotation — both coordinates flip sign.",explain:"A 180° rotation maps (x, y) → <strong>(-x, -y)</strong>. Both the x and y coordinates are negated."},
+{cat:"Congruence & Proofs",q:"Which statement is the correct converse for 'If lines are parallel, co-interior angles are supplementary'?",choices:["If co-interior angles are supplementary, lines are parallel","If angles are supplementary, lines are parallel","If lines are not parallel, angles are not supplementary","If co-interior angles are congruent, lines are parallel"],ans:0,hint:"The converse switches the 'if' and 'then'.",explain:"The converse switches hypothesis and conclusion: <strong>'If co-interior angles are supplementary, then the lines are parallel.'</strong> This is true and is frequently used in proofs."},
+{cat:"Congruence & Proofs",q:"Triangle ABC has ∠A = 55° and ∠B = 70°. What is ∠C?",choices:["55°","60°","55°","55°"],ans:1,hint:"Angles in a triangle sum to 180°.",choices:["50°","55°","60°","65°"],ans:1,explain:"∠A + ∠B + ∠C = 180°. 55 + 70 + ∠C = 180 → ∠C = <strong>55°</strong>."},
+{cat:"Congruence & Proofs",q:"A 90° counterclockwise rotation maps (4, -2) to:",choices:["(2, 4)",  "(-2, -4)","(2, -4)","(-4, 2)"],ans:0,hint:"90° CCW: (x, y) → (-y, x)",explain:"90° CCW rotation: (x,y) → (-y, x). So (4, -2) → (-(-2), 4) = <strong>(2, 4)</strong>."},
+{cat:"Congruence & Proofs",q:"HL (Hypotenuse-Leg) can only be used for which type of triangle?",choices:["Equilateral","Isosceles","Right","Acute"],ans:2,hint:"The hypotenuse only exists in one type of triangle.",explain:"<strong>HL</strong> applies only to <strong>right triangles</strong>. It states that if the hypotenuse and one leg of one right triangle equal the hypotenuse and one leg of another, the triangles are congruent."},
+{cat:"Congruence & Proofs",q:"An exterior angle of a triangle equals:",choices:["180° minus the adjacent interior angle","The sum of the two remote interior angles","Half the sum of all interior angles","The largest interior angle"],ans:1,hint:"The Exterior Angle Theorem.",explain:"<strong>Exterior Angle Theorem</strong>: An exterior angle equals the sum of the two non-adjacent (remote) interior angles. e.g. if remote angles are 40° and 65°, the exterior angle = 105°."},
+
+/* ── SIMILARITY ── */
+{cat:"Similarity",q:"Two triangles are similar by AA. What does AA stand for?",choices:["Angle-Angle","Angle-Area","Adjacent-Angle","Alternate-Angle"],ans:0,hint:"It's two of the same measurement.",explain:"<strong>AA</strong> stands for Angle-Angle. If two pairs of corresponding angles are congruent, the triangles are similar (the third pair automatically matches since angles sum to 180°)."},
+{cat:"Similarity",q:"△ABC ~ △DEF with scale factor 3. If AB = 5, what is DE?",choices:["5","8","15","45"],ans:2,hint:"Scale factor multiplies corresponding sides.",explain:"DE = AB × scale factor = 5 × 3 = <strong>15</strong>. The scale factor multiplies all corresponding lengths."},
+{cat:"Similarity",q:"If two similar figures have a scale factor of 4, what is the ratio of their areas?",choices:["4","8","12","16"],ans:3,hint:"Area scales by the square of the scale factor.",explain:"Area scales by k² = 4² = <strong>16</strong>. If lengths scale by 4, areas scale by 16. If volumes were involved, they'd scale by 4³ = 64."},
+{cat:"Similarity",q:"In △ABC, line DE is parallel to BC with D on AB and E on AC. If AD = 3 and DB = 6, what is the ratio DE:BC?",choices:["1:2","1:3","2:3","3:4"],ans:1,hint:"DE/BC = AD/AB. Find AB first.",explain:"AB = AD + DB = 3 + 6 = 9. DE/BC = AD/AB = 3/9 = <strong>1:3</strong>. The parallel line creates similar triangles in this ratio."},
+{cat:"Similarity",q:"The midsegment of a triangle is:",choices:["Equal to the third side","Parallel to and half the length of the third side","Perpendicular to the third side","Equal to twice the third side"],ans:1,hint:"The midsegment connects midpoints of two sides.",explain:"The <strong>midsegment</strong> connects the midpoints of two sides. It is parallel to the third side and exactly <strong>half its length</strong>."},
+{cat:"Similarity",q:"Right triangle altitude theorem: altitude h drawn to hypotenuse divides it into segments p and q. h equals:",choices:["p + q","p × q","√(p × q)","(p + q)/2"],ans:2,hint:"h is the geometric mean of p and q.",explain:"h² = p × q, so h = <strong>√(p × q)</strong>. The altitude is the geometric mean of the two segments of the hypotenuse."},
+{cat:"Similarity",q:"Two similar triangles have perimeters of 18 and 30. What is the scale factor (small to large)?",choices:["3:5","5:3","18:30","9:25"],ans:0,hint:"Perimeters scale by the same ratio as sides.",explain:"Scale factor = 18:30 = <strong>3:5</strong>. Perimeters and all linear measurements scale by the same ratio as the sides."},
+{cat:"Similarity",q:"Which is NOT a valid similarity statement?",choices:["AA","SAS~","SSS~","SSA~"],ans:3,hint:"Think about congruence — does SSA work there?",explain:"<strong>SSA</strong> is not a valid similarity (or congruence) shortcut — just as with congruence, two sides and a non-included angle do not uniquely determine a triangle's shape."},
+{cat:"Similarity",q:"A 6-foot person casts a 9-foot shadow. At the same time, a tree casts a 24-foot shadow. How tall is the tree?",choices:["12 ft","16 ft","18 ft","36 ft"],ans:1,hint:"Set up a proportion: person height / shadow = tree height / shadow",explain:"6/9 = h/24 → 9h = 144 → h = <strong>16 ft</strong>. The sun's angle is the same, so the ratios of height to shadow are equal."},
+
+/* ── RIGHT TRIANGLES & TRIG ── */
+{cat:"Right Triangles & Trig",q:"In a right triangle, sin(A) equals:",choices:["Adjacent / Hypotenuse","Opposite / Hypotenuse","Opposite / Adjacent","Hypotenuse / Opposite"],ans:1,hint:"SOH — Sine = Opposite over Hypotenuse",explain:"SOH: <strong>sin A = Opposite / Hypotenuse</strong>. Remember: SOH CAH TOA. Sine = Opposite/Hypotenuse."},
+{cat:"Right Triangles & Trig",q:"A right triangle has legs 5 and 12. The hypotenuse is:",choices:["13","14","15","17"],ans:0,hint:"Pythagorean theorem: a² + b² = c²",explain:"5² + 12² = 25 + 144 = 169 = 13². Hypotenuse = <strong>13</strong>. This is the 5-12-13 Pythagorean triple."},
+{cat:"Right Triangles & Trig",q:"In a 30-60-90 triangle, if the short leg = 7, the hypotenuse =",choices:["7√2","7√3","14","21"],ans:2,hint:"30-60-90 sides: x, x√3, 2x",explain:"In a 30-60-90 triangle, hypotenuse = 2 × short leg = 2 × 7 = <strong>14</strong>.",},
+{cat:"Right Triangles & Trig",q:"tan(45°) equals:",choices:["0","√2/2","1","√3"],ans:2,hint:"45-45-90 triangle: both legs equal.",explain:"In a 45-45-90 triangle, tan(45°) = opposite/adjacent = 1/1 = <strong>1</strong>. Both legs are equal, so the ratio is always 1."},
+{cat:"Right Triangles & Trig",q:"Which formula is the Law of Cosines?",choices:["a/sinA = b/sinB","c² = a² + b² − 2ab cosC","A = ½ab sinC","a² + b² = c²"],ans:1,hint:"It's used for SAS or SSS triangles.",explain:"The <strong>Law of Cosines</strong>: c² = a² + b² − 2ab cosC. Use it when you know SAS (two sides and included angle) or SSS (all three sides)."},
+{cat:"Right Triangles & Trig",q:"In a 45-45-90 triangle, if the hypotenuse = 10, each leg =",choices:["5","5√2","10√2","√10"],ans:1,hint:"Hypotenuse = leg × √2, so leg = hyp/√2",explain:"leg = hyp/√2 = 10/√2 = 10√2/2 = <strong>5√2 ≈ 7.07</strong>.",},
+{cat:"Right Triangles & Trig",q:"Law of Sines is used when you know:",choices:["SAS","SSS","AAS or ASA","Only right triangles"],ans:2,hint:"It relates sides to their opposite angles.",explain:"Law of Sines (a/sinA = b/sinB = c/sinC) is used for <strong>AAS, ASA, or SSA</strong>. It can't be applied to SSS or SAS (use Law of Cosines for those)."},
+{cat:"Right Triangles & Trig",q:"From a 100-ft lighthouse, the angle of depression to a boat is 20°. The horizontal distance to the boat is approximately:",choices:["34 ft","94 ft","275 ft","364 ft"],ans:2,hint:"tan(20°) = 100 / horizontal distance",explain:"The angle of depression = the angle of elevation from the boat. tan(20°) = 100/d → d = 100/tan(20°) = 100/0.364 ≈ <strong>275 ft</strong>."},
+{cat:"Right Triangles & Trig",q:"Area of triangle with sides a=8, b=11, and included angle C=40° is approximately:",choices:["21.2","28.3","44","88"],ans:1,hint:"A = ½ab sinC",explain:"A = ½(8)(11)sin(40°) = 44 × 0.643 ≈ <strong>28.3 units²</strong>."},
+{cat:"Right Triangles & Trig",q:"In a 30-60-90 triangle, the long leg = 6√3. The short leg =",choices:["3","6","6√3","12"],ans:1,hint:"Long leg = short leg × √3",explain:"Long leg = short leg × √3 → 6√3 = short leg × √3 → short leg = <strong>6</strong>."},
+{cat:"Right Triangles & Trig",q:"Which trig ratio uses adjacent and hypotenuse?",choices:["sine","cosine","tangent","cotangent"],ans:1,hint:"CAH — Cosine = Adjacent over Hypotenuse",explain:"<strong>Cosine</strong>: cos A = Adjacent/Hypotenuse. Remember CAH in SOH-CAH-TOA."},
+
+/* ── CIRCLES ── */
+{cat:"Circles",q:"An inscribed angle that intercepts a semicircle always measures:",choices:["45°","60°","90°","180°"],ans:2,hint:"A semicircle = 180° arc. Inscribed angle = half the arc.",explain:"An inscribed angle = ½ × intercepted arc. A semicircle = 180°, so the inscribed angle = ½ × 180° = <strong>90°</strong>. This is why any angle inscribed in a semicircle is a right angle."},
+{cat:"Circles",q:"A central angle of 60° in a circle with r=9 gives arc length:",choices:["3π","6π","9π","18π"],ans:0,hint:"Arc length = (θ/360) × 2πr",explain:"L = (60/360) × 2π(9) = (1/6) × 18π = <strong>3π ≈ 9.42</strong>."},
+{cat:"Circles",q:"Two chords intersect inside a circle. Chord 1 has segments 4 and 9. Chord 2 has segments 6 and x. Find x.",choices:["4","6","8","12"],ans:1,hint:"Chord-chord: a × b = c × d",explain:"4 × 9 = 6 × x → 36 = 6x → x = <strong>6</strong>. The products of the segments of intersecting chords are equal."},
+{cat:"Circles",q:"The equation (x+2)² + (y-5)² = 49 has center:",choices:["(2, -5)","(-2, 5)","(2, 5)","(-2, -5)"],ans:1,hint:"Standard form: (x-h)² + (y-k)² = r². Watch the signs!",explain:"The center is <strong>(-2, 5)</strong>. In (x+2)², the +2 means h = -2. In (y-5)², the -5 means k = 5. Radius = √49 = 7."},
+{cat:"Circles",q:"A sector has radius 6 and central angle 120°. Its area is:",choices:["4π","6π","12π","36π"],ans:2,hint:"Sector area = (θ/360) × πr²",explain:"A = (120/360) × π(6²) = (1/3) × 36π = <strong>12π ≈ 37.7</strong>."},
+{cat:"Circles",q:"A tangent and radius meet at the point of tangency at an angle of:",choices:["45°","60°","90°","180°"],ans:2,hint:"Tangent is always perpendicular to the radius.",explain:"A tangent is <strong>perpendicular</strong> to the radius drawn to the point of tangency. This creates a 90° angle — very useful for setting up right triangle problems."},
+{cat:"Circles",q:"Two tangents are drawn from an external point to a circle. The tangent segments are:",choices:["Parallel","Equal in length","Perpendicular","Supplementary"],ans:1,hint:"Think of symmetry — both touch the circle from the same point.",explain:"Two tangent segments drawn from the same external point are <strong>equal in length</strong>. This is a key circle theorem used frequently on the Regents."},
+{cat:"Circles",q:"An inscribed angle intercepts an arc of 100°. The inscribed angle measures:",choices:["25°","50°","100°","200°"],ans:1,hint:"Inscribed angle = ½ × intercepted arc",explain:"Inscribed angle = ½ × arc = ½ × 100° = <strong>50°</strong>."},
+{cat:"Circles",q:"Two chords intersect INSIDE a circle creating an angle of 70°. The intercepted arcs are 80° and x°. Find x.",choices:["60°","70°","80°","100°"],ans:0,hint:"Chord-chord angle (inside) = ½(arc₁ + arc₂)",explain:"70 = ½(80 + x) → 140 = 80 + x → x = <strong>60°</strong>."},
+{cat:"Circles",q:"The area of a circle with diameter 14 is:",choices:["14π","28π","49π","196π"],ans:2,hint:"A = πr². Diameter = 14, so r = 7.",explain:"r = 14/2 = 7. A = π(7²) = <strong>49π ≈ 153.9</strong>."},
+{cat:"Circles",q:"Which is the correct standard form for a circle with center (0,0) and radius 5?",choices:["x² + y² = 5","x² + y² = 10","x² + y² = 25","x + y = 5"],ans:2,hint:"(x-h)² + (y-k)² = r²",explain:"Center (0,0), r=5: (x-0)² + (y-0)² = 5² → <strong>x² + y² = 25</strong>."},
+
+/* ── COORDINATE GEOMETRY ── */
+{cat:"Coordinate Geometry",q:"Distance between (1, 2) and (4, 6) is:",choices:["5","7","√7","25"],ans:0,hint:"d = √[(x₂-x₁)² + (y₂-y₁)²]",explain:"d = √[(4-1)² + (6-2)²] = √[9+16] = √25 = <strong>5</strong>."},
+{cat:"Coordinate Geometry",q:"Midpoint of (2, 8) and (6, 4) is:",choices:["(4, 4)","(4, 6)","(8, 12)","(4, 8)"],ans:1,hint:"M = ((x₁+x₂)/2, (y₁+y₂)/2)",explain:"M = ((2+6)/2, (8+4)/2) = (8/2, 12/2) = <strong>(4, 6)</strong>."},
+{cat:"Coordinate Geometry",q:"Slope of a line through (3, 1) and (7, 9) is:",choices:["½","1","2","4"],ans:2,hint:"m = (y₂-y₁)/(x₂-x₁)",explain:"m = (9-1)/(7-3) = 8/4 = <strong>2</strong>."},
+{cat:"Coordinate Geometry",q:"A line with slope 3 is perpendicular to a line with slope:",choices:["3","⅓","-⅓","-3"],ans:2,hint:"Perpendicular slopes multiply to -1.",explain:"If m₁ = 3, then m₂ = -1/3. Perpendicular slopes are negative reciprocals: <strong>-⅓</strong>. Check: 3 × (-⅓) = -1 ✓"},
+{cat:"Coordinate Geometry",q:"Point P divides AB in ratio 1:3 from A. A=(0,0), B=(8,12). P is at:",choices:["(2, 3)","(3, 4)","(2, 4)","(6, 9)"],ans:0,hint:"P = A + (1/4)(B-A). Travel 1/4 of the way.",explain:"P = A + (1/(1+3))(B-A) = (0,0) + ¼(8,12) = <strong>(2, 3)</strong>."},
+{cat:"Coordinate Geometry",q:"Lines y = 4x + 1 and y = 4x - 7 are:",choices:["Perpendicular","Intersecting","Parallel","The same line"],ans:2,hint:"Compare slopes.",explain:"Both lines have slope 4 with different y-intercepts, so they are <strong>parallel</strong>. They never intersect."},
+{cat:"Coordinate Geometry",q:"A(0,0) B(4,0) C(4,3) D(0,3) — what quadrilateral is ABCD?",choices:["Rhombus","Trapezoid","Rectangle","Parallelogram only"],ans:2,hint:"Check slopes for perpendicular sides.",explain:"AB and DC are horizontal (slope 0), AD and BC are vertical (undefined slope). Horizontal ⊥ vertical, so all angles are 90°. ABCD is a <strong>rectangle</strong>."},
+{cat:"Coordinate Geometry",q:"A translation of (x,y) → (x-3, y+5) moves point (4,-2) to:",choices:["(7, 3)","(1, 3)","(7, -7)","(1, -7)"],ans:1,hint:"Subtract 3 from x, add 5 to y.",explain:"(4-3, -2+5) = <strong>(1, 3)</strong>."},
+{cat:"Coordinate Geometry",q:"A dilation of scale factor 2 centered at the origin maps (3, -4) to:",choices:["(6, -8)","(1.5, -2)","(5, -2)","(-6, 8)"],ans:0,hint:"Multiply both coordinates by k=2.",explain:"(3×2, -4×2) = <strong>(6, -8)</strong>. A dilation at the origin multiplies all coordinates by the scale factor."},
+{cat:"Coordinate Geometry",q:"Slope of a horizontal line is:",choices:["1","undefined","0","-1"],ans:2,hint:"Horizontal lines have no rise.",explain:"A horizontal line has slope = <strong>0</strong>. There is zero rise for any run. A vertical line has undefined slope (division by zero)."},
+{cat:"Coordinate Geometry",q:"270° CCW rotation maps (x, y) to:",choices:["(-y, x)","(y, -x)","(-x, -y)","(x, -y)"],ans:1,hint:"270° CCW = 90° CW. Think one step clockwise.",explain:"270° CCW rotation: (x, y) → <strong>(y, -x)</strong>. This is equivalent to a 90° clockwise rotation."},
+
+/* ── 3D GEOMETRY & VOLUME ── */
+{cat:"3D Geometry & Volume",q:"Volume of a cylinder with r=3 and h=10 is:",choices:["30π","60π","90π","900π"],ans:2,hint:"V = πr²h",explain:"V = π(3²)(10) = π(9)(10) = <strong>90π ≈ 282.7</strong>."},
+{cat:"3D Geometry & Volume",q:"Volume of a cone is 1/3 the volume of which solid?",choices:["Sphere","Pyramid","Cylinder with same r and h","Cube"],ans:2,hint:"Both have circular bases.",explain:"A cone's volume = ⅓πr²h, which is exactly <strong>⅓ the volume of a cylinder</strong> with the same radius and height."},
+{cat:"3D Geometry & Volume",q:"Surface area of a sphere with r=6 is:",choices:["36π","72π","144π","216π"],ans:2,hint:"SA = 4πr²",explain:"SA = 4π(6²) = 4π(36) = <strong>144π ≈ 452.4</strong>."},
+{cat:"3D Geometry & Volume",q:"A rectangular prism has l=5, w=4, h=3. Volume =",choices:["12","24","60","120"],ans:2,hint:"V = l × w × h",explain:"V = 5 × 4 × 3 = <strong>60 units³</strong>."},
+{cat:"3D Geometry & Volume",q:"Cavalieri's Principle states that two solids with equal height and equal cross-sections at every level have:",choices:["Equal surface areas","Equal perimeters","Equal volumes","Equal lateral areas"],ans:2,hint:"It's about what's inside, not the outside.",explain:"<strong>Cavalieri's Principle</strong>: if two solids have the same height and the same cross-sectional area at every level, they have equal <strong>volumes</strong>. This is why an oblique prism has the same volume as a right prism with the same base and height."},
+{cat:"3D Geometry & Volume",q:"Volume of a pyramid with square base 8×8 and height 6 is:",choices:["128","192","256","384"],ans:0,hint:"V = ⅓Bh. B = 8×8 = 64.",explain:"V = ⅓(64)(6) = ⅓(384) = <strong>128 units³</strong>."},
+{cat:"3D Geometry & Volume",q:"A sphere has volume 36π. Its radius is:",choices:["2","3","6","9"],ans:1,hint:"V = 4/3 πr³. Solve for r.",explain:"36π = (4/3)πr³ → 36 = (4/3)r³ → r³ = 27 → r = <strong>3</strong>."},
+{cat:"3D Geometry & Volume",q:"When a rectangle is rotated 360° about one of its sides, the solid formed is a:",choices:["Sphere","Cone","Cylinder","Prism"],ans:2,hint:"Think about what shape the edge traces out.",explain:"Rotating a rectangle around one side sweeps out a <strong>cylinder</strong>. The width becomes the radius and the length becomes the height."},
+{cat:"3D Geometry & Volume",q:"A plane cuts a cone perpendicular to its axis (parallel to the base). The cross section is:",choices:["Triangle","Ellipse","Circle","Parabola"],ans:2,hint:"The base of a cone is a circle.",explain:"A cut parallel to the base of a cone produces a <strong>circle</strong>. An angled cut produces an ellipse; a cut through the apex produces a triangle."},
+{cat:"3D Geometry & Volume",q:"Two similar pyramids have volume ratio 8:27. Their side length ratio is:",choices:["2:3","4:9","8:27","2:9"],ans:0,hint:"Volume scales by k³. Side length scales by k.",explain:"If volume ratio = 8:27 = (2)³:(3)³, then the scale factor for lengths = <strong>2:3</strong>. Volume scales by the cube of the length scale factor."},
+{cat:"3D Geometry & Volume",q:"Volume of a sphere with d=12 is:",choices:["144π","288π","864π","1728π"],ans:1,hint:"d=12, so r=6. V = 4/3 πr³.",explain:"r = 6. V = (4/3)π(216) = <strong>288π ≈ 904.8 units³</strong>. Don't forget to halve the diameter to get the radius first!"},
+];
+
+/* ── De-duplicate & filter bad entries ── */
+const validQ = QB.filter(q => q.choices && q.choices.length===4 && typeof q.ans==='number');
+
+/* ── STATE ── */
+let mode='blitz', topicFilter='all';
+let score=0, streak=0, bestStreak=0, correct=0, total=0;
+let lives=3, frozen=false;
+let timerInterval=null, timerSec=30, timerMax=30;
+let timeUsed=[], startTime=0;
+let usedIndices=new Set();
+let currentQ=null, answered=false;
+let pu50used=false, puSkipUsed=false, puFreezeUsed=false;
+let puCharges={fifty:2, skip:2, freeze:2};
+
+/* ── TOPIC FILTER BUTTONS ── */
+const topics=['all','Congruence & Proofs','Similarity','Right Triangles & Trig','Circles','Coordinate Geometry','3D Geometry & Volume'];
+const topicShort={'all':'All Topics','Congruence & Proofs':'Proofs','Similarity':'Similarity','Right Triangles & Trig':'Trig','Circles':'Circles','Coordinate Geometry':'Coord Geo','3D Geometry & Volume':'3D/Volume'};
+document.getElementById('gm-topic-filter-btns').innerHTML = topics.map(t=>
+  `<button onclick="gmSetTopic('${t}',this)" style="margin:.2rem .15rem;padding:.2rem .6rem;font-size:.72rem;border-radius:12px;border:1.5px solid var(--rule);background:${t==='all'?'var(--purple)':'transparent'};color:${t==='all'?'var(--white)':'var(--mid)'};cursor:pointer">${topicShort[t]}</button>`
+).join('');
+
+function gmSetTopic(t, btn){
+  topicFilter=t;
+  document.querySelectorAll('#topic-filter-btns button').forEach(b=>{
+    b.style.background='transparent';b.style.color='var(--mid)';
+  });
+  btn.style.background='var(--purple)';btn.style.color='var(--white)';
+}
+
+function gmSelectMode(el){
+  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  mode=el.dataset.mode;
+}
+
+function gmGetTimeLimit(){
+  if(mode==='blitz') return 15;
+  if(mode==='standard') return 30;
+  if(mode==='survival') return 25;
+  return 0;
+}
+
+/* ── POOL ── */
+function gmGetPool(){
+  let pool = topicFilter==='all' ? validQ : validQ.filter(q=>q.cat===topicFilter);
+  if(pool.length===0) pool=validQ;
+  return pool;
+}
+
+function gmPickQuestion(){
+  let pool=gmGetPool();
+  let available=pool.map((_,i)=>i).filter(i=>!usedIndices.has(pool[i]._id||i));
+  if(available.length===0){usedIndices=new Set();available=pool.map((_,i)=>i);}
+  const idx=available[Math.floor(Math.random()*available.length)];
+  usedIndices.add(idx);
+  return pool[idx];
+}
+
+/* ── START ── */
+function gmStartGame(){
+  score=0;streak=0;bestStreak=0;correct=0;total=0;
+  lives=3;usedIndices=new Set();timeUsed=[];
+  puCharges={fifty:2,skip:2,freeze:2};
+  gmUpdatePUButtons();
+  document.getElementById('gm-modescreen').style.display='none';
+  document.getElementById('gm-endscreen').style.display='none';
+  document.getElementById('gm-gamescreen').style.display='block';
+  gmUpdateStats();
+  gmNextQuestion();
+}
+
+function gmNextQuestion(){
+  answered=false;frozen=false;
+  clearInterval(timerInterval);
+  currentQ=gmPickQuestion();
+  total++;
+  startTime=Date.now();
+
+  document.getElementById('gm-cat-badge').textContent=currentQ.cat;
+  document.getElementById('gm-q-num').textContent=`Question ${total} · ${mode==='survival'?'❤️'.repeat(lives):''}`;
+  document.getElementById('gm-q-text').textContent=currentQ.q;
+  document.getElementById('gm-formula-hint').style.display='none';
+  document.getElementById('gm-hint-btn').style.display='block';
+  document.getElementById('gm-explain-box').style.display='none';
+  document.getElementById('gm-next-btn').style.display='none';
+  document.getElementById('gm-q-card').style.animation='none';
+  requestAnimationFrame(()=>{ document.getElementById('gm-q-card').style.animation=''; });
+
+  /* Build choices */
+  const choicesEl=document.getElementById('gm-choices');
+  choicesEl.innerHTML='';
+  const shuffled=currentQ.choices.map((c,i)=>({text:c,orig:i})).sort(()=>Math.random()-.5);
+  currentQ._shuffled=shuffled;
+  shuffled.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.textContent=opt.text;
+    btn.onclick=()=>gmCheckAnswer(opt.orig,btn);
+    choicesEl.appendChild(btn);
+  });
+
+  /* Timer */
+  const limit=gmGetTimeLimit();
+  if(limit>0 && mode!=='endless'){
+    timerSec=limit; timerMax=limit;
+    document.getElementById('gm-timerbar').style.width='100%';
+    document.getElementById('gm-timerbar').style.background='var(--gold)';
+    timerInterval=setInterval(()=>{
+      if(frozen) return;
+      timerSec-=.05;
+      const pct=Math.max(0,timerSec/timerMax*100);
+      document.getElementById('gm-timerbar').style.width=pct+'%';
+      const bar=document.getElementById('gm-timerbar');
+      if(pct<30) bar.style.background='var(--red)';
+      else if(pct<60) bar.style.background='#f59e0b';
+      else bar.style.background='var(--gold)';
+      if(timerSec<=0){clearInterval(timerInterval);gmTimeOut();}
+    },50);
+  } else {
+    document.getElementById('gm-timerbar').style.width='100%';
+    document.getElementById('gm-timerbar').style.background='var(--gold)';
+  }
+}
+
+function gmTimeOut(){
+  if(answered) return;
+  answered=true;
+  streak=0;
+  gmFlashFeedback('⏰');
+  gmRevealAnswer(false);
+}
+
+function gmCheckAnswer(origIdx, btn){
+  if(answered) return;
+  answered=true;
+  clearInterval(timerInterval);
+  const elapsed=(Date.now()-startTime)/1000;
+  timeUsed.push(elapsed);
+  const isCorrect=(origIdx===currentQ.ans);
+  if(isCorrect){
+    btn.classList.add('correct');
+    correct++;
+    streak++;
+    if(streak>bestStreak) bestStreak=streak;
+    const bonus=Math.max(0,10-Math.floor(elapsed));
+    score+=10+bonus+(streak>=3?5:0);
+    gmFlashFeedback(streak>=5?'🔥🔥':'✅');
+    if(streak>=3) gmBurstConfetti();
+    const fire=document.getElementById('gm-streak-fire');
+    fire.classList.remove('pop');
+    requestAnimationFrame(()=>fire.classList.add('pop'));
+  } else {
+    btn.classList.add('wrong');
+    streak=0;
+    if(mode==='survival'){lives--;if(lives<=0){gmRevealAnswer(false);setTimeout(gmEndGame,1200);return;}}
+    gmFlashFeedback('❌');
+  }
+  gmUpdateStats();
+  gmRevealAnswer(isCorrect);
+}
+
+function gmRevealAnswer(correct){
+  /* highlight correct */
+  document.querySelectorAll('.choice-btn').forEach((btn,i)=>{
+    btn.disabled=true;
+    if(currentQ._shuffled[i].orig===currentQ.ans) btn.classList.add('correct');
+  });
+  const box=document.getElementById('gm-explain-box');
+  box.style.display='block';
+  box.className='explain-box'+(correct?'':' wrong-expl');
+  box.style.display='block';
+  box.style.borderLeftColor=correct?'var(--green)':'var(--red)';
+  box.style.background=correct?'var(--green-lt)':'var(--red-lt)';
+  box.innerHTML=(correct?'✅ ':'❌ ')+currentQ.explain;
+  document.getElementById('gm-next-btn').style.display='block';
+  document.getElementById('gm-hint-btn').style.display='none';
+}
+
+function gmShowHint(){
+  const h=document.getElementById('gm-formula-hint');
+  h.style.display='block';
+  h.textContent='💡 '+currentQ.hint;
+  document.getElementById('gm-hint-btn').style.display='none';
+}
+
+/* ── POWER-UPS ── */
+function gmUpdatePUButtons(){
+  document.getElementById('gm-pu-50').textContent=`✂️ 50/50 (${puCharges.fifty})`;
+  document.getElementById('gm-pu-skip').textContent=`⏭ Skip (${puCharges.skip})`;
+  document.getElementById('gm-pu-freeze').textContent=`🧊 Freeze (${puCharges.freeze})`;
+  document.getElementById('gm-pu-50').disabled=puCharges.fifty<=0||answered;
+  document.getElementById('gm-pu-skip').disabled=puCharges.skip<=0||answered;
+  document.getElementById('gm-pu-freeze').disabled=puCharges.freeze<=0||answered||mode==='endless';
+}
+
+function gmUse5050(){
+  if(puCharges.fifty<=0||answered) return;
+  puCharges.fifty--;
+  const btns=document.querySelectorAll('.choice-btn');
+  let removed=0;
+  btns.forEach((btn,i)=>{
+    if(currentQ._shuffled[i].orig!==currentQ.ans && removed<2){
+      btn.style.opacity='.2';btn.disabled=true;removed++;
+    }
+  });
+  gmUpdatePUButtons();
+}
+
+function gmUseSkip(){
+  if(puCharges.skip<=0||answered) return;
+  puCharges.skip--;
+  answered=true;
+  clearInterval(timerInterval);
+  gmFlashFeedback('⏭');
+  setTimeout(nextQuestion,600);
+  gmUpdatePUButtons();
+}
+
+function gmUseFreeze(){
+  if(puCharges.freeze<=0||answered||mode==='endless') return;
+  puCharges.freeze--;
+  frozen=true;
+  document.getElementById('gm-timerbar').style.background='#60a5fa';
+  setTimeout(()=>{frozen=false;},5000);
+  gmUpdatePUButtons();
+}
+
+/* ── STATS ── */
+function gmUpdateStats(){
+  document.getElementById('gm-score-display').textContent=score;
+  document.getElementById('gm-streak-display').textContent=streak;
+  document.getElementById('gm-correct-display').textContent=correct+'/'+(total||0);
+}
+
+/* ── FEEDBACK ── */
+function gmFlashFeedback(msg){
+  const el=document.getElementById('gm-feedback-msg');
+  el.textContent=msg;
+  el.className='show';
+  setTimeout(()=>{el.className='hide';},700);
+  setTimeout(()=>{el.className='';},950);
+}
+
+/* ── CONFETTI ── */
+function gmBurstConfetti(){
+  const colors=['#4a1a6b','#c8961a','#6b2d96','#1e7a4a','#1a5f8a'];
+  for(let i=0;i<18;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';
+    c.style.width=(8+Math.random()*8)+'px';
+    c.style.height=(8+Math.random()*8)+'px';
+    c.style.animationDuration=(.8+Math.random()*.8)+'s';
+    c.style.animationDelay=(Math.random()*.3)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1500);
+  }
+}
+
+/* ── END ── */
+function gmEndGame(){
+  clearInterval(timerInterval);
+  document.getElementById('gm-gamescreen').style.display='none';
+  document.getElementById('gm-endscreen').style.display='block';
+  const acc=total>0?Math.round(correct/total*100):0;
+  const avgTime=timeUsed.length>0?(timeUsed.reduce((a,b)=>a+b,0)/timeUsed.length).toFixed(1):'—';
+  let emoji='😐',title='Keep Practicing',msg='Every attempt makes you stronger!';
+  if(acc>=90){emoji='🏆';title='Outstanding!';msg='You crushed it! Regents-ready! 🐺';}
+  else if(acc>=75){emoji='⭐';title='Great job!';msg='Really solid work. You\'ve got this!';}
+  else if(acc>=60){emoji='👍';title='Good effort!';msg='Keep reviewing and you\'ll get there!';}
+  document.getElementById('gm-end-emoji').textContent=emoji;
+  document.getElementById('gm-end-title').textContent=title;
+  document.getElementById('gm-end-msg').textContent=msg;
+  document.getElementById('gm-end-score').textContent=score;
+  document.getElementById('gm-end-acc').textContent=acc+'%';
+  document.getElementById('gm-end-streak').textContent=bestStreak;
+  document.getElementById('gm-end-time').textContent=avgTime+'s';
+  if(acc>=75) gmBurstConfetti();
+}
+
+function gmBackToMenu(){
+  document.getElementById('gm-endscreen').style.display='none';
+  document.getElementById('gm-modescreen').style.display='flex';
+  document.getElementById('gm-timerbar').style.width='100%';
+}
+
+/* auto-end non-survival at Q25 */
+const _origNext=window.nextQuestion;
+let qCount=0;
+const _next=gmNextQuestion;
+window.gmNextQuestion=function(){
+  qCount++;
+  if(mode!=='endless'&&mode!=='survival'&&qCount>25){qCount=0;gmEndGame();return;}
+  if(mode==='survival'&&lives<=0){gmEndGame();return;}
+  gmUpdatePUButtons();
+  _next();
+};
+
+/* keyboard shortcut: 1-4 to pick answer, Enter for next */
+document.addEventListener('keydown',e=>{
+  if(['1','2','3','4'].includes(e.key)&&!answered){
+    const btns=document.querySelectorAll('.choice-btn:not(:disabled)');
+    const idx=parseInt(e.key)-1;
+    if(btns[idx]) btns[idx].click();
+  }
+  if(e.key==='Enter'&&document.getElementById('gm-next-btn').style.display==='block'){
+    gmNextQuestion();
+  }
+});
+
+</script>
+</body>
+</html>
